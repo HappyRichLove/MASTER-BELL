@@ -1522,7 +1522,7 @@
 
         <!-- FOOTER -->
         <footer class="footer-area">
-            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.14</div>
+            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.15</div>
         </footer>
     </div>
 
@@ -1642,7 +1642,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.14 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.15 ↻</div>
                 </div>
             </div>
         </div>
@@ -2508,7 +2508,6 @@
                 title: 'АНУЛОМ', sub: '',
                 duration: s.anulomTime,
                 hasTick: true,
-                tickVolume: 0.30,
                 bellAtEnd: true,
                 isRest: false
             });
@@ -2660,7 +2659,6 @@
                 title: 'АНУЛОМ', sub: '',
                 duration: s.anulomTime,
                 hasTick: true,
-                tickVolume: 0.50, // Звук на ануломе в Варианте 2 увеличен на 20% (до 0.50) по запросу
                 bellAtEnd: false,
                 isRest: false,
                 isLast: true
@@ -2935,12 +2933,15 @@
         } catch(e) {}
     }
 
-    /* WARM ORGANIC TEMPLE WOOD TICK — AUDIBLE, CRISP, GENTLE ON EARDRUMS */
+    /* WARM ORGANIC TEMPLE WOOD TICK — UNIFIED 2X LOUDNESS, CLEAR ON PHONE SPEAKERS */
     function playTick(volScale) {
         try {
             if (!audio) return;
+            if (audio.state === 'suspended' && typeof audio.startRendering !== 'function') {
+                audio.resume().catch(function(){});
+            }
             var scale = (typeof volScale === 'number' && isFinite(volScale) && volScale > 0) ? volScale : 1.0;
-            var t0 = audio.currentTime;
+            var t0 = audio.currentTime + 0.005;
 
             var osc = audio.createOscillator();
             var subOsc = audio.createOscillator();
@@ -2948,31 +2949,33 @@
             var subGain = audio.createGain();
             var lp = audio.createBiquadFilter();
 
-            // Warm resonant tone: 520 Hz -> 220 Hz rapid sweep (26ms)
+            // Warm resonant tone: 560 Hz -> 240 Hz sweep (30ms) for clear mobile speaker projection
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, t0);
-            osc.frequency.exponentialRampToValueAtTime(220, t0 + 0.026);
+            osc.frequency.setValueAtTime(560, t0);
+            osc.frequency.exponentialRampToValueAtTime(240, t0 + 0.030);
 
-            // Sub-body: 260 Hz -> 120 Hz body (22ms)
+            // Sub-body: 280 Hz -> 130 Hz warm body (25ms)
             subOsc.type = 'sine';
-            subOsc.frequency.setValueAtTime(260, t0);
-            subOsc.frequency.exponentialRampToValueAtTime(120, t0 + 0.022);
+            subOsc.frequency.setValueAtTime(280, t0);
+            subOsc.frequency.exponentialRampToValueAtTime(130, t0 + 0.025);
 
-            // Lowpass filter at 1100 Hz (Q=1.0) — eliminates treble click, silky smooth
+            // Lowpass filter at 1350 Hz (Q=1.0) — prevents harsh treble click, keeps clean punch
             lp.type = 'lowpass';
-            lp.frequency.setValueAtTime(1100, t0);
+            lp.frequency.setValueAtTime(1350, t0);
             lp.Q.setValueAtTime(1.0, t0);
 
-            var peakMain = 0.20 * scale;
-            var peakSub = 0.08 * scale;
+            var peakMain = 0.38 * scale;
+            var peakSub = 0.15 * scale;
 
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.002);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.038);
+            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.003);
+            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.048);
 
             subGain.gain.setValueAtTime(0.0001, t0);
-            subGain.gain.linearRampToValueAtTime(peakSub, t0 + 0.002);
-            subGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.028);
+            subGain.gain.linearRampToValueAtTime(peakSub, t0 + 0.003);
+            subGain.gain.linearRampToValueAtTime(peakSub, t0 + 0.008);
+            subGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.036);
 
             osc.connect(gain);
             subOsc.connect(subGain);
@@ -2982,8 +2985,8 @@
 
             osc.start(t0);
             subOsc.start(t0);
-            osc.stop(t0 + 0.042);
-            subOsc.stop(t0 + 0.032);
+            osc.stop(t0 + 0.052);
+            subOsc.stop(t0 + 0.040);
 
             osc.onended = function() {
                 try {
@@ -3599,9 +3602,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.14)
-    var CURRENT_APP_VERSION = '2.0.14';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.14';
+    // PWA Version Tracking & Safe Cache Management (v2.0.15)
+    var CURRENT_APP_VERSION = '2.0.15';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.15';
 
     function checkPwaVersionMigration() {
         try {
@@ -3627,7 +3630,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.14...');
+        showToast('Обновление PWA v2.0.15...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3653,9 +3656,9 @@
         }
     }
 
-    // Service Worker registration (STABLE v2.0.14)
+    // Service Worker registration (STABLE v2.0.15)
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=2.0.14').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.15').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
