@@ -1522,7 +1522,7 @@
 
         <!-- FOOTER -->
         <footer class="footer-area">
-            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.16</div>
+            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.17</div>
         </footer>
     </div>
 
@@ -1642,7 +1642,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.16 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.17 ↻</div>
                 </div>
             </div>
         </div>
@@ -2933,7 +2933,7 @@
         } catch(e) {}
     }
 
-    /* WARM ORGANIC TEMPLE WOOD TICK — HIGH-PRESENCE, UNIFIED LOUDNESS FOR PHONE SPEAKERS */
+    /* WARM ORGANIC TEMPLE WOOD TICK — PURE SINE, CLEAN HEADROOM, UNIFIED LOUDNESS */
     function playTick(volScale) {
         try {
             if (!audio) return;
@@ -2944,74 +2944,55 @@
             var t0 = audio.currentTime + 0.005;
 
             var osc = audio.createOscillator();
-            var woodOsc = audio.createOscillator();
             var subOsc = audio.createOscillator();
             var gain = audio.createGain();
-            var woodGain = audio.createGain();
             var subGain = audio.createGain();
             var lp = audio.createBiquadFilter();
 
-            // Primary resonant body: 840 Hz -> 400 Hz (triangle wave adds warm woody harmonics)
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(840, t0);
-            osc.frequency.exponentialRampToValueAtTime(400, t0 + 0.036);
+            // Pure sine warm temple tone: 580 Hz -> 250 Hz (zero harsh harmonics)
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(580, t0);
+            osc.frequency.exponentialRampToValueAtTime(250, t0 + 0.030);
 
-            // Crisp woodblock tap partial: 1450 Hz -> 820 Hz (cuts cleanly through mobile speakers)
-            woodOsc.type = 'sine';
-            woodOsc.frequency.setValueAtTime(1450, t0);
-            woodOsc.frequency.exponentialRampToValueAtTime(820, t0 + 0.022);
-
-            // Warm sub-body: 360 Hz -> 180 Hz
+            // Warm low wood body: 290 Hz -> 135 Hz
             subOsc.type = 'sine';
-            subOsc.frequency.setValueAtTime(360, t0);
-            subOsc.frequency.exponentialRampToValueAtTime(180, t0 + 0.030);
+            subOsc.frequency.setValueAtTime(290, t0);
+            subOsc.frequency.exponentialRampToValueAtTime(135, t0 + 0.025);
 
-            // Lowpass filter at 2300 Hz (Q=0.8) — keeps attack punchy without harshness
+            // Smooth Butterworth lowpass (Q=0.707) — zero resonant peak or click
             lp.type = 'lowpass';
-            lp.frequency.setValueAtTime(2300, t0);
-            lp.Q.setValueAtTime(0.8, t0);
+            lp.frequency.setValueAtTime(1300, t0);
+            lp.Q.setValueAtTime(0.707, t0);
 
-            var peakMain = 0.68 * scale;
-            var peakWood = 0.30 * scale;
+            var peakMain = 0.56 * scale;
             var peakSub = 0.22 * scale;
 
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.002);
-            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.012);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.065);
-
-            woodGain.gain.setValueAtTime(0.0001, t0);
-            woodGain.gain.linearRampToValueAtTime(peakWood, t0 + 0.0015);
-            woodGain.gain.linearRampToValueAtTime(peakWood, t0 + 0.006);
-            woodGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.034);
+            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.003);
+            gain.gain.linearRampToValueAtTime(peakMain, t0 + 0.010);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.055);
 
             subGain.gain.setValueAtTime(0.0001, t0);
-            subGain.gain.linearRampToValueAtTime(peakSub, t0 + 0.002);
+            subGain.gain.linearRampToValueAtTime(peakSub, t0 + 0.003);
             subGain.gain.linearRampToValueAtTime(peakSub, t0 + 0.010);
-            subGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.052);
+            subGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.042);
 
             osc.connect(gain);
-            woodOsc.connect(woodGain);
             subOsc.connect(subGain);
             gain.connect(lp);
-            woodGain.connect(lp);
             subGain.connect(lp);
             lp.connect(masterGain);
 
             osc.start(t0);
-            woodOsc.start(t0);
             subOsc.start(t0);
-            osc.stop(t0 + 0.070);
-            woodOsc.stop(t0 + 0.038);
-            subOsc.stop(t0 + 0.056);
+            osc.stop(t0 + 0.060);
+            subOsc.stop(t0 + 0.047);
 
             osc.onended = function() {
                 try {
                     osc.disconnect();
-                    woodOsc.disconnect();
                     subOsc.disconnect();
                     gain.disconnect();
-                    woodGain.disconnect();
                     subGain.disconnect();
                     lp.disconnect();
                 } catch(e){}
@@ -3621,9 +3602,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.16)
-    var CURRENT_APP_VERSION = '2.0.16';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.16';
+    // PWA Version Tracking & Safe Cache Management (v2.0.17)
+    var CURRENT_APP_VERSION = '2.0.17';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.17';
 
     function checkPwaVersionMigration() {
         try {
@@ -3649,7 +3630,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.16...');
+        showToast('Обновление PWA v2.0.17...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3675,7 +3656,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.16)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.17)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3686,7 +3667,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.16').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.17').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
