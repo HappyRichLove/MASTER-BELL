@@ -1522,7 +1522,7 @@
 
         <!-- FOOTER -->
         <footer class="footer-area">
-            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.17</div>
+            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.18</div>
         </footer>
     </div>
 
@@ -1642,7 +1642,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.17 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.18 ↻</div>
                 </div>
             </div>
         </div>
@@ -2678,33 +2678,161 @@
     var reverbNode = null;
     var strikeNoiseBuffer = null;
     var activeBellGains = [];
+    var audioResumePromise = null;
+    var wasAudioInterrupted = false;
+    var lastTickAudioTime = -1;
+    var lastTickWallTime = 0;
+    var frozenAudioTickCount = 0;
 
-    function initAudio() {
-        if (!audio) {
-            var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextClass) {
-                audio = new AudioContextClass();
-                masterGain = audio.createGain();
-                masterGain.gain.value = 0.85;
-
-                masterCompressor = audio.createDynamicsCompressor();
-                masterCompressor.threshold.setValueAtTime(-2, audio.currentTime);
-                masterCompressor.knee.setValueAtTime(6, audio.currentTime);
-                masterCompressor.ratio.setValueAtTime(10, audio.currentTime);
-                masterCompressor.attack.setValueAtTime(0.003, audio.currentTime);
-                masterCompressor.release.setValueAtTime(0.15, audio.currentTime);
-
-                masterGain.connect(masterCompressor);
-                masterCompressor.connect(audio.destination);
-            }
-        }
-        if (audio && audio.state === 'suspended') {
-            audio.resume().catch(function(){});
-        }
+    function resetAudioWatchdog() {
+        lastTickAudioTime = -1;
+        lastTickWallTime = 0;
+        frozenAudioTickCount = 0;
     }
 
-    function unlockAudioSession() {
-        initAudio();
+    function buildAudioGraph() {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+
+        var ctx = new AudioContextClass();
+        var gain = ctx.createGain();
+        gain.gain.value = 0.85;
+
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-2, ctx.currentTime);
+        comp.knee.setValueAtTime(6, ctx.currentTime);
+        comp.ratio.setValueAtTime(10, ctx.currentTime);
+        comp.attack.setValueAtTime(0.003, ctx.currentTime);
+        comp.release.setValueAtTime(0.15, ctx.currentTime);
+
+        gain.connect(comp);
+        comp.connect(ctx.destination);
+
+        audio = ctx;
+        masterGain = gain;
+        masterCompressor = comp;
+        reverbNode = null;
+        strikeNoiseBuffer = null;
+        activeBellGains = [];
+        audioResumePromise = null;
+        wasAudioInterrupted = false;
+        resetAudioWatchdog();
+
+        ctx.onstatechange = function() {
+            if (ctx !== audio) return;
+            if (ctx.state === 'interrupted') {
+                wasAudioInterrupted = true;
+            } else if (ctx.state === 'running') {
+                wasAudioInterrupted = false;
+            }
+            if (isRunning && ctx.state !== 'running' && ctx.state !== 'closed' && !audioResumePromise) {
+                resumeAudioContext(false);
+            }
+        };
+
+        return ctx;
+    }
+
+    function rebuildAudioContext() {
+        var oldCtx = audio;
+        audio = null;
+        masterGain = null;
+        masterCompressor = null;
+        if (oldCtx) {
+            try { oldCtx.onstatechange = null; } catch(e) {}
+            try {
+                if (oldCtx.state !== 'closed') {
+                    oldCtx.close().catch(function(){});
+                }
+            } catch(e) {}
+        }
+        return buildAudioGraph();
+    }
+
+    function playSilentUnlockPulse(ctx) {
+        if (!ctx || ctx.state === 'closed' || typeof ctx.createBuffer !== 'function') return;
+        try {
+            var buf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
+            var src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(ctx.destination);
+            src.start(0);
+            src.onended = function() {
+                try { src.disconnect(); } catch(e) {}
+            };
+        } catch(e) {}
+    }
+
+    function resumeAudioContext(fromUserGesture) {
+        if (fromUserGesture) {
+            if (!audio || audio.state === 'closed' || audio.state === 'interrupted' || wasAudioInterrupted) {
+                rebuildAudioContext();
+            }
+        } else if (!audio || audio.state === 'closed') {
+            buildAudioGraph();
+        }
+
+        if (!audio) return Promise.resolve(false);
+        if (typeof audio.startRendering === 'function') return Promise.resolve(true);
+
+        var targetCtx = audio;
+        if (fromUserGesture) {
+            playSilentUnlockPulse(targetCtx);
+        }
+
+        if (targetCtx.state === 'running') {
+            wasAudioInterrupted = false;
+            return Promise.resolve(true);
+        }
+
+        if (fromUserGesture || !audioResumePromise) {
+            try {
+                var p = targetCtx.resume().then(function() {
+                    if (audioResumePromise === p) audioResumePromise = null;
+                    if (targetCtx === audio && targetCtx.state === 'running') {
+                        wasAudioInterrupted = false;
+                        return true;
+                    }
+                    if (targetCtx === audio) {
+                        wasAudioInterrupted = true;
+                    }
+                    return false;
+                }).catch(function() {
+                    if (audioResumePromise === p) audioResumePromise = null;
+                    if (fromUserGesture && targetCtx === audio) {
+                        var fresh = rebuildAudioContext();
+                        if (fresh) {
+                            playSilentUnlockPulse(fresh);
+                            try {
+                                return fresh.resume().then(function() {
+                                    return fresh.state === 'running';
+                                }).catch(function() {
+                                    return fresh.state === 'running';
+                                });
+                            } catch(e) {
+                                return fresh.state === 'running';
+                            }
+                        }
+                    }
+                    return false;
+                });
+                audioResumePromise = p;
+            } catch(e) {
+                audioResumePromise = null;
+                return Promise.resolve(false);
+            }
+        }
+
+        return audioResumePromise;
+    }
+
+    function initAudio() {
+        return resumeAudioContext(false);
+    }
+
+    function unlockAudioSession(forceUserUnlock) {
+        if (forceUserUnlock === false) return;
+        return resumeAudioContext(true);
     }
 
     function stopActiveBells(fast) {
@@ -2934,14 +3062,30 @@
     }
 
     /* WARM ORGANIC TEMPLE WOOD TICK — PURE SINE, CLEAN HEADROOM, UNIFIED LOUDNESS */
-    function playTick(volScale) {
+    function scheduleTickNodes(volScale) {
         try {
-            if (!audio) return;
-            if (audio.state === 'suspended' && typeof audio.startRendering !== 'function') {
-                audio.resume().catch(function(){});
+            if (!audio || !masterGain || audio.state === 'closed') return;
+            var isOffline = (typeof audio.startRendering === 'function');
+            var curAudioTime = audio.currentTime;
+            if (!isOffline) {
+                var nowWall = Date.now();
+                if (lastTickAudioTime >= 0 && (nowWall - lastTickWallTime) >= 700) {
+                    if (Math.abs(curAudioTime - lastTickAudioTime) < 0.005) {
+                        frozenAudioTickCount++;
+                        if (frozenAudioTickCount >= 2) {
+                            wasAudioInterrupted = true;
+                            resumeAudioContext(false);
+                        }
+                    } else {
+                        frozenAudioTickCount = 0;
+                    }
+                }
+                lastTickAudioTime = curAudioTime;
+                lastTickWallTime = nowWall;
             }
+
             var scale = (typeof volScale === 'number' && isFinite(volScale) && volScale > 0) ? volScale : 1.0;
-            var t0 = audio.currentTime + 0.005;
+            var t0 = curAudioTime + 0.005;
 
             var osc = audio.createOscillator();
             var subOsc = audio.createOscillator();
@@ -2997,6 +3141,24 @@
                     lp.disconnect();
                 } catch(e){}
             };
+        } catch (e) {}
+    }
+
+    function playTick(volScale) {
+        try {
+            if (!audio || audio.state === 'closed') {
+                initAudio();
+            }
+            if (!audio) return;
+            if (typeof audio.startRendering !== 'function' && audio.state !== 'running') {
+                resumeAudioContext(false).then(function(ok) {
+                    if (ok && isRunning && audio && audio.state === 'running') {
+                        scheduleTickNodes(volScale);
+                    }
+                });
+                return;
+            }
+            scheduleTickNodes(volScale);
         } catch (e) {}
     }
 
@@ -3119,7 +3281,7 @@
         updateTimerDisplay(stageSecRemaining);
         updateProgress();
         updateDots(stage.mainIndex);
-        updateMediaSession(stage.title, stage.sub);
+        updateMediaSession(stage.title, stage.sub, isRunning ? 'playing' : 'paused');
 
         if (autoStart) {
             startTimer();
@@ -3176,24 +3338,41 @@
         }
     }
 
-    function updateMediaSession(title, subtitle) {
-        if ('mediaSession' in navigator) {
-            navigator.mediaSession.metadata = new MediaMetadata({
-                title: title || 'Пранаяма',
-                artist: 'MASTER PRANA',
-                album: subtitle || 'Осознанное дыхание'
+    function updateMediaSession(title, subtitle, playbackState) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+            if (typeof MediaMetadata !== 'undefined') {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title || 'Пранаяма',
+                    artist: 'MASTER PRANA',
+                    album: subtitle || 'Осознанное дыхание'
+                });
+            }
+            if (playbackState) {
+                navigator.mediaSession.playbackState = playbackState;
+            }
+            navigator.mediaSession.setActionHandler('play', function() {
+                unlockAudioSession(true);
+                if (!isRunning) {
+                    if (els.startBtn.textContent === 'ЗАНОВО' || stageSecRemaining <= 0) {
+                        handleFullReset(true);
+                    }
+                    startTimer();
+                }
             });
-            navigator.mediaSession.setActionHandler('play', togglePlay);
-            navigator.mediaSession.setActionHandler('pause', togglePlay);
+            navigator.mediaSession.setActionHandler('pause', function() {
+                if (isRunning) pauseTimer();
+            });
             navigator.mediaSession.setActionHandler('nexttrack', skipStage);
-        }
+        } catch(e) {}
     }
 
     /* =====================================================
        PLAYBACK CONTROLS
        ===================================================== */
     function togglePlay() {
-        unlockAudioSession();
+        var willStart = (els.startBtn.textContent === 'ЗАНОВО' || stageSecRemaining <= 0 || !isRunning);
+        unlockAudioSession(willStart);
         if (els.startBtn.textContent === 'ЗАНОВО' || stageSecRemaining <= 0) {
             handleFullReset();
             startTimer();
@@ -3212,6 +3391,7 @@
     function startTimer() {
         if (isRunning) return;
         isRunning = true;
+        resetAudioWatchdog();
         document.body.classList.add('is-running');
         document.body.classList.remove('is-paused', 'is-completed');
         stageEndTime = Date.now() + (stageSecRemaining * 1000);
@@ -3221,13 +3401,14 @@
 
         requestScreenLock();
         resetStillnessTimer();
-        updateMediaSession(pipeline[currentStageIdx] ? pipeline[currentStageIdx].title : '', 'Практика активна');
+        updateMediaSession(pipeline[currentStageIdx] ? pipeline[currentStageIdx].title : '', 'Практика активна', 'playing');
         timerInterval = setInterval(tick, 1000);
     }
 
     function pauseTimer() {
         if (!isRunning) return;
         isRunning = false;
+        resetAudioWatchdog();
         document.body.classList.remove('is-running');
         document.body.classList.add('is-paused');
         clearInterval(timerInterval);
@@ -3237,7 +3418,7 @@
         syncAccumulatedTime();
         els.startBtn.textContent = 'ПРОДОЛЖИТЬ';
         els.startBtn.classList.add('paused');
-        updateMediaSession(pipeline[currentStageIdx] ? pipeline[currentStageIdx].title : '', 'На паузе');
+        updateMediaSession(pipeline[currentStageIdx] ? pipeline[currentStageIdx].title : '', 'На паузе', 'paused');
     }
 
     function tick() {
@@ -3492,11 +3673,18 @@
     document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
 
     // Background sync on visibility change & AudioContext resume
+    function recoverAudioOnReturn() {
+        if (audio && audio.state !== 'running' && audio.state !== 'closed') {
+            resumeAudioContext(false);
+        }
+    }
+
+    window.addEventListener('pageshow', recoverAudioOnReturn);
+    window.addEventListener('focus', recoverAudioOnReturn);
+
     document.addEventListener('visibilitychange', function() {
         if (!document.hidden) {
-            if (audio && audio.state === 'suspended') {
-                try { audio.resume(); } catch(e){}
-            }
+            recoverAudioOnReturn();
             if (isRunning) {
                 requestScreenLock();
                 var now = Date.now();
@@ -3602,9 +3790,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.17)
-    var CURRENT_APP_VERSION = '2.0.17';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.17';
+    // PWA Version Tracking & Safe Cache Management (v2.0.18)
+    var CURRENT_APP_VERSION = '2.0.18';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.18';
 
     function checkPwaVersionMigration() {
         try {
@@ -3630,7 +3818,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.17...');
+        showToast('Обновление PWA v2.0.18...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3656,7 +3844,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.17)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.18)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3667,7 +3855,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.17').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.18').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
