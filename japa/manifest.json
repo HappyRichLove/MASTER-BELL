@@ -1,0 +1,25 @@
+{
+  "name": "MASTER JAPA • Голосовые чётки",
+  "short_name": "MASTER JAPA",
+  "description": "Голосовой счётчик мантр 108 раз с сигналом на 107-й бусине",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050713",
+  "theme_color": "#0c0f24",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

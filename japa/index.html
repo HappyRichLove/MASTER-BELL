@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0f24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MASTER JAPA">
+  <meta name="description" content="Голосовые чётки для подсчёта мантры 108 раз через микрофон с сигналом на 107-й бусине">
+
+  <title>MASTER JAPA • Голосовые чётки 108</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #050713;
+      --bg-sapphire: #0c0f24;
+      --bg-card: rgba(17, 22, 50, 0.62);
+      --bg-card-strong: rgba(14, 19, 43, 0.92);
+      --border-subtle: rgba(253, 172, 59, 0.22);
+      --border-active: rgba(253, 172, 59, 0.58);
+      --gold: #fdac3b;
+      --gold-bright: #ffe299;
+      --gold-glow: rgba(253, 172, 59, 0.34);
+      --gold-faint: rgba(253, 172, 59, 0.10);
+      --text-main: #f3f6ff;
+      --text-muted: #9aa6c8;
+      --text-dim: #6e7aa1;
+      --mint: #7ce2b3;
+      --alert-glow: rgba(255, 226, 153, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    }
+
+    :where(html, body, main, header, footer, section, div, span, p, h1, h2, h3, button, input, label, dialog, form, svg) {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-deep);
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(253, 172, 59, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(26, 36, 82, 0.42) 0%, transparent 62%),
+        linear-gradient(180deg, #0c0f24 0%, #060917 58%, #03040b 100%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      accent-color: var(--gold);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(button, input, summary, a):focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 480px;
+      margin-inline: auto;
+      padding-block-start: max(14px, env(safe-area-inset-top));
+      padding-block-end: max(14px, env(safe-area-inset-bottom));
+      padding-inline: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Header */
+    .header-zone {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(253, 172, 59, 0.09);
+      border: 1px solid rgba(253, 172, 59, 0.28);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .mantra-title {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 4.9vw, 1.54rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: 0.015em;
+      color: var(--text-main);
+      max-width: 22ch;
+    }
+
+    .mantra-sanskrit {
+      margin: 0;
+      font-size: 0.86rem;
+      color: rgba(255, 226, 153, 0.78);
+      letter-spacing: 0.04em;
+    }
+
+    /* Main Content */
+    .main-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Mala Ring Container */
+    .mala-stage {
+      position: relative;
+      width: min(62vw, 240px);
+      height: min(62vw, 240px);
+      display: grid;
+      place-items: center;
+      margin-block: 0;
+    }
+
+    .voice-aura {
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 172, 59, 0.24) 0%, rgba(253, 172, 59, 0.04) 55%, transparent 74%);
+      opacity: var(--voice-opacity, 0.12);
+      transform: scale(var(--voice-scale, 0.96));
+      transition: transform 0.08s ease-out, opacity 0.12s ease-out;
+      pointer-events: none;
+    }
+
+    body.is-alert-107 .voice-aura {
+      background: radial-gradient(circle, rgba(255, 226, 153, 0.44) 0%, rgba(253, 172, 59, 0.14) 60%, transparent 78%);
+      opacity: 0.9;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body.is-alert-107 .mala-core-btn {
+        animation: gentleBeacon 2.4s ease-in-out infinite;
+      }
+      body.is-listening .brand-dot {
+        animation: pulseMicDot 1.6s ease-in-out infinite;
+      }
+    }
+
+    @keyframes gentleBeacon {
+      0%, 100% { box-shadow: 0 0 22px rgba(255, 226, 153, 0.25), inset 0 0 18px rgba(253, 172, 59, 0.10); }
+      50% { box-shadow: 0 0 40px rgba(255, 226, 153, 0.55), inset 0 0 26px rgba(253, 172, 59, 0.22); }
+    }
+
+    @keyframes pulseMicDot {
+      0%, 100% { opacity: 0.5; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .mala-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .mala-bead {
+      fill: rgba(154, 166, 200, 0.20);
+      transition: fill 0.25s ease, opacity 0.25s ease;
+    }
+
+    .mala-bead.done {
+      fill: var(--gold);
+    }
+
+    .mala-bead.marker-quarter {
+      fill: rgba(253, 172, 59, 0.34);
+    }
+
+    .mala-bead.marker-quarter.done {
+      fill: var(--gold-bright);
+    }
+
+    .mala-bead.bead-107 {
+      stroke: rgba(255, 226, 153, 0.72);
+      stroke-width: 1.2;
+    }
+
+    .mala-bead.bead-107.done {
+      fill: #fff1c2;
+      stroke: #ffffff;
+    }
+
+    .mala-bead.active-next {
+      fill: var(--gold-bright);
+    }
+
+    .mala-sumeru {
+      fill: rgba(255, 226, 153, 0.38);
+      stroke: rgba(253, 172, 59, 0.65);
+      stroke-width: 1.2;
+      transition: fill 0.3s ease;
+    }
+
+    .mala-sumeru.complete {
+      fill: #ffe8a8;
+      stroke: #ffffff;
+    }
+
+    .mala-core-btn {
+      position: relative;
+      z-index: 2;
+      width: 66%;
+      height: 66%;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-subtle);
+      background: radial-gradient(circle at 35% 30%, #1d2550 0%, #0d122d 68%, #070a1a 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.52), 0 0 22px rgba(253, 172, 59, 0.12);
+      transition: transform 0.16s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mala-core-btn:active {
+      transform: scale(0.96);
+    }
+
+    body.is-listening .mala-core-btn {
+      border-color: var(--border-active);
+    }
+
+    body.is-speaking .mala-core-btn {
+      border-color: var(--gold-bright);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.52), 0 0 34px rgba(253, 172, 59, 0.35);
+    }
+
+    body.is-alert-107 .mala-core-btn {
+      border-color: var(--gold-bright);
+    }
+
+    .count-number {
+      font-size: clamp(2.8rem, 12vw, 3.6rem);
+      font-weight: 200;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    body.is-alert-107 .count-number,
+    body.is-complete .count-number {
+      color: var(--gold-bright);
+    }
+
+    .count-target {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .core-tap-hint {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Live Status + Voice Level Meter */
+    .status-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.84rem;
+      line-height: 1.3;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 100%;
+    }
+
+    body.is-speaking .status-pill {
+      background: rgba(253, 172, 59, 0.12);
+      border-color: rgba(253, 172, 59, 0.40);
+      color: var(--gold-bright);
+    }
+
+    body.is-alert-107 .status-pill {
+      background: rgba(253, 172, 59, 0.20);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    body.is-complete .status-pill {
+      background: rgba(124, 226, 179, 0.14);
+      border-color: rgba(124, 226, 179, 0.48);
+      color: var(--mint);
+      font-weight: 600;
+    }
+
+    .meter-wrap {
+      width: min(82%, 300px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.45;
+      transition: opacity 0.25s ease;
+    }
+
+    body.is-listening .meter-wrap {
+      opacity: 1;
+    }
+
+    .meter-track {
+      position: relative;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(253, 172, 59, 0.55) 0%, var(--gold-bright) 100%);
+      transform-origin: left center;
+      transform: scaleX(var(--meter-level, 0));
+      transition: transform 0.06s linear;
+    }
+
+    .meter-threshold {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: var(--meter-thresh, 36%);
+      width: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+
+    .meter-label {
+      font-size: 0.70rem;
+      color: var(--text-dim);
+      min-width: 58px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controls */
+    .controls-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-active);
+      background: linear-gradient(135deg, rgba(253, 172, 59, 0.22) 0%, rgba(253, 172, 59, 0.10) 100%);
+      color: var(--gold-bright);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    body.is-listening .btn-primary {
+      background: rgba(253, 172, 59, 0.92);
+      border-color: var(--gold-bright);
+      color: #090c1d;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-soft {
+      min-height: 44px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.97);
+      border-color: var(--gold);
+    }
+
+    .btn-soft[disabled] {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Stats & Utility Footer */
+    .stats-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-cell {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-caption {
+      font-size: 0.70rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-utility {
+      min-height: 44px;
+      padding: 10px 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(253, 172, 59, 0.20);
+      background: rgba(14, 18, 40, 0.75);
+      color: var(--text-main);
+      font-size: 0.81rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-utility:active {
+      border-color: var(--gold);
+    }
+
+    .btn-install {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px dashed rgba(253, 172, 59, 0.30);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-install[hidden] {
+      display: none;
+    }
+
+    .app-footnote {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    /* Native Modal Dialogs (modern-web-guidance compliant) */
+    dialog {
+      margin: auto;
+      width: min(92vw, 420px);
+      max-height: min(88dvh, 720px);
+      padding: 0;
+      border: 1px solid var(--border-active);
+      border-radius: 20px;
+      background: var(--bg-card-strong);
+      color: var(--text-main);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(3, 5, 14, 0.80);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-inner {
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .btn-close-x {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.80rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-val {
+      color: var(--gold-bright);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 172, 59, 0.28);
+      background: rgba(5, 8, 20, 0.72);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-faint);
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 32px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    @supports not (accent-color: auto) {
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+      }
+      input[type="range"]::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(253, 172, 59, 0.35);
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        margin-top: -6px;
+        background: var(--gold);
+      }
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 40px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .test-sound-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .info-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .info-box summary {
+      cursor: pointer;
+      color: var(--gold-bright);
+      font-weight: 500;
+      min-height: 28px;
+    }
+
+    .info-box p {
+      margin: 8px 0 0;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-gold-solid {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--gold);
+      color: #070a18;
+      font-size: 0.90rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Calibration UI */
+    .cal-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(253, 172, 59, 0.08);
+      border: 1px solid rgba(253, 172, 59, 0.25);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cal-step-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .cal-sub-text {
+      margin: 0;
+      font-size: 0.80rem;
+      color: var(--gold-bright);
+    }
+
+    /* OLED Night Blackout Overlay */
+    .blackout-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: #000000;
+      color: rgba(253, 172, 59, 0.65);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: none;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      padding: 24px;
+    }
+
+    body.blackout-active .blackout-layer {
+      display: flex;
+    }
+
+    .blackout-count {
+      font-size: 4.2rem;
+      font-weight: 200;
+      font-variant-numeric: tabular-nums;
+      color: rgba(253, 172, 59, 0.45);
+      line-height: 1;
+    }
+
+    body.is-alert-107 .blackout-count {
+      color: rgba(255, 226, 153, 0.92);
+    }
+
+    .blackout-status {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.30);
+      letter-spacing: 0.04em;
+    }
+
+    .blackout-voice-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(253, 172, 59, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    body.is-speaking .blackout-voice-dot {
+      background: rgba(255, 226, 153, 0.85);
+      transform: scale(1.7);
+    }
+
+    .blackout-hint {
+      position: absolute;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: #0d1330;
+      border: 1px solid var(--border-active);
+      color: var(--gold-bright);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 9500;
+      max-width: min(92vw, 380px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (forced-colors: active) {
+      .mala-core-btn,
+      .btn-primary,
+      .btn-soft,
+      .btn-utility,
+      .stats-card,
+      dialog {
+        border: 2px solid ButtonText;
+      }
+      .mala-bead {
+        fill: GrayText;
+      }
+      .mala-bead.done {
+        fill: Highlight;
+      }
+      .meter-threshold {
+        background: Highlight;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header-zone">
+      <div class="brand-row">
+        <span class="brand-pill">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MASTER JAPA • v1.0.0</span>
+        </span>
+      </div>
+      <h1 class="mantra-title" id="mantraHeading">Ом Намо Бхагавате Васудевайа</h1>
+      <p class="mantra-sanskrit" id="mantraSanskrit" lang="sa">ॐ नमो भगवते वासुदेवाय</p>
+    </header>
+
+    <main class="main-stage">
+      <section class="mala-stage" aria-label="Счётчик бусин джапа-малы">
+        <div class="voice-aura" id="voiceAura" aria-hidden="true"></div>
+        <svg class="mala-svg" id="malaSvg" viewBox="0 0 280 280" aria-hidden="true"></svg>
+        <button type="button" class="mala-core-btn" id="malaCoreBtn" aria-label="Текущая бусина: 0 из 108. Нажмите для прибавления бусины вручную">
+          <span class="count-number" id="countDisplay">0</span>
+          <span class="count-target" id="targetDisplay">из 108</span>
+          <span class="core-tap-hint" id="coreHint">тап: +1 бусина</span>
+        </button>
+      </section>
+
+      <div class="status-panel">
+        <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+          Нажмите «Слушать», чтобы начать чтение
+        </div>
+
+        <div class="meter-wrap" aria-hidden="true">
+          <div class="meter-track">
+            <div class="meter-fill" id="meterFill"></div>
+            <div class="meter-threshold" id="meterThresh"></div>
+          </div>
+          <span class="meter-label" id="meterStateText">тихо</span>
+        </div>
+      </div>
+
+      <div class="controls-block">
+        <button type="button" class="btn-primary" id="toggleListenBtn">
+          <span aria-hidden="true" id="listenIcon">🎙</span>
+          <span id="listenLabel">Слушать мантры (микрофон)</span>
+        </button>
+
+        <div class="step-row">
+          <button type="button" class="btn-soft" id="minusBtn" aria-label="Уменьшить счётчик на 1 бусину">−1 бусина</button>
+          <button type="button" class="btn-soft" id="plusBtn" aria-label="Добавить 1 бусину вручную">+1 бусина</button>
+          <button type="button" class="btn-soft" id="resetBtn">↺ Сброс</button>
+        </div>
+      </div>
+
+      <section class="stats-card" aria-label="Статистика практики">
+        <div class="stat-cell">
+          <span class="stat-value" id="statRounds">0</span>
+          <span class="stat-caption">Кругов 108</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="statToday">0</span>
+          <span class="stat-caption">Сегодня</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-caption">Всего мантр</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-actions">
+      <div class="utility-grid">
+        <button type="button" class="btn-utility" id="openCalBtn">
+          <span aria-hidden="true">🎯</span>
+          <span>Под мой голос</span>
+        </button>
+        <button type="button" class="btn-utility" id="blackoutBtn">
+          <span aria-hidden="true">🌙</span>
+          <span>Тёмный экран</span>
+        </button>
+        <button type="button" class="btn-utility" id="openSettingsBtn" style="grid-column: span 2;">
+          <span aria-hidden="true">⚙️</span>
+          <span>Настройки, мантра и тест сигнала 107</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-install" id="openInstallBtn">
+        <span aria-hidden="true">📲</span>
+        <span>Добавить как приложение на экран «Домой»</span>
+      </button>
+
+      <p class="app-footnote" id="wakeHint">
+        Сигнал прозвучит после 107-й мантры • Не блокируйте экран во время счёта
+      </p>
+    </footer>
+  </div>
+
+  <!-- OLED Blackout Mode -->
+  <button type="button" class="blackout-layer" id="blackoutExitBtn" aria-label="Выйти из тёмного экрана">
+    <span class="blackout-voice-dot" aria-hidden="true"></span>
+    <span class="blackout-count" id="blackoutCount">0 / 108</span>
+    <span class="blackout-status" id="blackoutStatus">Слушаю мантры…</span>
+    <span class="blackout-hint">Коснитесь экрана, чтобы вернуть свет</span>
+  </button>
+
+  <!-- Settings Dialog -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 class="dialog-title" id="settingsTitle">Настройки чёток</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-close-x" aria-label="Закрыть настройки">✕</button>
+        </form>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="mantraInput">
+          <span>Текст мантры на экране</span>
+        </label>
+        <input class="text-input" id="mantraInput" type="text" maxlength="90" value="Ом Намо Бхагавате Васудевайа">
+        <div class="chip-group" id="mantraPresets">
+          <button type="button" class="chip-btn active" data-mantra="Ом Намо Бхагавате Васудевайа" data-sa="ॐ नमो भगवते वासुदेवाय">Васудевайа</button>
+          <button type="button" class="chip-btn" data-mantra="Ом Намах Шивая" data-sa="ॐ नमः शिवाय">Шивая</button>
+          <button type="button" class="chip-btn" data-mantra="Со Хам" data-sa="सोऽहम्">Со Хам</button>
+          <button type="button" class="chip-btn" data-mantra="Ом" data-sa="ॐ">Ом</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">
+          <span>Бусин в круге (сигнал на предпоследней)</span>
+          <span class="field-val" id="targetValLabel">108 (сигнал на 107)</span>
+        </span>
+        <div class="chip-group" id="targetPresets">
+          <button type="button" class="chip-btn active" data-target="108">108</button>
+          <button type="button" class="chip-btn" data-target="54">54</button>
+          <button type="button" class="chip-btn" data-target="27">27</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label"><span>Темп произнесения мантры</span></span>
+        <div class="chip-group" id="tempoPresets">
+          <button type="button" class="chip-btn" data-min="800" data-pause="300">Быстрый</button>
+          <button type="button" class="chip-btn active" data-min="1100" data-pause="450">Обычный</button>
+          <button type="button" class="chip-btn" data-min="1750" data-pause="600">Певучий</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="sensRange">
+          <span>Чувствительность микрофона</span>
+          <span class="field-val" id="sensValLabel">6 / 10</span>
+        </label>
+        <input id="sensRange" type="range" min="1" max="10" step="1" value="6">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="pauseRange">
+          <span>Пауза между мантрами (вдох)</span>
+          <span class="field-val" id="pauseValLabel">450 мс</span>
+        </label>
+        <input id="pauseRange" type="range" min="250" max="900" step="50" value="450">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="bellVolRange">
+          <span>Громкость сигнала 107 и чаши 108</span>
+          <span class="field-val" id="bellVolLabel">85%</span>
+        </label>
+        <input id="bellVolRange" type="range" min="15" max="100" step="5" value="85">
+      </div>
+
+      <div class="test-sound-row">
+        <button type="button" class="btn-soft" id="test107Btn">🔔 Сигнал 107</button>
+        <button type="button" class="btn-soft" id="test108Btn">🙏 Чаша 108</button>
+      </div>
+
+      <div class="field-group">
+        <label class="switch-row" for="toggleBeadClick">
+          <span>Тихий отклик на каждой бусине (1–106)</span>
+          <input type="checkbox" id="toggleBeadClick">
+        </label>
+        <label class="switch-row" for="toggleVibrate">
+          <span>Вибрация на 107 и 108 (Android)</span>
+          <input type="checkbox" id="toggleVibrate" checked>
+        </label>
+        <label class="switch-row" for="toggleAutoNext">
+          <span>Авто-переход на новый круг после 108</span>
+          <input type="checkbox" id="toggleAutoNext">
+        </label>
+        <label class="switch-row" for="toggleAgc">
+          <span>Авто-усиление микрофона (AGC)</span>
+          <input type="checkbox" id="toggleAgc" checked>
+        </label>
+        <label class="switch-row" for="toggleWakeLock">
+          <span>Удерживать экран включённым</span>
+          <input type="checkbox" id="toggleWakeLock" checked>
+        </label>
+      </div>
+
+      <details class="info-box">
+        <summary>Памятка по работе на iPhone и Android</summary>
+        <p>1. Подсчёт через микрофон работает полностью автономно на вашем устройстве — звук никуда не передаётся.</p>
+        <p>2. Браузеры на iPhone и Android отключают микрофон, если заблокировать телефон кнопкой питания или свернуть приложение. Используйте режим <strong>«Тёмный экран»</strong>, чтобы сберечь заряд.</p>
+        <p>3. На iPhone Safari не поддерживает вибрацию из веб-приложений, поэтому на 107-й бусине подаётся чистый звуковой сигнал и золотое свечение кольца.</p>
+      </details>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="resetCalBtn">Сброс калибровки</button>
+        <form method="dialog">
+          <button type="submit" class="btn-gold-solid">Готово</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 1-Mantra Calibration Dialog -->
+  <dialog id="calDialog" closedby="any" aria-labelledby="calTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 class="dialog-title" id="calTitle">Настройка под ваш голос</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-close-x" aria-label="Закрыть калибровку">✕</button>
+        </form>
+      </div>
+
+      <div class="cal-box">
+        <p class="cal-step-text" id="calStepText">
+          Приложение замерит тишину вашей комнаты (1 сек) и одно произнесение мантры, чтобы точно подстроить порог и ваш темп.
+        </p>
+        <p class="cal-sub-text" id="calSubText">Нажмите «Начать замер», затем 1 раз произнесите мантру.</p>
+      </div>
+
+      <div class="dialog-actions">
+        <form method="dialog">
+          <button type="submit" class="btn-soft">Отмена</button>
+        </form>
+        <button type="button" class="btn-gold-solid" id="startCalActionBtn">Начать замер</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Reset Confirmation Dialog -->
+  <dialog id="resetDialog" closedby="any" aria-labelledby="resetTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 class="dialog-title" id="resetTitle">Сбросить текущий круг?</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-close-x" aria-label="Закрыть окно сброса">✕</button>
+        </form>
+      </div>
+      <p class="cal-step-text">
+        Текущий счёт бусин в круге обнулится до 0. Общая статистика завершённых кругов сохранится.
+      </p>
+      <div class="dialog-actions">
+        <form method="dialog">
+          <button type="submit" class="btn-soft" autofocus>Оставить</button>
+          <button type="submit" class="btn-gold-solid" value="confirm" id="confirmResetBtn">Сбросить</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PWA Install Guide Dialog -->
+  <dialog id="installDialog" closedby="any" aria-labelledby="installTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 class="dialog-title" id="installTitle">Установка MASTER JAPA</h1>
+        <form method="dialog">
+          <button type="submit" class="btn-close-x" aria-label="Закрыть инструкцию">✕</button>
+        </form>
+      </div>
+
+      <div class="info-box" id="iosInstallBox">
+        <p><strong>iPhone (Safari):</strong></p>
+        <p>1. Нажмите «Поделиться» (квадрат со стрелкой вверх) внизу экрана.</p>
+        <p>2. Выберите пункт <strong>«На экран „Домой“»</strong>.</p>
+        <p>3. Нажмите <strong>«Добавить»</strong>. При первом запуске разрешите доступ к микрофону.</p>
+      </div>
+
+      <div class="info-box" id="androidInstallBox" hidden>
+        <p><strong>Android (Chrome):</strong></p>
+        <p>Нажмите кнопку ниже или откройте меню браузера (⋮) → <strong>«Установить приложение»</strong>.</p>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-gold-solid" id="androidPromptBtn" hidden>Установить сейчас</button>
+        <form method="dialog">
+          <button type="submit" class="btn-soft">Понятно</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="japa-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const { MantraDetector, MalaSession, analyzeAudioFrame, clamp } = window.MasterJapaEngine;
+      const STORAGE_KEY = 'master_japa_state_v1';
+      const SETTINGS_KEY = 'master_japa_settings_v1';
+
+      const DEFAULT_SETTINGS = {
+        mantraText: 'Ом Намо Бхагавате Васудевайа',
+        mantraSa: 'ॐ नमो भगवते वासुदेवाय',
+        targetBeads: 108,
+        sensitivity: 6,
+        minPhraseMs: 1100,
+        minPauseMs: 450,
+        bellVolume: 0.85,
+        beadClickEnabled: false,
+        vibrateEnabled: true,
+        autoNextRound: false,
+        autoGainControl: true,
+        wakeLockEnabled: true,
+        calibratedThreshold: null
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? { ...fallback, ...JSON.parse(raw) } : { ...fallback };
+        } catch (err) {
+          return { ...fallback };
+        }
+      }
+
+      const settings = loadJSON(SETTINGS_KEY, DEFAULT_SETTINGS);
+      const session = new MalaSession(loadJSON(STORAGE_KEY, {}));
+      session.setTargetBeads(settings.targetBeads);
+      session.autoNextRound = Boolean(settings.autoNextRound);
+
+      const detector = new MantraDetector({
+        sensitivity: settings.sensitivity,
+        minPhraseMs: settings.minPhraseMs,
+        minPauseMs: settings.minPauseMs,
+        calibratedThreshold: settings.calibratedThreshold
+      });
+
+      function saveAll() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(session.toJSON()));
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (err) {
+          // Ignore storage quota errors in private browsing
+        }
+      }
+
+      // DOM elements
+      const malaSvg = document.getElementById('malaSvg');
+      const malaCoreBtn = document.getElementById('malaCoreBtn');
+      const countDisplay = document.getElementById('countDisplay');
+      const targetDisplay = document.getElementById('targetDisplay');
+      const coreHint = document.getElementById('coreHint');
+      const statusPill = document.getElementById('statusPill');
+      const meterFill = document.getElementById('meterFill');
+      const meterThresh = document.getElementById('meterThresh');
+      const meterStateText = document.getElementById('meterStateText');
+      const voiceAura = document.getElementById('voiceAura');
+      const toggleListenBtn = document.getElementById('toggleListenBtn');
+      const listenIcon = document.getElementById('listenIcon');
+      const listenLabel = document.getElementById('listenLabel');
+      const minusBtn = document.getElementById('minusBtn');
+      const plusBtn = document.getElementById('plusBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const statRounds = document.getElementById('statRounds');
+      const statToday = document.getElementById('statToday');
+      const statTotal = document.getElementById('statTotal');
+      const mantraHeading = document.getElementById('mantraHeading');
+      const mantraSanskrit = document.getElementById('mantraSanskrit');
+      const wakeHint = document.getElementById('wakeHint');
+      const toastEl = document.getElementById('toastEl');
+
+      // Blackout UI
+      const blackoutBtn = document.getElementById('blackoutBtn');
+      const blackoutExitBtn = document.getElementById('blackoutExitBtn');
+      const blackoutCount = document.getElementById('blackoutCount');
+      const blackoutStatus = document.getElementById('blackoutStatus');
+
+      // Dialogs & controls
+      const settingsDialog = document.getElementById('settingsDialog');
+      const calDialog = document.getElementById('calDialog');
+      const resetDialog = document.getElementById('resetDialog');
+      const installDialog = document.getElementById('installDialog');
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const openCalBtn = document.getElementById('openCalBtn');
+      const openInstallBtn = document.getElementById('openInstallBtn');
+
+      const mantraInput = document.getElementById('mantraInput');
+      const sensRange = document.getElementById('sensRange');
+      const sensValLabel = document.getElementById('sensValLabel');
+      const pauseRange = document.getElementById('pauseRange');
+      const pauseValLabel = document.getElementById('pauseValLabel');
+      const bellVolRange = document.getElementById('bellVolRange');
+      const bellVolLabel = document.getElementById('bellVolLabel');
+      const targetValLabel = document.getElementById('targetValLabel');
+      const toggleBeadClick = document.getElementById('toggleBeadClick');
+      const toggleVibrate = document.getElementById('toggleVibrate');
+      const toggleAutoNext = document.getElementById('toggleAutoNext');
+      const toggleAgc = document.getElementById('toggleAgc');
+      const toggleWakeLock = document.getElementById('toggleWakeLock');
+      const test107Btn = document.getElementById('test107Btn');
+      const test108Btn = document.getElementById('test108Btn');
+      const resetCalBtn = document.getElementById('resetCalBtn');
+      const startCalActionBtn = document.getElementById('startCalActionBtn');
+      const calStepText = document.getElementById('calStepText');
+      const calSubText = document.getElementById('calSubText');
+      const iosInstallBox = document.getElementById('iosInstallBox');
+      const androidInstallBox = document.getElementById('androidInstallBox');
+      const androidPromptBtn = document.getElementById('androidPromptBtn');
+
+      // Runtime state
+      let audioCtx = null;
+      let masterBellGain = null;
+      let micStream = null;
+      let micSource = null;
+      let analyserNode = null;
+      let hpFilter = null;
+      let lpFilter = null;
+      let silentSink = null;
+      let timeDomainBuf = null;
+      let freqBuf = null;
+      let rafId = null;
+      let fallbackTimerId = null;
+      let isListening = false;
+      let wakeLockSentinel = null;
+      let deferredInstallPrompt = null;
+      let autoNextTimerId = null;
+      let toastTimerId = null;
+      let beadElements = [];
+      let sumeruEl = null;
+      let lastRenderKey = '';
+      let lastAudioTickTs = 0;
+
+      function showToast(msg, duration = 2800) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimerId);
+        toastTimerId = setTimeout(() => toastEl.classList.remove('show'), duration);
+      }
+
+      // Safari fallback for <dialog closedby="any">
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((dlg) => {
+          let pressedOut = false;
+          dlg.addEventListener('pointerdown', (e) => {
+            pressedOut = isOutside(e, dlg);
+          });
+          dlg.addEventListener('pointerup', (e) => {
+            if (pressedOut && isOutside(e, dlg)) {
+              dlg.close();
+            }
+          });
+        });
+      }
+
+      // Build SVG 108-bead Mala Ring
+      function buildMalaRing(total) {
+        malaSvg.innerHTML = '';
+        beadElements = [];
+        const cx = 140;
+        const cy = 140;
+        const ringR = 122;
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        const thread = document.createElementNS(svgNS, 'circle');
+        thread.setAttribute('cx', String(cx));
+        thread.setAttribute('cy', String(cy));
+        thread.setAttribute('r', String(ringR));
+        thread.setAttribute('fill', 'none');
+        thread.setAttribute('stroke', 'rgba(253, 172, 59, 0.16)');
+        thread.setAttribute('stroke-width', '1');
+        malaSvg.appendChild(thread);
+
+        const beadR = clamp((2 * Math.PI * ringR) / (total * 2.95), 2.1, 4.6);
+        const alertAt = session.getAlertBead();
+
+        for (let i = 1; i < total; i++) {
+          // Distribute beads clockwise starting right after Sumeru at 12 o'clock
+          const angle = -Math.PI / 2 + (2 * Math.PI * i) / total;
+          const bx = cx + ringR * Math.cos(angle);
+          const by = cy + ringR * Math.sin(angle);
+          const c = document.createElementNS(svgNS, 'circle');
+          c.setAttribute('cx', bx.toFixed(2));
+          c.setAttribute('cy', by.toFixed(2));
+
+          let r = beadR;
+          const classes = ['mala-bead'];
+          if (total === 108 && (i === 27 || i === 54 || i === 81)) {
+            classes.push('marker-quarter');
+            r = beadR * 1.25;
+          }
+          if (i === alertAt) {
+            classes.push('bead-107');
+            r = beadR * 1.38;
+          }
+          c.setAttribute('r', r.toFixed(2));
+          c.setAttribute('class', classes.join(' '));
+          malaSvg.appendChild(c);
+          beadElements.push({ index: i, el: c, baseClass: classes.join(' ') });
+        }
+
+        // Sumeru / Guru Crown Bead (bead #108 at top 12 o'clock)
+        const sumeru = document.createElementNS(svgNS, 'circle');
+        sumeru.setAttribute('cx', String(cx));
+        sumeru.setAttribute('cy', String(cy - ringR));
+        sumeru.setAttribute('r', String(Math.max(4.6, beadR * 1.9)));
+        sumeru.setAttribute('class', 'mala-sumeru');
+        malaSvg.appendChild(sumeru);
+        sumeruEl = sumeru;
+
+        // Tiny finial crown above Sumeru
+        const finial = document.createElementNS(svgNS, 'circle');
+        finial.setAttribute('cx', String(cx));
+        finial.setAttribute('cy', String(cy - ringR - 8));
+        finial.setAttribute('r', '2');
+        finial.setAttribute('fill', 'rgba(255, 226, 153, 0.7)');
+        malaSvg.appendChild(finial);
+      }
+
+      function renderMalaState(detectorState = 'IDLE', force = false) {
+        const count = session.count;
+        const target = session.targetBeads;
+        const renderKey = `${count}|${target}|${isListening}|${detectorState}|${session.roundsCompleted}|${session.todayCount}|${session.lifetimeCount}`;
+        if (!force && renderKey === lastRenderKey) return;
+        lastRenderKey = renderKey;
+
+        const alertAt = session.getAlertBead();
+        const isAlert = count === alertAt;
+        const isComplete = count >= target;
+
+        document.body.classList.toggle('is-listening', isListening);
+        document.body.classList.toggle('is-speaking', isListening && (detectorState === 'SPEAKING' || detectorState === 'PAUSING'));
+        document.body.classList.toggle('is-alert-107', isAlert);
+        document.body.classList.toggle('is-complete', isComplete);
+
+        countDisplay.textContent = String(count);
+        targetDisplay.textContent = isAlert
+          ? `из ${target} • финал`
+          : `из ${target}`;
+        malaCoreBtn.setAttribute(
+          'aria-label',
+          `Текущая бусина: ${count} из ${target}. Нажмите для прибавления бусины вручную`
+        );
+
+        blackoutCount.textContent = `${count} / ${target}`;
+
+        for (let i = 0; i < beadElements.length; i++) {
+          const item = beadElements[i];
+          const done = item.index <= count;
+          const activeNext = isListening && (detectorState === 'SPEAKING' || detectorState === 'PAUSING') && item.index === count + 1;
+          item.el.setAttribute(
+            'class',
+            item.baseClass + (done ? ' done' : '') + (activeNext ? ' active-next' : '')
+          );
+        }
+        if (sumeruEl) {
+          sumeruEl.setAttribute('class', 'mala-sumeru' + (isComplete ? ' complete' : ''));
+        }
+
+        // Update status pill
+        let statusText = 'Нажмите «Слушать», чтобы начать джапу';
+        let blackoutTxt = 'Нажмите на паузе для возврата';
+
+        if (isComplete) {
+          statusText = `🙏 Круг ${target} завершён!`;
+          blackoutTxt = `🙏 Круг ${target} завершён`;
+        } else if (isAlert) {
+          statusText = `🔔 Сигнал ${alertAt}! Произнесите ${target}-ю мантру`;
+          blackoutTxt = `🔔 ${alertAt} пройдена — читайте ${target}-ю`;
+        } else if (isListening) {
+          if (detectorState === 'SPEAKING' || detectorState === 'PAUSING') {
+            statusText = '✨ Слышу мантру…';
+            blackoutTxt = '✨ Слышу мантру…';
+          } else if (detectorState === 'LOCKOUT') {
+            statusText = '🔔 Сигнал…';
+            blackoutTxt = '🔔 Сигнал…';
+          } else {
+            statusText = '🎙 Слушаю… произносите мантру';
+            blackoutTxt = '🎙 Слушаю мантры…';
+          }
+        } else if (count > 0) {
+          statusText = `Пауза • Пройдено ${count} из ${target}`;
+          blackoutTxt = `Пауза • ${count} / ${target}`;
+        }
+
+        statusPill.textContent = statusText;
+        blackoutStatus.textContent = blackoutTxt;
+
+        listenIcon.textContent = isListening ? '⏸' : '🎙';
+        listenLabel.textContent = isListening ? 'Пауза (микрофон активен)' : 'Слушать мантры (микрофон)';
+        coreHint.textContent = isComplete ? 'тап: новый круг' : 'тап: +1 бусина';
+
+        minusBtn.disabled = count <= 0;
+        resetBtn.disabled = count <= 0;
+
+        statRounds.textContent = String(session.roundsCompleted);
+        statToday.textContent = String(session.todayCount);
+        statTotal.textContent = String(session.lifetimeCount);
+      }
+
+      function renderSettingsUI() {
+        mantraHeading.textContent = settings.mantraText || DEFAULT_SETTINGS.mantraText;
+        mantraSanskrit.textContent = settings.mantraSa || '';
+        mantraSanskrit.hidden = !settings.mantraSa;
+
+        mantraInput.value = settings.mantraText;
+        sensRange.value = String(settings.sensitivity);
+        sensValLabel.textContent = `${settings.sensitivity} / 10`;
+        pauseRange.value = String(settings.minPauseMs);
+        pauseValLabel.textContent = `${settings.minPauseMs} мс`;
+        const volPct = Math.round(settings.bellVolume * 100);
+        bellVolRange.value = String(volPct);
+        bellVolLabel.textContent = `${volPct}%`;
+        targetValLabel.textContent = `${settings.targetBeads} (сигнал на ${session.getAlertBead()})`;
+        wakeHint.textContent = `Сигнал прозвучит после ${session.getAlertBead()}-й мантры • Не блокируйте экран во время счёта`;
+
+        toggleBeadClick.checked = settings.beadClickEnabled;
+        toggleVibrate.checked = settings.vibrateEnabled;
+        toggleAutoNext.checked = settings.autoNextRound;
+        toggleAgc.checked = settings.autoGainControl;
+        toggleWakeLock.checked = settings.wakeLockEnabled;
+
+        document.querySelectorAll('#targetPresets .chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.target) === settings.targetBeads);
+        });
+        document.querySelectorAll('#tempoPresets .chip-btn').forEach((btn) => {
+          const match =
+            Number(btn.dataset.min) === settings.minPhraseMs &&
+            Number(btn.dataset.pause) === settings.minPauseMs;
+          btn.classList.toggle('active', match);
+        });
+        document.querySelectorAll('#mantraPresets .chip-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mantra === settings.mantraText);
+        });
+      }
+
+      // AudioContext & Harmonic Bell Synthesis (iOS Safari hardened)
+      function ensureAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+
+        if (!audioCtx || audioCtx.state === 'closed') {
+          audioCtx = new AudioCtx();
+          const comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.setValueAtTime(-12, audioCtx.currentTime);
+          comp.knee.setValueAtTime(14, audioCtx.currentTime);
+          comp.ratio.setValueAtTime(6, audioCtx.currentTime);
+          comp.attack.setValueAtTime(0.005, audioCtx.currentTime);
+          comp.release.setValueAtTime(0.18, audioCtx.currentTime);
+
+          masterBellGain = audioCtx.createGain();
+          masterBellGain.gain.setValueAtTime(settings.bellVolume, audioCtx.currentTime);
+          masterBellGain.connect(comp);
+          comp.connect(audioCtx.destination);
+
+          audioCtx.onstatechange = () => {
+            if (isListening && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+              audioCtx.resume().catch(() => {});
+            }
+          };
+        }
+
+        if (masterBellGain) {
+          masterBellGain.gain.setTargetAtTime(settings.bellVolume, audioCtx.currentTime, 0.02);
+        }
+        return audioCtx;
+      }
+
+      function unlockAudioSession() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return null;
+        if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+          ctx.resume().catch(() => {});
+        }
+        try {
+          const buf = ctx.createBuffer(1, 1, ctx.sampleRate);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.connect(ctx.destination);
+          src.start(0);
+        } catch (err) {
+          // Ignore unlock failure
+        }
+        return ctx;
+      }
+
+      function schedulePureHarmonic(ctx, freq, startOffset, duration, peakGain) {
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(masterBellGain);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      }
+
+      function playSignal107() {
+        const ctx = unlockAudioSession();
+        if (!ctx) return;
+        detector.setLockout(1050, performance.now());
+
+        // Crisp luminous two-chime temple bell (880 Hz + 1318.5 Hz + warm 440 Hz body)
+        schedulePureHarmonic(ctx, 440, 0.00, 0.72, 0.24);
+        schedulePureHarmonic(ctx, 880, 0.00, 0.78, 0.48);
+        schedulePureHarmonic(ctx, 1318.5, 0.00, 0.55, 0.22);
+
+        schedulePureHarmonic(ctx, 528, 0.20, 0.85, 0.22);
+        schedulePureHarmonic(ctx, 1056, 0.20, 0.90, 0.45);
+      }
+
+      function playCompletion108() {
+        const ctx = unlockAudioSession();
+        if (!ctx) return;
+        detector.setLockout(1600, performance.now());
+
+        // Deep peaceful Tibetan singing bowl triad
+        schedulePureHarmonic(ctx, 216, 0.00, 2.4, 0.22);
+        schedulePureHarmonic(ctx, 432, 0.00, 2.7, 0.46);
+        schedulePureHarmonic(ctx, 648, 0.02, 2.1, 0.26);
+        schedulePureHarmonic(ctx, 864, 0.03, 1.5, 0.14);
+      }
+
+      function playBeadClick() {
+        const ctx = unlockAudioSession();
+        if (!ctx) return;
+        detector.setLockout(190, performance.now());
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+        osc.connect(gain);
+        gain.connect(masterBellGain);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function triggerVibration(pattern) {
+        if (settings.vibrateEnabled && typeof navigator.vibrate === 'function') {
+          try {
+            navigator.vibrate(pattern);
+          } catch (err) {
+            // Ignored on iOS Safari
+          }
+        }
+      }
+
+      function handleCountIncrement(source) {
+        clearTimeout(autoNextTimerId);
+        const res = session.increment();
+        if (!res.changed) return;
+
+        saveAll();
+
+        if (res.isAlertBead) {
+          playSignal107();
+          triggerVibration([140, 80, 180]);
+        } else if (res.isComplete) {
+          playCompletion108();
+          triggerVibration([180, 90, 180, 90, 320]);
+          if (settings.autoNextRound) {
+            autoNextTimerId = setTimeout(() => {
+              session.resetRound();
+              saveAll();
+              renderMalaState(detector.state);
+              showToast('Начат следующий круг джапы');
+            }, 4200);
+          } else if (isListening) {
+            stopListening('completed');
+          }
+        } else if (settings.beadClickEnabled && source === 'voice') {
+          playBeadClick();
+        }
+
+        renderMalaState(detector.state);
+      }
+
+      // Screen Wake Lock
+      async function requestWakeLock() {
+        if (!settings.wakeLockEnabled || !('wakeLock' in navigator)) return;
+        try {
+          if (wakeLockSentinel) return;
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        } catch (err) {
+          // Non-fatal if Low Power Mode or older WebKit denies WakeLock
+        }
+      }
+
+      function releaseWakeLock() {
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release().catch(() => {});
+          wakeLockSentinel = null;
+        }
+      }
+
+      // Audio Processing Loop
+      function teardownMicNodes() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (fallbackTimerId) {
+          clearInterval(fallbackTimerId);
+          fallbackTimerId = null;
+        }
+        try { micSource && micSource.disconnect(); } catch (e) {}
+        try { hpFilter && hpFilter.disconnect(); } catch (e) {}
+        try { lpFilter && lpFilter.disconnect(); } catch (e) {}
+        try { analyserNode && analyserNode.disconnect(); } catch (e) {}
+        try { silentSink && silentSink.disconnect(); } catch (e) {}
+
+        micSource = null;
+        hpFilter = null;
+        lpFilter = null;
+        analyserNode = null;
+        silentSink = null;
+
+        if (micStream) {
+          micStream.getTracks().forEach((t) => {
+            try { t.stop(); } catch (e) {}
+          });
+          micStream = null;
+        }
+      }
+
+      function processAudioTick() {
+        if (!isListening || !analyserNode || !audioCtx) return;
+        lastAudioTickTs = performance.now();
+        if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+          audioCtx.resume().catch(() => {});
+        }
+
+        if (typeof analyserNode.getFloatTimeDomainData === 'function') {
+          analyserNode.getFloatTimeDomainData(timeDomainBuf);
+        } else {
+          const byteBuf = new Uint8Array(analyserNode.fftSize);
+          analyserNode.getByteTimeDomainData(byteBuf);
+          for (let i = 0; i < byteBuf.length; i++) {
+            timeDomainBuf[i] = (byteBuf[i] - 128) / 128;
+          }
+        }
+        analyserNode.getByteFrequencyData(freqBuf);
+
+        const { rms, voiceRatio } = analyzeAudioFrame(
+          timeDomainBuf,
+          freqBuf,
+          audioCtx.sampleRate,
+          analyserNode.fftSize
+        );
+        const nowMs = performance.now();
+        const result = detector.processFrame({ rms, voiceRatio, nowMs });
+
+        // Update meter & aura via CSS variables
+        const levelScale = clamp(result.normalizedLevel, 0, 1);
+        meterFill.style.setProperty('--meter-level', levelScale.toFixed(3));
+        const threshPct = clamp((result.threshold / Math.max(result.threshold * 2.4, 0.02)) * 100, 15, 78);
+        meterThresh.style.setProperty('--meter-thresh', `${threshPct.toFixed(1)}%`);
+
+        voiceAura.style.setProperty('--voice-scale', (0.94 + levelScale * 0.24).toFixed(3));
+        voiceAura.style.setProperty('--voice-opacity', (0.10 + levelScale * 0.65).toFixed(2));
+
+        if (result.state === 'CAL_SILENCE') {
+          calStepText.textContent = 'Тишина… измеряю фон комнаты';
+          calSubText.textContent = 'Помолчите 1 секунду';
+          meterStateText.textContent = 'замер';
+        } else if (result.state === 'CAL_LISTEN') {
+          calStepText.textContent = 'Произнесите мантру 1 раз в своём обычном темпе';
+          calSubText.textContent = result.phraseElapsedMs > 0
+            ? `Запись голоса: ${(result.phraseElapsedMs / 1000).toFixed(1)} с…`
+            : 'Жду начала вашего голоса…';
+          meterStateText.textContent = 'обучение';
+        } else if (result.state === 'SPEAKING' || result.state === 'PAUSING') {
+          meterStateText.textContent = `${(result.phraseElapsedMs / 1000).toFixed(1)} с`;
+        } else {
+          meterStateText.textContent = 'слушаю';
+        }
+
+        if (result.event) {
+          if (result.event.type === 'counted') {
+            handleCountIncrement('voice');
+          } else if (result.event.type === 'calibrated') {
+            const cal = result.event.result;
+            settings.calibratedThreshold = cal.threshold;
+            settings.minPhraseMs = cal.minPhraseMs;
+            settings.sensitivity = 6;
+            saveAll();
+            renderSettingsUI();
+            if (calDialog.open) {
+              calDialog.close();
+            }
+            showToast(
+              `🎯 Настроено! Длительность: ${(cal.measuredDurationMs / 1000).toFixed(1)} с`,
+              3600
+            );
+          }
+        }
+
+        renderMalaState(result.state);
+      }
+
+      function startLoop() {
+        const tick = () => {
+          if (!isListening) return;
+          processAudioTick();
+          rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
+        // Safety fallback if rAF throttles during system transitions
+        fallbackTimerId = setInterval(() => {
+          if (isListening && performance.now() - lastAudioTickTs > 110) {
+            processAudioTick();
+          }
+        }, 120);
+      }
+
+      async function startListening() {
+        if (isListening) return true;
+
+        if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Микрофон недоступен: откройте страницу по HTTPS в Safari или Chrome', 4500);
+          return false;
+        }
+
+        // If round already finished at 108, start fresh round cleanly
+        if (session.count >= session.targetBeads) {
+          session.resetRound();
+          saveAll();
+        }
+
+        // Unlock AudioContext inside synchronous tap gesture before awaiting mic permission
+        const ctx = unlockAudioSession();
+        if (!ctx) {
+          showToast('Браузер не поддерживает Web Audio API', 4000);
+          return false;
+        }
+
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: settings.autoGainControl
+            }
+          });
+        } catch (err) {
+          const msg = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')
+            ? 'Доступ к микрофону запрещён. Разрешите микрофон в настройках браузера.'
+            : 'Не удалось включить микрофон. Проверьте разрешения устройства.';
+          showToast(msg, 4500);
+          return false;
+        }
+
+        try {
+          if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+            await ctx.resume();
+          }
+
+          micSource = ctx.createMediaStreamSource(micStream);
+          hpFilter = ctx.createBiquadFilter();
+          hpFilter.type = 'highpass';
+          hpFilter.frequency.value = 95;
+          hpFilter.Q.value = 0.707;
+
+          lpFilter = ctx.createBiquadFilter();
+          lpFilter.type = 'lowpass';
+          lpFilter.frequency.value = 2800;
+          lpFilter.Q.value = 0.707;
+
+          analyserNode = ctx.createAnalyser();
+          analyserNode.fftSize = 1024;
+          analyserNode.smoothingTimeConstant = 0.25;
+
+          silentSink = ctx.createGain();
+          silentSink.gain.value = 0;
+
+          micSource.connect(hpFilter);
+          hpFilter.connect(lpFilter);
+          lpFilter.connect(analyserNode);
+          analyserNode.connect(silentSink);
+          silentSink.connect(ctx.destination);
+
+          timeDomainBuf = new Float32Array(analyserNode.fftSize);
+          freqBuf = new Uint8Array(analyserNode.frequencyBinCount);
+
+          micStream.getAudioTracks().forEach((track) => {
+            track.addEventListener('ended', () => {
+              if (isListening) {
+                stopListening('system_ended');
+                showToast('Микрофон приостановлен системой', 3500);
+              }
+            });
+          });
+
+          detector.reset();
+          isListening = true;
+          startLoop();
+          requestWakeLock();
+          renderMalaState('IDLE');
+          return true;
+        } catch (err) {
+          teardownMicNodes();
+          showToast('Ошибка инициализации аудио-анализатора', 4000);
+          return false;
+        }
+      }
+
+      function stopListening(reason = 'manual') {
+        if (!isListening && !micStream) return;
+        isListening = false;
+        detector.cancelCalibration();
+        teardownMicNodes();
+        releaseWakeLock();
+
+        meterFill.style.setProperty('--meter-level', '0');
+        voiceAura.style.setProperty('--voice-scale', '0.96');
+        voiceAura.style.setProperty('--voice-opacity', '0.12');
+        meterStateText.textContent = reason === 'completed' ? 'готово' : 'пауза';
+
+        renderMalaState('IDLE');
+      }
+
+      // UI Event Listeners
+      toggleListenBtn.addEventListener('click', () => {
+        if (isListening) {
+          stopListening('manual');
+        } else {
+          startListening();
+        }
+      });
+
+      malaCoreBtn.addEventListener('click', () => {
+        unlockAudioSession();
+        if (session.count >= session.targetBeads) {
+          session.resetRound();
+          saveAll();
+          renderMalaState(detector.state);
+          showToast('Начат новый круг');
+          return;
+        }
+        handleCountIncrement('manual');
+      });
+
+      plusBtn.addEventListener('click', () => {
+        unlockAudioSession();
+        if (session.count >= session.targetBeads) {
+          session.resetRound();
+          saveAll();
+        }
+        handleCountIncrement('manual');
+      });
+
+      minusBtn.addEventListener('click', () => {
+        const res = session.decrement();
+        if (res.changed) {
+          saveAll();
+          renderMalaState(detector.state);
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (session.count <= 0) return;
+        resetDialog.showModal();
+      });
+
+      resetDialog.addEventListener('close', () => {
+        const val = resetDialog.returnValue;
+        resetDialog.returnValue = '';
+        if (val === 'confirm') {
+          clearTimeout(autoNextTimerId);
+          session.resetRound();
+          saveAll();
+          renderMalaState(detector.state);
+          showToast('Круг обнулён до 0');
+        }
+      });
+
+      // Settings Dialog
+      openSettingsBtn.addEventListener('click', () => {
+        renderSettingsUI();
+        settingsDialog.showModal();
+      });
+
+      mantraInput.addEventListener('input', () => {
+        const txt = mantraInput.value.trim();
+        settings.mantraText = txt || DEFAULT_SETTINGS.mantraText;
+        const matched = Array.from(document.querySelectorAll('#mantraPresets .chip-btn')).find(
+          (b) => b.dataset.mantra === settings.mantraText
+        );
+        settings.mantraSa = matched ? matched.dataset.sa : '';
+        saveAll();
+        renderSettingsUI();
+      });
+
+      document.getElementById('mantraPresets').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        settings.mantraText = btn.dataset.mantra;
+        settings.mantraSa = btn.dataset.sa || '';
+        saveAll();
+        renderSettingsUI();
+      });
+
+      document.getElementById('targetPresets').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        const nextTarget = Number(btn.dataset.target);
+        settings.targetBeads = nextTarget;
+        session.setTargetBeads(nextTarget);
+        buildMalaRing(nextTarget);
+        saveAll();
+        renderSettingsUI();
+        renderMalaState(detector.state);
+      });
+
+      document.getElementById('tempoPresets').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        settings.minPhraseMs = Number(btn.dataset.min);
+        settings.minPauseMs = Number(btn.dataset.pause);
+        detector.updateConfig({
+          minPhraseMs: settings.minPhraseMs,
+          minPauseMs: settings.minPauseMs
+        });
+        saveAll();
+        renderSettingsUI();
+      });
+
+      sensRange.addEventListener('input', () => {
+        settings.sensitivity = Number(sensRange.value);
+        detector.updateConfig({ sensitivity: settings.sensitivity });
+        saveAll();
+        renderSettingsUI();
+      });
+
+      pauseRange.addEventListener('input', () => {
+        settings.minPauseMs = Number(pauseRange.value);
+        detector.updateConfig({ minPauseMs: settings.minPauseMs });
+        saveAll();
+        renderSettingsUI();
+      });
+
+      bellVolRange.addEventListener('input', () => {
+        settings.bellVolume = Number(bellVolRange.value) / 100;
+        if (masterBellGain && audioCtx) {
+          masterBellGain.gain.setTargetAtTime(settings.bellVolume, audioCtx.currentTime, 0.02);
+        }
+        saveAll();
+        renderSettingsUI();
+      });
+
+      test107Btn.addEventListener('click', () => {
+        playSignal107();
+        triggerVibration([140, 80, 180]);
+      });
+
+      test108Btn.addEventListener('click', () => {
+        playCompletion108();
+        triggerVibration([180, 90, 180, 90, 320]);
+      });
+
+      toggleBeadClick.addEventListener('change', () => {
+        settings.beadClickEnabled = toggleBeadClick.checked;
+        saveAll();
+      });
+
+      toggleVibrate.addEventListener('change', () => {
+        settings.vibrateEnabled = toggleVibrate.checked;
+        saveAll();
+      });
+
+      toggleAutoNext.addEventListener('change', () => {
+        settings.autoNextRound = toggleAutoNext.checked;
+        session.autoNextRound = settings.autoNextRound;
+        saveAll();
+      });
+
+      toggleAgc.addEventListener('change', async () => {
+        settings.autoGainControl = toggleAgc.checked;
+        saveAll();
+        if (isListening) {
+          stopListening('reconfigure');
+          await startListening();
+        }
+      });
+
+      toggleWakeLock.addEventListener('change', () => {
+        settings.wakeLockEnabled = toggleWakeLock.checked;
+        saveAll();
+        if (settings.wakeLockEnabled && isListening) {
+          requestWakeLock();
+        } else {
+          releaseWakeLock();
+        }
+      });
+
+      resetCalBtn.addEventListener('click', () => {
+        settings.calibratedThreshold = null;
+        settings.minPhraseMs = DEFAULT_SETTINGS.minPhraseMs;
+        settings.minPauseMs = DEFAULT_SETTINGS.minPauseMs;
+        settings.sensitivity = DEFAULT_SETTINGS.sensitivity;
+        detector.updateConfig({
+          calibratedThreshold: null,
+          minPhraseMs: settings.minPhraseMs,
+          minPauseMs: settings.minPauseMs,
+          sensitivity: settings.sensitivity
+        });
+        saveAll();
+        renderSettingsUI();
+        showToast('Калибровка сброшена к стандартным параметрам');
+      });
+
+      // Calibration Flow
+      openCalBtn.addEventListener('click', () => {
+        calStepText.textContent =
+          'Приложение замерит тишину вашей комнаты (1 сек) и одно произнесение мантры, чтобы точно подстроить порог и ваш темп.';
+        calSubText.textContent = 'Нажмите «Начать замер», затем 1 раз произнесите мантру.';
+        startCalActionBtn.disabled = false;
+        calDialog.showModal();
+      });
+
+      startCalActionBtn.addEventListener('click', async () => {
+        startCalActionBtn.disabled = true;
+        const ok = await startListening();
+        if (!ok) {
+          startCalActionBtn.disabled = false;
+          return;
+        }
+        detector.startCalibration(performance.now());
+      });
+
+      calDialog.addEventListener('close', () => {
+        if (detector.state === 'CAL_SILENCE' || detector.state === 'CAL_LISTEN') {
+          detector.cancelCalibration();
+        }
+        startCalActionBtn.disabled = false;
+      });
+
+      // OLED Blackout Mode
+      blackoutBtn.addEventListener('click', () => {
+        document.body.classList.add('blackout-active');
+        if (!isListening && session.count < session.targetBeads) {
+          startListening();
+        }
+      });
+
+      blackoutExitBtn.addEventListener('click', () => {
+        document.body.classList.remove('blackout-active');
+      });
+
+      // PWA Install Guide & Service Worker
+      function isStandaloneMode() {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      }
+
+      if (isStandaloneMode()) {
+        openInstallBtn.hidden = true;
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        androidPromptBtn.hidden = false;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        openInstallBtn.hidden = true;
+        if (installDialog.open) installDialog.close();
+        showToast('MASTER JAPA установлено на устройство');
+      });
+
+      openInstallBtn.addEventListener('click', () => {
+        const isAndroid = /android/i.test(navigator.userAgent);
+        iosInstallBox.hidden = isAndroid;
+        androidInstallBox.hidden = !isAndroid;
+        androidPromptBtn.hidden = !deferredInstallPrompt;
+        installDialog.showModal();
+      });
+
+      androidPromptBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (err) {}
+        deferredInstallPrompt = null;
+        androidPromptBtn.hidden = true;
+      });
+
+      // Visibility & Lifecycle Resilience
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && isListening) {
+          requestWakeLock();
+          if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+            audioCtx.resume().catch(() => {});
+          }
+          const trackEnded =
+            micStream && micStream.getAudioTracks().some((t) => t.readyState === 'ended');
+          if (trackEnded) {
+            stopListening('system_ended');
+            showToast('Телефон приостановил микрофон в фоне. Нажмите «Слушать», чтобы продолжить.', 4200);
+          }
+        }
+      });
+
+      // Register isolated Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+            console.warn('SW registration skipped:', err);
+          });
+        });
+      }
+
+      // Initialize UI
+      buildMalaRing(settings.targetBeads);
+      renderSettingsUI();
+      renderMalaState('IDLE');
+    })();
+  </script>
+</body>
+</html>
