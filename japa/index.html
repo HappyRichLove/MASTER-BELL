@@ -655,6 +655,8 @@
       color: var(--gold-bright);
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .text-input {
@@ -926,7 +928,7 @@
       <div class="brand-row">
         <span class="brand-pill">
           <span class="brand-dot" aria-hidden="true"></span>
-          <span>MASTER JAPA • v1.0.0</span>
+          <span>MASTER JAPA • v1.0.1</span>
         </span>
       </div>
       <h1 class="mantra-title" id="mantraHeading">Ом Намо Бхагавате Васудевайа</h1>
@@ -1038,10 +1040,10 @@
         </label>
         <input class="text-input" id="mantraInput" type="text" maxlength="90" value="Ом Намо Бхагавате Васудевайа">
         <div class="chip-group" id="mantraPresets">
-          <button type="button" class="chip-btn active" data-mantra="Ом Намо Бхагавате Васудевайа" data-sa="ॐ नमो भगवते वासुदेवाय">Васудевайа</button>
-          <button type="button" class="chip-btn" data-mantra="Ом Намах Шивая" data-sa="ॐ नमः शिवाय">Шивая</button>
-          <button type="button" class="chip-btn" data-mantra="Со Хам" data-sa="सोऽहम्">Со Хам</button>
-          <button type="button" class="chip-btn" data-mantra="Ом" data-sa="ॐ">Ом</button>
+          <button type="button" class="chip-btn active" data-mantra="Ом Намо Бхагавате Васудевайа" data-sa="ॐ नमो भगवते वासुदेवाय" data-min="1600" data-pause="420" data-bridge="1500">Васудевайа</button>
+          <button type="button" class="chip-btn" data-mantra="Ом Намах Шивая" data-sa="ॐ नमः शिवाय" data-min="1050" data-pause="420" data-bridge="900">Шивая</button>
+          <button type="button" class="chip-btn" data-mantra="Со Хам" data-sa="सोऽहम्" data-min="550" data-pause="350" data-bridge="450">Со Хам</button>
+          <button type="button" class="chip-btn" data-mantra="Ом" data-sa="ॐ" data-min="550" data-pause="350" data-bridge="450">Ом</button>
         </div>
       </div>
 
@@ -1060,9 +1062,9 @@
       <div class="field-group">
         <span class="field-label"><span>Темп произнесения мантры</span></span>
         <div class="chip-group" id="tempoPresets">
-          <button type="button" class="chip-btn" data-min="800" data-pause="300">Быстрый</button>
-          <button type="button" class="chip-btn active" data-min="1100" data-pause="450">Обычный</button>
-          <button type="button" class="chip-btn" data-min="1750" data-pause="600">Певучий</button>
+          <button type="button" class="chip-btn" data-min="1200" data-pause="320" data-bridge="1100">Быстрый</button>
+          <button type="button" class="chip-btn active" data-min="1600" data-pause="420" data-bridge="1500">Обычный</button>
+          <button type="button" class="chip-btn" data-min="2100" data-pause="550" data-bridge="1900">Певучий</button>
         </div>
       </div>
 
@@ -1075,11 +1077,27 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="pauseRange">
-          <span>Пауза между мантрами (вдох)</span>
-          <span class="field-val" id="pauseValLabel">450 мс</span>
+        <label class="field-label" for="minPhraseRange">
+          <span>Мин. длина всей мантры (отсекает половину)</span>
+          <span class="field-val" id="minPhraseValLabel">1600 мс</span>
         </label>
-        <input id="pauseRange" type="range" min="250" max="900" step="50" value="450">
+        <input id="minPhraseRange" type="range" min="500" max="3500" step="50" value="1600">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="bridgeRange">
+          <span>Микропауза внутри мантры (после «бхагавате»)</span>
+          <span class="field-val" id="bridgeValLabel">1500 мс</span>
+        </label>
+        <input id="bridgeRange" type="range" min="500" max="2500" step="100" value="1500">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="pauseRange">
+          <span>Пауза в конце мантры (после «Васудевайа»)</span>
+          <span class="field-val" id="pauseValLabel">420 мс</span>
+        </label>
+        <input id="pauseRange" type="range" min="250" max="1200" step="50" value="420">
       </div>
 
       <div class="field-group">
@@ -1146,15 +1164,16 @@
 
       <div class="cal-box">
         <p class="cal-step-text" id="calStepText">
-          Приложение замерит тишину вашей комнаты (1 сек) и одно произнесение мантры, чтобы точно подстроить порог и ваш темп.
+          Приложение замерит тишину вашей комнаты (1 сек) и одно полное произнесение мантры — можно с привычной микропаузой после «бхагавате».
         </p>
-        <p class="cal-sub-text" id="calSubText">Нажмите «Начать замер», затем 1 раз произнесите мантру.</p>
+        <p class="cal-sub-text" id="calSubText">Нажмите «Начать замер», затем 1 раз произнесите мантру целиком.</p>
       </div>
 
       <div class="dialog-actions">
         <form method="dialog">
           <button type="submit" class="btn-soft">Отмена</button>
         </form>
+        <button type="button" class="btn-gold-solid" id="finishCalActionBtn" hidden>Я дочитал мантру</button>
         <button type="button" class="btn-gold-solid" id="startCalActionBtn">Начать замер</button>
       </div>
     </div>
@@ -1224,12 +1243,14 @@
       const SETTINGS_KEY = 'master_japa_settings_v1';
 
       const DEFAULT_SETTINGS = {
+        settingsVersion: 2,
         mantraText: 'Ом Намо Бхагавате Васудевайа',
         mantraSa: 'ॐ नमो भगवते वासुदेवाय',
         targetBeads: 108,
         sensitivity: 6,
-        minPhraseMs: 1100,
-        minPauseMs: 450,
+        minPhraseMs: 1600,
+        minPauseMs: 420,
+        maxBridgeMs: 1500,
         bellVolume: 0.85,
         beadClickEnabled: false,
         vibrateEnabled: true,
@@ -1249,6 +1270,16 @@
       }
 
       const settings = loadJSON(SETTINGS_KEY, DEFAULT_SETTINGS);
+      if (!settings.settingsVersion || settings.settingsVersion < 2) {
+        settings.settingsVersion = 2;
+        settings.calibratedThreshold = null;
+        if (settings.mantraText === DEFAULT_SETTINGS.mantraText) {
+          settings.minPhraseMs = DEFAULT_SETTINGS.minPhraseMs;
+          settings.minPauseMs = DEFAULT_SETTINGS.minPauseMs;
+          settings.maxBridgeMs = DEFAULT_SETTINGS.maxBridgeMs;
+        }
+      }
+
       const session = new MalaSession(loadJSON(STORAGE_KEY, {}));
       session.setTargetBeads(settings.targetBeads);
       session.autoNextRound = Boolean(settings.autoNextRound);
@@ -1257,6 +1288,7 @@
         sensitivity: settings.sensitivity,
         minPhraseMs: settings.minPhraseMs,
         minPauseMs: settings.minPauseMs,
+        maxBridgeMs: settings.maxBridgeMs,
         calibratedThreshold: settings.calibratedThreshold
       });
 
@@ -1312,6 +1344,10 @@
       const mantraInput = document.getElementById('mantraInput');
       const sensRange = document.getElementById('sensRange');
       const sensValLabel = document.getElementById('sensValLabel');
+      const minPhraseRange = document.getElementById('minPhraseRange');
+      const minPhraseValLabel = document.getElementById('minPhraseValLabel');
+      const bridgeRange = document.getElementById('bridgeRange');
+      const bridgeValLabel = document.getElementById('bridgeValLabel');
       const pauseRange = document.getElementById('pauseRange');
       const pauseValLabel = document.getElementById('pauseValLabel');
       const bellVolRange = document.getElementById('bellVolRange');
@@ -1326,6 +1362,7 @@
       const test108Btn = document.getElementById('test108Btn');
       const resetCalBtn = document.getElementById('resetCalBtn');
       const startCalActionBtn = document.getElementById('startCalActionBtn');
+      const finishCalActionBtn = document.getElementById('finishCalActionBtn');
       const calStepText = document.getElementById('calStepText');
       const calSubText = document.getElementById('calSubText');
       const iosInstallBox = document.getElementById('iosInstallBox');
@@ -1456,8 +1493,13 @@
         const isAlert = count === alertAt;
         const isComplete = count >= target;
 
+        const isVoiceFlow = isListening && (
+          detectorState === 'SPEAKING' ||
+          detectorState === 'PAUSING' ||
+          detectorState === 'WAIT_PART'
+        );
         document.body.classList.toggle('is-listening', isListening);
-        document.body.classList.toggle('is-speaking', isListening && (detectorState === 'SPEAKING' || detectorState === 'PAUSING'));
+        document.body.classList.toggle('is-speaking', isVoiceFlow);
         document.body.classList.toggle('is-alert-107', isAlert);
         document.body.classList.toggle('is-complete', isComplete);
 
@@ -1475,7 +1517,7 @@
         for (let i = 0; i < beadElements.length; i++) {
           const item = beadElements[i];
           const done = item.index <= count;
-          const activeNext = isListening && (detectorState === 'SPEAKING' || detectorState === 'PAUSING') && item.index === count + 1;
+          const activeNext = isVoiceFlow && item.index === count + 1;
           item.el.setAttribute(
             'class',
             item.baseClass + (done ? ' done' : '') + (activeNext ? ' active-next' : '')
@@ -1496,7 +1538,10 @@
           statusText = `🔔 Сигнал ${alertAt}! Произнесите ${target}-ю мантру`;
           blackoutTxt = `🔔 ${alertAt} пройдена — читайте ${target}-ю`;
         } else if (isListening) {
-          if (detectorState === 'SPEAKING' || detectorState === 'PAUSING') {
+          if (detectorState === 'WAIT_PART') {
+            statusText = '✨ Слышал начало — жду окончание мантры…';
+            blackoutTxt = '✨ Жду окончание мантры…';
+          } else if (detectorState === 'SPEAKING' || detectorState === 'PAUSING') {
             statusText = '✨ Слышу мантру…';
             blackoutTxt = '✨ Слышу мантру…';
           } else if (detectorState === 'LOCKOUT') {
@@ -1534,6 +1579,10 @@
         mantraInput.value = settings.mantraText;
         sensRange.value = String(settings.sensitivity);
         sensValLabel.textContent = `${settings.sensitivity} / 10`;
+        minPhraseRange.value = String(settings.minPhraseMs);
+        minPhraseValLabel.textContent = `${settings.minPhraseMs} мс`;
+        bridgeRange.value = String(settings.maxBridgeMs);
+        bridgeValLabel.textContent = `${settings.maxBridgeMs} мс`;
         pauseRange.value = String(settings.minPauseMs);
         pauseValLabel.textContent = `${settings.minPauseMs} мс`;
         const volPct = Math.round(settings.bellVolume * 100);
@@ -1554,7 +1603,8 @@
         document.querySelectorAll('#tempoPresets .chip-btn').forEach((btn) => {
           const match =
             Number(btn.dataset.min) === settings.minPhraseMs &&
-            Number(btn.dataset.pause) === settings.minPauseMs;
+            Number(btn.dataset.pause) === settings.minPauseMs &&
+            Number(btn.dataset.bridge) === settings.maxBridgeMs;
           btn.classList.toggle('active', match);
         });
         document.querySelectorAll('#mantraPresets .chip-btn').forEach((btn) => {
@@ -1807,14 +1857,16 @@
         if (result.state === 'CAL_SILENCE') {
           calStepText.textContent = 'Тишина… измеряю фон комнаты';
           calSubText.textContent = 'Помолчите 1 секунду';
+          finishCalActionBtn.hidden = true;
           meterStateText.textContent = 'замер';
         } else if (result.state === 'CAL_LISTEN') {
-          calStepText.textContent = 'Произнесите мантру 1 раз в своём обычном темпе';
+          calStepText.textContent = 'Произнесите мантру целиком 1 раз (можно с привычной паузой после «бхагавате»)';
           calSubText.textContent = result.phraseElapsedMs > 0
-            ? `Запись голоса: ${(result.phraseElapsedMs / 1000).toFixed(1)} с…`
+            ? `Запись голоса: ${(result.phraseElapsedMs / 1000).toFixed(1)} с • после окончания помолчите 2 сек или нажмите «Я дочитал»`
             : 'Жду начала вашего голоса…';
+          finishCalActionBtn.hidden = result.phraseElapsedMs < 450;
           meterStateText.textContent = 'обучение';
-        } else if (result.state === 'SPEAKING' || result.state === 'PAUSING') {
+        } else if (result.state === 'SPEAKING' || result.state === 'PAUSING' || result.state === 'WAIT_PART') {
           meterStateText.textContent = `${(result.phraseElapsedMs / 1000).toFixed(1)} с`;
         } else {
           meterStateText.textContent = 'слушаю';
@@ -1824,19 +1876,7 @@
           if (result.event.type === 'counted') {
             handleCountIncrement('voice');
           } else if (result.event.type === 'calibrated') {
-            const cal = result.event.result;
-            settings.calibratedThreshold = cal.threshold;
-            settings.minPhraseMs = cal.minPhraseMs;
-            settings.sensitivity = 6;
-            saveAll();
-            renderSettingsUI();
-            if (calDialog.open) {
-              calDialog.close();
-            }
-            showToast(
-              `🎯 Настроено! Длительность: ${(cal.measuredDurationMs / 1000).toFixed(1)} с`,
-              3600
-            );
+            applyCalibrationResult(result.event.result);
           }
         }
 
@@ -2036,11 +2076,37 @@
         renderSettingsUI();
       });
 
+      function applyCalibrationResult(cal) {
+        if (!cal) return;
+        settings.calibratedThreshold = cal.threshold;
+        settings.minPhraseMs = cal.minPhraseMs;
+        settings.maxBridgeMs = cal.maxBridgeMs;
+        settings.sensitivity = 6;
+        saveAll();
+        renderSettingsUI();
+        finishCalActionBtn.hidden = true;
+        if (calDialog.open) {
+          calDialog.close();
+        }
+        showToast(
+          `🎯 Настроено! Порог длины: ${(cal.minPhraseMs / 1000).toFixed(1)} с, микропауза: ${(cal.maxBridgeMs / 1000).toFixed(1)} с`,
+          4200
+        );
+      }
+
       document.getElementById('mantraPresets').addEventListener('click', (e) => {
         const btn = e.target.closest('.chip-btn');
         if (!btn) return;
         settings.mantraText = btn.dataset.mantra;
         settings.mantraSa = btn.dataset.sa || '';
+        if (btn.dataset.min) settings.minPhraseMs = Number(btn.dataset.min);
+        if (btn.dataset.pause) settings.minPauseMs = Number(btn.dataset.pause);
+        if (btn.dataset.bridge) settings.maxBridgeMs = Number(btn.dataset.bridge);
+        detector.updateConfig({
+          minPhraseMs: settings.minPhraseMs,
+          minPauseMs: settings.minPauseMs,
+          maxBridgeMs: settings.maxBridgeMs
+        });
         saveAll();
         renderSettingsUI();
       });
@@ -2062,9 +2128,11 @@
         if (!btn) return;
         settings.minPhraseMs = Number(btn.dataset.min);
         settings.minPauseMs = Number(btn.dataset.pause);
+        settings.maxBridgeMs = Number(btn.dataset.bridge);
         detector.updateConfig({
           minPhraseMs: settings.minPhraseMs,
-          minPauseMs: settings.minPauseMs
+          minPauseMs: settings.minPauseMs,
+          maxBridgeMs: settings.maxBridgeMs
         });
         saveAll();
         renderSettingsUI();
@@ -2073,6 +2141,20 @@
       sensRange.addEventListener('input', () => {
         settings.sensitivity = Number(sensRange.value);
         detector.updateConfig({ sensitivity: settings.sensitivity });
+        saveAll();
+        renderSettingsUI();
+      });
+
+      minPhraseRange.addEventListener('input', () => {
+        settings.minPhraseMs = Number(minPhraseRange.value);
+        detector.updateConfig({ minPhraseMs: settings.minPhraseMs });
+        saveAll();
+        renderSettingsUI();
+      });
+
+      bridgeRange.addEventListener('input', () => {
+        settings.maxBridgeMs = Number(bridgeRange.value);
+        detector.updateConfig({ maxBridgeMs: settings.maxBridgeMs });
         saveAll();
         renderSettingsUI();
       });
@@ -2142,11 +2224,13 @@
         settings.calibratedThreshold = null;
         settings.minPhraseMs = DEFAULT_SETTINGS.minPhraseMs;
         settings.minPauseMs = DEFAULT_SETTINGS.minPauseMs;
+        settings.maxBridgeMs = DEFAULT_SETTINGS.maxBridgeMs;
         settings.sensitivity = DEFAULT_SETTINGS.sensitivity;
         detector.updateConfig({
           calibratedThreshold: null,
           minPhraseMs: settings.minPhraseMs,
           minPauseMs: settings.minPauseMs,
+          maxBridgeMs: settings.maxBridgeMs,
           sensitivity: settings.sensitivity
         });
         saveAll();
@@ -2157,9 +2241,11 @@
       // Calibration Flow
       openCalBtn.addEventListener('click', () => {
         calStepText.textContent =
-          'Приложение замерит тишину вашей комнаты (1 сек) и одно произнесение мантры, чтобы точно подстроить порог и ваш темп.';
-        calSubText.textContent = 'Нажмите «Начать замер», затем 1 раз произнесите мантру.';
+          'Приложение замерит тишину вашей комнаты (1 сек) и одно полное произнесение мантры — можно с привычной микропаузой после «бхагавате».';
+        calSubText.textContent = 'Нажмите «Начать замер», затем 1 раз произнесите мантру целиком.';
         startCalActionBtn.disabled = false;
+        startCalActionBtn.hidden = false;
+        finishCalActionBtn.hidden = true;
         calDialog.showModal();
       });
 
@@ -2170,7 +2256,17 @@
           startCalActionBtn.disabled = false;
           return;
         }
+        startCalActionBtn.hidden = true;
         detector.startCalibration(performance.now());
+      });
+
+      finishCalActionBtn.addEventListener('click', () => {
+        const res = detector.finalizeCalibration(performance.now());
+        if (res) {
+          applyCalibrationResult(res);
+        } else {
+          showToast('Произнесите мантру хотя бы один раз перед завершением');
+        }
       });
 
       calDialog.addEventListener('close', () => {
@@ -2178,6 +2274,8 @@
           detector.cancelCalibration();
         }
         startCalActionBtn.disabled = false;
+        startCalActionBtn.hidden = false;
+        finishCalActionBtn.hidden = true;
       });
 
       // OLED Blackout Mode
@@ -2251,12 +2349,21 @@
         }
       });
 
-      // Register isolated Service Worker
+      // Register isolated Service Worker with safe idle auto-update
       if ('serviceWorker' in navigator) {
+        let refreshingOnUpdate = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshingOnUpdate && !isListening) {
+            refreshingOnUpdate = true;
+            window.location.reload();
+          }
+        });
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
-            console.warn('SW registration skipped:', err);
-          });
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then((reg) => reg.update().catch(() => {}))
+            .catch((err) => {
+              console.warn('SW registration skipped:', err);
+            });
         });
       }
 
