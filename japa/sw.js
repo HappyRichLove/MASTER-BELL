@@ -1,10 +1,11 @@
-// MASTER JAPA Service Worker v1.0.1
-const CACHE_NAME = 'master-japa-v1.0.1';
+// JAPA ЭКАДАШИ Service Worker v2.0.0
+const CACHE_NAME = 'japa-ekadashi-v2.0.0';
 
 const ASSETS = [
   './',
   'index.html',
   'japa-engine.js',
+  'ekadashi-engine.js',
   'manifest.json',
   'img/icon-192.png',
   'img/icon-512.png',
@@ -17,7 +18,7 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
       .catch((err) => {
-        console.warn('[MASTER JAPA SW] Cache addAll warning:', err);
+        console.warn('[JAPA ЭКАДАШИ SW] Cache addAll warning:', err);
       })
       .then(() => self.skipWaiting())
   );
@@ -29,7 +30,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith('master-japa-') && k !== CACHE_NAME)
+            .filter((k) => (k.startsWith('japa-ekadashi-') || k.startsWith('master-japa-')) && k !== CACHE_NAME)
             .map((k) => caches.delete(k))
         )
       )
@@ -43,7 +44,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML & JS so updates arrive cleanly while preserving full offline support
   if (
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
@@ -64,7 +64,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for icons/manifest
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

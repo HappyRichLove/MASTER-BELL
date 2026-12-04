@@ -1,7 +1,7 @@
 {
-  "name": "MASTER JAPA • Голосовые чётки",
-  "short_name": "MASTER JAPA",
-  "description": "Голосовой счётчик мантр 108 раз с сигналом на 107-й бусине",
+  "name": "JAPA ЭКАДАШИ",
+  "short_name": "JAPA ЭКАДАШИ",
+  "description": "Личные голосовые чётки 108 с осциллографом и календарь Экадаши для Челябинска и Екатеринбурга",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
