@@ -1,5 +1,5 @@
 /**
- * JAPA ЭКАДАШИ — Ekadashi & Parana Astronomical Engine (v1.0.0)
+ * JAPA ЭКАДАШИ — Ekadashi & Parana Astronomical Engine (v2.0.1)
  * Pure offline Meeus Chapter 25/47 Solar & Lunar longitude + local Sunrise/Sunset
  * for Chelyabinsk and Yekaterinburg (UTC+5). No browser geolocation prompt needed.
  */

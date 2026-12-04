@@ -1,5 +1,5 @@
-// JAPA ЭКАДАШИ Service Worker v2.0.0
-const CACHE_NAME = 'japa-ekadashi-v2.0.0';
+// JAPA ЭКАДАШИ Service Worker v2.0.1
+const CACHE_NAME = 'japa-ekadashi-v2.0.1';
 
 const ASSETS = [
   './',
@@ -16,9 +16,17 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) =>
+        Promise.all(
+          ASSETS.map((asset) =>
+            fetch(new Request(asset, { cache: 'reload' })).then((res) => {
+              if (res && res.ok) return cache.put(asset, res);
+            })
+          )
+        )
+      )
       .catch((err) => {
-        console.warn('[JAPA ЭКАДАШИ SW] Cache addAll warning:', err);
+        console.warn('[JAPA ЭКАДАШИ SW] Cache prefill warning:', err);
       })
       .then(() => self.skipWaiting())
   );
@@ -48,10 +56,11 @@ self.addEventListener('fetch', (event) => {
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.js')
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.json')
   ) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-cache' })
         .then((networkRes) => {
           if (networkRes && networkRes.status === 200) {
             const resClone = networkRes.clone();
@@ -59,13 +68,15 @@ self.addEventListener('fetch', (event) => {
           }
           return networkRes;
         })
-        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html'))
+        )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((networkRes) => {
         if (networkRes && networkRes.status === 200) {

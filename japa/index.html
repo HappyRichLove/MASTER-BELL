@@ -12,7 +12,7 @@
 
   <title>JAPA ЭКАДАШИ • Чётки 108 и Календарь</title>
 
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json?v=2.0.1">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 
@@ -1207,7 +1207,7 @@
     <header class="header-zone">
       <span class="brand-pill">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>JAPA ЭКАДАШИ • v2.0.0</span>
+        <span>JAPA ЭКАДАШИ • v2.0.1</span>
       </span>
 
       <nav class="nav-tabs" role="tablist" aria-label="Разделы приложения">
@@ -1558,8 +1558,8 @@
 
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
-  <script src="japa-engine.js"></script>
-  <script src="ekadashi-engine.js"></script>
+  <script src="japa-engine.js?v=2.0.1"></script>
+  <script src="ekadashi-engine.js?v=2.0.1"></script>
   <script>
     (function () {
       'use strict';
@@ -2868,10 +2868,15 @@
         androidPromptBtn.hidden = true;
       });
 
+      let swRegistration = null;
+
       // Visibility & Lifecycle Resilience
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           renderEkadashiCalendar();
+          if (swRegistration && !isListening) {
+            swRegistration.update().catch(() => {});
+          }
           if (isListening) {
             requestWakeLock();
             if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
@@ -2887,7 +2892,7 @@
         }
       });
 
-      // Isolated Service Worker with idle auto-update
+      // Isolated Service Worker with idle auto-update (bypasses Safari HTTP disk cache)
       if ('serviceWorker' in navigator) {
         let refreshingOnUpdate = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -2897,8 +2902,11 @@
           }
         });
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' })
-            .then((reg) => reg.update().catch(() => {}))
+          navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+            .then((reg) => {
+              swRegistration = reg;
+              return reg.update().catch(() => {});
+            })
             .catch((err) => console.warn('SW registration skipped:', err));
         });
       }

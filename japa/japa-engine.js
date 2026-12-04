@@ -1,5 +1,5 @@
 /**
- * JAPA ЭКАДАШИ — DSP Engine v2.0.0
+ * JAPA ЭКАДАШИ — DSP Engine v2.0.1
  * Features:
  * 1. Autocorrelation Fundamental Pitch (F0) & Harmonic Voice Clarity (timbre check)
  * 2. Envelope Autocorrelation 2-Mantra Calibration + Running Cycle Average (T_avg)
