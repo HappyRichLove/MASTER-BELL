@@ -328,49 +328,15 @@
             border-color: var(--border);
         }
 
-        /* BOTTOM UNIFIED ZONE (INDICATORS + CAPSULE + FOOTER) */
+        /* BOTTOM UNIFIED ZONE (LIFETIME CAPSULE) */
         .bottom-zone {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
             width: 100%;
-            padding-bottom: max(14px, calc(env(safe-area-inset-bottom, 12px) + 6px));
+            padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 12px) + 10px));
             flex-shrink: 0;
         }
-
-        /* STAGE INDICATOR ZONE */
-        .stage-indicator-zone {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .dots-row {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-        .stage-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.15);
-            transition: all 0.3s;
-        }
-        .stage-dot.active {
-            background: var(--gold);
-            box-shadow: 0 0 8px var(--gold);
-            transform: scale(1.3);
-        }
-        .stage-dot.completed {
-            background: var(--accent);
-            opacity: 0.5;
-        }
-
-        .bottom-time-label { display: none !important; }
 
         /* REFINED LIFETIME ACCUMULATED PRACTICE CAPSULE (AT THE BOTTOM) */
         .bottom-lifetime-capsule {
@@ -386,9 +352,6 @@
             flex-shrink: 0;
             transition: opacity 0.5s ease;
         }
-        .bottom-time-label { display: none !important; }
-        /* Physical layout stability: bottom lifetime capsule stays stably in place, preventing screen twitching */
-        body.is-running .bottom-time-label { display: none !important; }
         .lifetime-caption {
             font-size: 0.58rem;
             letter-spacing: 0.16em;
@@ -406,14 +369,7 @@
             text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
         }
 
-        /* FOOTER */
-        .footer-area {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        /* VERSION TAG (USED IN SETTINGS MODAL) */
         .version-tag {
             font-size: 0.52rem;
             letter-spacing: 0.15em;
@@ -831,17 +787,6 @@
         }
         body.zen-aura-on.in-rest-phase .center-stage {
             filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.22));
-        }
-
-        /* 4. STAGE DOTS (CLEAN & STATIC) */
-        body.zen-aura-on .stage-dot {
-            position: relative;
-            z-index: 1;
-        }
-        body.zen-aura-on .stage-dot.active {
-            background: #fff3c4;
-            box-shadow: 0 0 10px var(--gold);
-            transform: scale(1.3);
         }
 
         /* 5. TITLE SHIMMER ON STAGE CHANGE (SLOW, MEDITATIVE SILK SUNRISE) */
@@ -1503,27 +1448,11 @@
         </div>
     </main>
 
-    <!-- BOTTOM UNIFIED ZONE (INDICATORS, LIFETIME DIGITS, VERSION) -->
+    <!-- BOTTOM UNIFIED ZONE (CLEAN LIFETIME DIGITS ONLY) -->
     <div class="bottom-zone">
-        <section class="stage-indicator-zone">
-            <div class="bottom-time-label" id="bottomLabel" style="display:none !important;"></div>
-            <div class="dots-row">
-                <div class="stage-dot active" id="dot0" title="Анулом"></div>
-                <div class="stage-dot" id="dot1" title="Грудь"></div>
-                <div class="stage-dot" id="dot2" title="Живот"></div>
-                <div class="stage-dot" id="dot3" title="Замки"></div>
-            </div>
-        </section>
-
-        <!-- CLEAN LIFETIME STATS ON MAIN (DIGITS ONLY, NO WORDS) -->
         <div class="bottom-lifetime-capsule" id="bottomLifetimeCapsule" title="Накопленное время практик">
             <span class="lifetime-digits" id="lifetimeValue">00:00:00</span>
         </div>
-
-        <!-- FOOTER -->
-        <footer class="footer-area">
-            <div class="version-tag" onclick="openPinAuthModal()" style="cursor:pointer;" title="Нажмите для ввода ПИН-кода">MASTER v2.0.18</div>
-        </footer>
     </div>
 
     <!-- SETTINGS MODAL (APPLE FLOATING BOTTOM SHEET) -->
@@ -1642,7 +1571,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.18 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.19 ↻</div>
                 </div>
             </div>
         </div>
@@ -2469,20 +2398,6 @@
             mb2.classList.toggle('active', currentVariant === 'v2');
         }
 
-        if (els && els.dots && els.dots.length >= 4) {
-            if (currentVariant === 'v1') {
-                if (els.dots[0]) els.dots[0].title = 'Анулом';
-                if (els.dots[1]) els.dots[1].title = 'Грудь';
-                if (els.dots[2]) els.dots[2].title = 'Живот';
-                if (els.dots[3]) els.dots[3].title = 'Замки';
-            } else {
-                if (els.dots[0]) els.dots[0].title = 'Грудь';
-                if (els.dots[1]) els.dots[1].title = 'Живот';
-                if (els.dots[2]) els.dots[2].title = 'Замки';
-                if (els.dots[3]) els.dots[3].title = 'Анулом';
-            }
-        }
-
         syncCardsOrder(isImmediate);
         syncStepperDisplays();
     }
@@ -2530,7 +2445,7 @@
                 id: 'bhastrika', mainIndex: 1,
                 title: 'ГРУДЬ', sub: '',
                 duration: s.bhastrikaTime,
-                hasTick: true,
+                hasTick: false,
                 bellAtEnd: true,
                 isRest: false
             });
@@ -2596,7 +2511,7 @@
                 id: 'bhastrika', mainIndex: 0,
                 title: 'ГРУДЬ', sub: '',
                 duration: s.bhastrikaTime,
-                hasTick: true,
+                hasTick: false,
                 bellAtEnd: true,
                 isRest: false
             });
@@ -3179,14 +3094,7 @@
         display: document.getElementById('display'),
         progressBar: document.getElementById('progressBar'),
         startBtn: document.getElementById('startBtn'),
-        bottomLabel: document.getElementById('bottomLabel'),
-        toast: document.getElementById('toast'),
-        dots: [
-            document.getElementById('dot0'),
-            document.getElementById('dot1'),
-            document.getElementById('dot2'),
-            document.getElementById('dot3')
-        ]
+        toast: document.getElementById('toast')
     };
 
     function formatTime(s) {
@@ -3280,7 +3188,6 @@
 
         updateTimerDisplay(stageSecRemaining);
         updateProgress();
-        updateDots(stage.mainIndex);
         updateMediaSession(stage.title, stage.sub, isRunning ? 'playing' : 'paused');
 
         if (autoStart) {
@@ -3299,23 +3206,11 @@
         els.progressBar.style.width = pct + '%';
     }
 
-    function updateDots(mainIndex) {
-        els.dots.forEach(function(dot, i) {
-            dot.className = 'stage-dot';
-            if (i === mainIndex) {
-                dot.classList.add('active');
-            } else if (i < mainIndex) {
-                dot.classList.add('completed');
-            }
-        });
-    }
-
     function updateBottomTotalLabel() {
         var totalSec = 0;
         var pl = buildPipeline();
         pl.forEach(function(st) { totalSec += st.duration; });
         var totalMin = Math.round(totalSec / 60);
-        if (els.bottomLabel) els.bottomLabel.style.display = 'none';
         var bannerVal = document.getElementById('settingsTotalVal');
         if (bannerVal) {
             bannerVal.textContent = '~' + totalMin + ' МИНУТ';
@@ -3505,13 +3400,6 @@
         els.startBtn.textContent = 'ЗАНОВО';
         els.startBtn.classList.remove('paused');
         currentStageIdx = 0;
-
-        // Зажигаем все точки золотым статусом завершения
-        if (els.dots && els.dots.length) {
-            els.dots.forEach(function(dot) {
-                dot.className = 'stage-dot completed';
-            });
-        }
 
         if (finishGongTimer) clearTimeout(finishGongTimer);
         if (delayedGong) {
@@ -3790,9 +3678,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.18)
-    var CURRENT_APP_VERSION = '2.0.18';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.18';
+    // PWA Version Tracking & Safe Cache Management (v2.0.19)
+    var CURRENT_APP_VERSION = '2.0.19';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.19';
 
     function checkPwaVersionMigration() {
         try {
@@ -3818,7 +3706,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.18...');
+        showToast('Обновление PWA v2.0.19...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3844,7 +3732,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.18)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.19)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3855,7 +3743,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.18').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.19').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
