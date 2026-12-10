@@ -17,13 +17,28 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <!-- DESIGN LIBRARIES & TYPOGRAPHY -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- DESIGN LIBRARIES & LOCAL TYPOGRAPHY -->
+    <link rel="preload" href="fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 
     <style>
+        @font-face {
+            font-family: 'Montserrat';
+            font-style: normal;
+            font-weight: 200 900;
+            font-display: block;
+            src: url('fonts/montserrat-cyrillic.woff2') format('woff2');
+            unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+        }
+        @font-face {
+            font-family: 'Montserrat';
+            font-style: normal;
+            font-weight: 200 900;
+            font-display: block;
+            src: url('fonts/montserrat-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
         *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -352,14 +367,6 @@
             flex-shrink: 0;
             transition: opacity 0.5s ease;
         }
-        .lifetime-caption {
-            font-size: 0.58rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent);
-            opacity: 0.8;
-            font-weight: 500;
-        }
         .lifetime-digits {
             font-size: 0.82rem;
             font-weight: 600;
@@ -682,76 +689,6 @@
         }
         .setting-card, .rest-compact-row {
             transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.25s ease;
-        }
-        .setting-card.card-highlight-moved {
-            border-color: rgba(212, 175, 55, 0.95) !important;
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.42), inset 0 0 12px rgba(212, 175, 55, 0.15) !important;
-        }
-
-        /* ZEN ATMOSPHERE CARD (OPTIONAL AURA TOGGLE) */
-        .zen-toggle-card {
-            background: rgba(26, 26, 30, 0.75);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 16px;
-            padding: 9px 14px;
-            margin-top: 4px;
-        }
-        .zen-toggle-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-        .zen-toggle-sub {
-            font-size: 0.62rem;
-            color: var(--text);
-            opacity: 0.6;
-            margin-top: 2px;
-            font-weight: 500;
-        }
-        .zen-switch-btn {
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--gold);
-            background: rgba(20, 20, 24, 0.6);
-            color: #0c0c0e;
-            border-radius: 12px;
-            padding: 5px 14px;
-            font-family: inherit;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            cursor: pointer;
-            transition: border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
-            -webkit-tap-highlight-color: transparent;
-            z-index: 1;
-            box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
-        }
-        .zen-switch-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(90deg, #d4af37 0%, #f6d365 50%, #d4af37 100%);
-            transform: scaleX(1);
-            transform-origin: left center;
-            transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
-            z-index: -1;
-            opacity: 1;
-        }
-        .zen-switch-btn.off {
-            border-color: rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.38);
-            box-shadow: none;
-        }
-        .zen-switch-btn.off::before {
-            transform: scaleX(0);
-            opacity: 0;
-            transform-origin: left center;
-        }
-        .zen-switch-status {
-            position: relative;
-            z-index: 2;
         }
 
         /* MEDITATIVE ZEN AMBIENT AURA (DISABLED: PRISTINE CRYSTAL CLEAR NUMBERS) */
@@ -1183,39 +1120,11 @@
         }
 
         /* =====================================================
-           PWA INSTALL BUTTON & ZEN MODAL STYLES
+           PWA INSTALL MODAL & STANDALONE VISIBILITY
            ===================================================== */
-        .install-pwa-btn {
-            font-family: "Montserrat", -apple-system, sans-serif;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(212, 175, 55, 0.38);
-            color: rgba(255, 255, 255, 0.85);
-            padding: 7px 18px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            margin: 0 auto 10px;
-            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-            -webkit-tap-highlight-color: transparent;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-            text-decoration: none;
-        }
-        .install-pwa-btn:hover, .install-pwa-btn:active {
-            border-color: var(--gold);
-            color: #ffffff;
-            background: rgba(212, 175, 55, 0.15);
-            box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
-        }
-
         /* AUTO-HIDE INSTALL BUTTON IN STANDALONE PWA */
         @media all and (display-mode: standalone) {
-            .install-pwa-btn, #installModal, .install-pwa-card, .header-pwa-icon-btn {
+            #installModal, .header-pwa-icon-btn {
                 display: none !important;
             }
         }
@@ -1391,9 +1300,140 @@
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
+
+        /* =====================================================
+           NEW YEAR PREVIEW THEMES (MASTERS MP-001 / MP-002)
+           ===================================================== */
+        .ny-layer {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .ny-flake {
+            position: absolute;
+            top: 0;
+            border-radius: 50%;
+            background: rgba(240, 246, 255, 0.95);
+            box-shadow: 0 0 6px rgba(200, 225, 255, 0.65);
+            will-change: transform, opacity;
+        }
+        @keyframes nyFall {
+            0% { transform: translate3d(0, -8vh, 0); opacity: 0; }
+            12% { opacity: var(--ny-o, 0.8); }
+            85% { opacity: var(--ny-o, 0.8); }
+            100% { transform: translate3d(var(--ny-drift, 0px), 104vh, 0); opacity: 0; }
+        }
+        .badge-brand.ny-frost {
+            animation: nyFrost 2.2s ease-in-out 2;
+        }
+        @keyframes nyFrost {
+            0%, 100% { box-shadow: 0 0 10px rgba(253, 172, 59, 0.25); border-color: rgba(253, 172, 59, 0.5); }
+            50% { box-shadow: 0 0 16px rgba(210, 230, 255, 0.75); border-color: rgba(225, 238, 255, 0.95); color: #eef5ff; }
+        }
+        .ny-garland {
+            position: absolute;
+            left: 50%;
+            top: calc(max(74px, calc(env(safe-area-inset-top, 47px) + 32px)) - 24px);
+            width: min(60vw, 230px);
+            height: 16px;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 11;
+            animation: nyGarlandFade 6s ease-in-out forwards;
+        }
+        .ny-garland svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            display: block;
+        }
+        .ny-bulb {
+            fill: #ffd38a;
+            opacity: 0.25;
+            animation: nyBulb 1.6s ease-in-out 2 both;
+        }
+        @keyframes nyBulb {
+            0%, 100% { opacity: 0.25; filter: none; }
+            50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(253, 172, 59, 0.95)); }
+        }
+        @keyframes nyGarlandFade {
+            0% { opacity: 0; }
+            8% { opacity: 1; }
+            75% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        body.ny-dust-snow:not(.is-running) .zen-particle {
+            width: 2.2px;
+            height: 2.2px;
+            background: rgba(238, 245, 255, 0.92);
+            box-shadow: 0 0 5px rgba(200, 225, 255, 0.6);
+            animation-name: nyDustFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            animation-direction: normal;
+        }
+        @keyframes nyDustFall {
+            0% { transform: translate3d(0, -6vh, 0); opacity: 0; }
+            15% { opacity: 0.55; }
+            80% { opacity: 0.5; }
+            100% { transform: translate3d(14px, 46vh, 0); opacity: 0; }
+        }
+        body.is-running .ny-layer,
+        body.is-running .ny-garland {
+            display: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ny-layer, .ny-garland { display: none !important; }
+        }
+        .ny-choice-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .ny-choice-grid .variant-choice-btn {
+            flex: 1 1 28%;
+            padding: 8px 6px;
+            font-size: 0.66rem;
+        }
+        .app-splash {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 50%, #1a224a 0%, #111636 42%, #0c0f24 75%);
+            background-color: #0c0f24;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.42s ease;
+            animation: appSplashFailsafe 0.4s ease 2.4s forwards;
+        }
+        .app-splash.is-hidden {
+            opacity: 0;
+        }
+        .app-splash-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            box-shadow: 0 0 28px rgba(253, 172, 59, 0.22);
+            animation: appSplashBreath 0.9s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+        }
+        @keyframes appSplashBreath {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes appSplashFailsafe {
+            to { opacity: 0; visibility: hidden; }
+        }
     </style>
 </head>
 <body oncontextmenu="return false;">
+
+    <div id="appSplash" class="app-splash" aria-hidden="true"><img class="app-splash-icon" src="icon-192.png" alt="" width="96" height="96"></div>
 
     <!-- ZEN AMBIENT PARTICLES LAYER (STARTS BELOW HEADER TO ENSURE CRYSTAL CLARITY OF TITLE) -->
     <div class="zen-particles-layer" style="position:fixed; top:140px; left:0; right:0; bottom:0; pointer-events:none; z-index:0; overflow:hidden;">
@@ -1569,9 +1609,22 @@
                     <div class="settings-total-value" id="settingsTotalVal">~26 МИНУТ</div>
                 </div>
 
+                <!-- NEW YEAR PREVIEW (VISIBLE ONLY TO MP-001 / MP-002) -->
+                <div class="setting-card variant-modal-card" id="nyPreviewCard" style="display:none;">
+                    <div class="setting-card-title">НОВЫЙ ГОД · ПРЕВЬЮ</div>
+                    <div class="ny-choice-grid">
+                        <button class="variant-choice-btn" data-ny="off" onclick="selectNyTheme('off')">ВЫКЛ</button>
+                        <button class="variant-choice-btn" data-ny="snow" onclick="selectNyTheme('snow')">СНЕГ</button>
+                        <button class="variant-choice-btn" data-ny="garland" onclick="selectNyTheme('garland')">ГИРЛЯНДА</button>
+                        <button class="variant-choice-btn" data-ny="dust" onclick="selectNyTheme('dust')">СНЕГ-ПЫЛЬ</button>
+                        <button class="variant-choice-btn" data-ny="all" onclick="selectNyTheme('all')">ВСЁ</button>
+                    </div>
+                    <div class="fixed-time-note">Видно только Сергею и Максу</div>
+                </div>
+
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.19 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.20 ↻</div>
                 </div>
             </div>
         </div>
@@ -1713,6 +1766,36 @@
     <div class="toast" id="toast"></div>
 
 <script>
+    var splashStart = Date.now();
+    var splashScheduled = false;
+
+    function hideSplash() {
+        var s = document.getElementById('appSplash');
+        if (!s || s._hiding) return;
+        s._hiding = true;
+        s.classList.add('is-hidden');
+        setTimeout(function() {
+            if (s.parentNode) s.parentNode.removeChild(s);
+            playNewYearIntro();
+        }, 450);
+    }
+
+    function scheduleSplashHide() {
+        if (splashScheduled) return;
+        splashScheduled = true;
+        var done = false;
+        function go() {
+            if (done) return;
+            done = true;
+            setTimeout(hideSplash, Math.max(0, 450 - (Date.now() - splashStart)));
+        }
+        setTimeout(go, 1050);
+        try {
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go);
+            else go();
+        } catch(e) { go(); }
+    }
+
     /* =====================================================
        SECURITY CHECK: PIN AUTH (DATABASE-DRIVEN ROLES)
        365 DAYS VALIDITY (1 YEAR)
@@ -1974,15 +2057,7 @@
                     var unlockUntil = Date.now() + AUTH_TOKEN_VALIDITY_MS;
                     localStorage.setItem(UNLOCK_KEY, unlockUntil.toString());
 
-                    var assignedId = data.id || '';
-                    var assignedRole = (data.role || '').toLowerCase();
-                    if (assignedId === 'MP-001') assignedRole = 'architect';
-                    if (assignedId === 'MP-002') assignedRole = 'master';
-                    if (!assignedRole) assignedRole = 'student';
-
-                    localStorage.setItem('mb_user_id', assignedId);
-                    localStorage.setItem('mb_user_role', assignedRole);
-                    localStorage.setItem('mb_user_name', data.name || (assignedId === 'MP-001' ? 'Сергей П (Архитектор)' : (assignedId === 'MP-002' ? 'Максим Б (Мастер)' : 'Ученик')));
+                    storeUserIdentity(data);
                     localStorage.setItem('mb_user_pin', pin);
 
                     try {
@@ -2005,7 +2080,6 @@
                     renderLifetimeDisplay();
 
                     showToast((data.name || 'Ученик') + ' ✨ Доступ открыт');
-                    updateAuthSyncUI();
 
                     setTimeout(function() {
                         var modal = document.getElementById('pinModal');
@@ -2051,6 +2125,14 @@
        ZERO DATA LOSS OFFLINE BUFFER FOR GOOGLE SHEETS
        ===================================================== */
     var PENDING_SYNC_KEY = 'mb_pending_sync_sec';
+    var PENDING_SESSIONS_KEY = 'mb_pending_sessions';
+
+    function markSessionCompleted() {
+        try {
+            var n = parseInt(localStorage.getItem(PENDING_SESSIONS_KEY), 10) || 0;
+            localStorage.setItem(PENDING_SESSIONS_KEY, String(n + 1));
+        } catch(e) {}
+    }
 
     function queuePracticeSecondsForSync(sec) {
         if (!sec || sec <= 0) return;
@@ -2072,27 +2154,41 @@
         if (!pin || !navigator.onLine) return;
 
         var pendingSec = 0;
+        var pendingSessions = 0;
         try {
             pendingSec = parseInt(localStorage.getItem(PENDING_SYNC_KEY), 10) || 0;
+            pendingSessions = Math.max(0, parseInt(localStorage.getItem(PENDING_SESSIONS_KEY), 10) || 0);
         } catch(e) {}
 
         if (pendingSec <= 0) return;
 
         isSyncingBuffer = true;
         var secToSend = pendingSec;
+        var sessionsToSend = pendingSessions;
         var url = GOOGLE_SHEETS_API_URL + '?action=sync&pin=' + encodeURIComponent(pin) +
                   '&addSeconds=' + encodeURIComponent(secToSend) +
-                  '&variant=' + encodeURIComponent(currentVariant || 'v1');
+                  '&variant=' + encodeURIComponent(currentVariant || 'v1') +
+                  '&completed=' + encodeURIComponent(sessionsToSend);
 
         safeFetchJson(url, 12000)
             .then(function(data) {
                 isSyncingBuffer = false;
                 if (data && (data.status === 'success' || data.status === 'ok')) {
+                    var remainingSec = 0;
                     try {
                         var nowPending = parseInt(localStorage.getItem(PENDING_SYNC_KEY), 10) || 0;
-                        nowPending = Math.max(0, nowPending - secToSend);
-                        localStorage.setItem(PENDING_SYNC_KEY, nowPending.toString());
+                        remainingSec = Math.max(0, nowPending - secToSend);
+                        localStorage.setItem(PENDING_SYNC_KEY, remainingSec.toString());
+
+                        var nowSessions = parseInt(localStorage.getItem(PENDING_SESSIONS_KEY), 10) || 0;
+                        var remainingSessions = Math.max(0, nowSessions - sessionsToSend);
+                        localStorage.setItem(PENDING_SESSIONS_KEY, remainingSessions.toString());
                     } catch(e) {}
+                    if (remainingSec > 0) {
+                        flushOfflineSyncBuffer();
+                    }
+                } else if (data && data.status === 'not_found') {
+                    handleStalePin(!isRunning);
                 }
             })
             .catch(function() {
@@ -2104,28 +2200,41 @@
         flushOfflineSyncBuffer();
     });
 
-    function checkIsMasterUser() {
+    function storeUserIdentity(data) {
+        var assignedId = data.id || '';
+        var assignedRole = (data.role || '').toLowerCase();
+        if (assignedId === 'MP-001') assignedRole = 'architect';
+        if (assignedId === 'MP-002') assignedRole = 'master';
+        if (!assignedRole) assignedRole = 'student';
+        localStorage.setItem('mb_user_id', assignedId);
+        localStorage.setItem('mb_user_role', assignedRole);
+        localStorage.setItem('mb_user_name', data.name || (assignedId === 'MP-001' ? 'Сергей П (Архитектор)' : (assignedId === 'MP-002' ? 'Максим Б (Мастер)' : 'Ученик')));
+    }
+
+    function handleStalePin(openModal) {
         try {
-            var role = (localStorage.getItem('mb_user_role') || '').toLowerCase();
-            var name = (localStorage.getItem('mb_user_name') || '').toLowerCase();
+            ['mb_user_pin', 'mb_user_id', 'mb_user_role', 'mb_user_name', 'prana_cloud_total_synced', UNLOCK_KEY].forEach(function(k) {
+                localStorage.removeItem(k);
+            });
+        } catch(e) {}
+        if (!openModal) return;
+        clearPin();
+        var modal = document.getElementById('pinModal');
+        if (modal) {
+            modal.classList.remove('closing');
+            modal.classList.add('open');
+        }
+        updatePinLockUI();
+        showToast('ПИН-код изменён. Введите новый');
+    }
+
+    function isMasterUser() {
+        try {
             var id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim();
-            return (id === 'MP-001' || id === 'MP-002' ||
-                    role === 'architect' || role === 'master' || 
-                    name.indexOf('сергей') !== -1 || 
-                    name.indexOf('макс') !== -1 ||
-                    name.indexOf('архитектор') !== -1 || 
-                    name.indexOf('мастер') !== -1);
+            return id === 'MP-001' || id === 'MP-002';
         } catch(e) {
             return false;
         }
-    }
-
-    function syncBhastrikaVipUI() {
-        // Убрано по запросу Макса в v2.0.6: единый таймер Бхастрики с шагом в 30 секунд
-    }
-
-    function updateAuthSyncUI() {
-        // Safe no-op
     }
 
     // Keyboard support for PIN
@@ -2157,14 +2266,6 @@
             localStorage.setItem('mb_total', currentMbTotal.toString());
         }
     } catch(e) {}
-
-    function addGlobalPracticeSecond() {
-        pendingSecToAdd++;
-        renderLifetimeDisplay();
-        if (pendingSecToAdd >= 5) {
-            flushGlobalPracticeTime();
-        }
-    }
 
     var sessionPracticeSecToSync = 0;
 
@@ -2312,6 +2413,148 @@
         document.body.classList.add('zen-aura-on');
     }
 
+    /* =====================================================
+       NEW YEAR PREVIEW THEMES (ONLY MP-001 / MP-002)
+       ===================================================== */
+    var NY_THEME_KEY = 'prana_ny_theme';
+    var NY_PUBLIC_ROLLOUT = false; // когда Сергей и Макс одобрят: true -> всем в окне 20.12–14.01
+    var nyThemeDirty = false;
+    var nySnowTimer = null;
+    var nyFrostTimer = null;
+    var nyGarlandTimer = null;
+
+    function isNySeason(d) {
+        var m = d.getMonth(), day = d.getDate();
+        return (m === 11 && day >= 20) || (m === 0 && day <= 14);
+    }
+
+    function getNyTheme() {
+        try {
+            if (isMasterUser()) return localStorage.getItem(NY_THEME_KEY) || 'snow';
+            if (NY_PUBLIC_ROLLOUT && isNySeason(new Date())) return 'snow';
+        } catch(e) {}
+        return 'off';
+    }
+
+    function applyNyTheme() {
+        var t = getNyTheme();
+        document.body.classList.toggle('ny-dust-snow', t === 'dust' || t === 'all');
+    }
+
+    function prefersReducedMotion() {
+        try {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch(e) {
+            return false;
+        }
+    }
+
+    function runSnowfall() {
+        if (nySnowTimer) { clearTimeout(nySnowTimer); nySnowTimer = null; }
+        var oldLayer = document.querySelector('.ny-layer');
+        if (oldLayer && oldLayer.parentNode) oldLayer.parentNode.removeChild(oldLayer);
+
+        var layer = document.createElement('div');
+        layer.className = 'ny-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        var maxMs = 0;
+        for (var i = 0; i < 14; i++) {
+            var f = document.createElement('span');
+            f.className = 'ny-flake';
+            var sz = (2 + (i % 5) * 0.6).toFixed(1);
+            var left = (4 + ((i * 7 + (i % 3) * 11) % 92)).toFixed(1);
+            var dur = 7 + (i % 4);
+            var delay = ((i * 0.23) % 3).toFixed(2);
+            var op = (0.55 + (i % 4) * 0.1).toFixed(2);
+            var drift = ((i % 2 === 0 ? 1 : -1) * (6 + (i % 5) * 3.5)).toFixed(0);
+            f.style.width = sz + 'px';
+            f.style.height = sz + 'px';
+            f.style.left = left + '%';
+            f.style.setProperty('--ny-o', op);
+            f.style.setProperty('--ny-drift', drift + 'px');
+            f.style.animation = 'nyFall ' + dur + 's linear ' + delay + 's 2 both';
+            layer.appendChild(f);
+            var totalMs = (parseFloat(delay) + 2 * dur) * 1000;
+            if (totalMs > maxMs) maxMs = totalMs;
+        }
+        document.body.appendChild(layer);
+        nySnowTimer = setTimeout(function() {
+            if (layer.parentNode) layer.parentNode.removeChild(layer);
+            nySnowTimer = null;
+        }, maxMs + 300);
+    }
+
+    function runBadgeFrost() {
+        var badge = document.getElementById('badgePrana');
+        if (!badge) return;
+        if (nyFrostTimer) { clearTimeout(nyFrostTimer); nyFrostTimer = null; }
+        badge.classList.remove('ny-frost');
+        void badge.offsetWidth;
+        badge.classList.add('ny-frost');
+        function cleanup() {
+            badge.classList.remove('ny-frost');
+            if (nyFrostTimer) { clearTimeout(nyFrostTimer); nyFrostTimer = null; }
+        }
+        badge.addEventListener('animationend', cleanup, { once: true });
+        nyFrostTimer = setTimeout(cleanup, 5000);
+    }
+
+    function runGarland() {
+        var hdr = document.querySelector('.header-area');
+        if (!hdr) return;
+        if (nyGarlandTimer) { clearTimeout(nyGarlandTimer); nyGarlandTimer = null; }
+        var oldG = hdr.querySelector('.ny-garland');
+        if (oldG && oldG.parentNode) oldG.parentNode.removeChild(oldG);
+
+        var wrap = document.createElement('div');
+        wrap.className = 'ny-garland';
+        wrap.setAttribute('aria-hidden', 'true');
+        wrap.innerHTML =
+            '<svg viewBox="0 0 200 16" preserveAspectRatio="none">' +
+            '<path d="M4 3 Q100 15 196 3" fill="none" stroke="rgba(253,172,59,0.35)" stroke-width="0.8"/>' +
+            '<circle class="ny-bulb" cx="20" cy="4.83" r="2.4" style="animation-delay:0s"/>' +
+            '<circle class="ny-bulb" cx="60" cy="7.96" r="2.4" style="animation-delay:0.18s"/>' +
+            '<circle class="ny-bulb" cx="100" cy="9" r="2.4" style="animation-delay:0.36s"/>' +
+            '<circle class="ny-bulb" cx="140" cy="7.96" r="2.4" style="animation-delay:0.54s"/>' +
+            '<circle class="ny-bulb" cx="180" cy="4.83" r="2.4" style="animation-delay:0.72s"/>' +
+            '</svg>';
+        hdr.appendChild(wrap);
+        nyGarlandTimer = setTimeout(function() {
+            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+            nyGarlandTimer = null;
+        }, 6000);
+    }
+
+    function playNewYearIntro() {
+        applyNyTheme();
+        if (isRunning || prefersReducedMotion()) return;
+        var t = getNyTheme();
+        if (t === 'snow' || t === 'all') { runSnowfall(); runBadgeFrost(); }
+        if (t === 'garland' || t === 'all') { runGarland(); }
+    }
+
+    function syncNyPreviewUI() {
+        var card = document.getElementById('nyPreviewCard');
+        if (!card) return;
+        if (!isMasterUser()) {
+            card.style.display = 'none';
+            return;
+        }
+        card.style.display = 'flex';
+        var cur = getNyTheme();
+        var btns = card.querySelectorAll('[data-ny]');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle('active', btns[i].getAttribute('data-ny') === cur);
+        }
+    }
+
+    function selectNyTheme(t) {
+        try { localStorage.setItem(NY_THEME_KEY, t); } catch(e) {}
+        syncNyPreviewUI();
+        applyNyTheme();
+        nyThemeDirty = true;
+    }
+
     function selectVariant(v) {
         if (v !== 'v1' && v !== 'v2') v = 'v1';
         if (currentVariant === v) return;
@@ -2380,19 +2623,12 @@
                 rowRestAnulom.style.display = 'none';
             }
         }
-        syncBhastrikaVipUI();
     }
 
     function syncVariantUI(isImmediate) {
-        var b1 = document.getElementById('btnVar1');
-        var b2 = document.getElementById('btnVar2');
         var mb1 = document.getElementById('modalBtnVar1');
         var mb2 = document.getElementById('modalBtnVar2');
 
-        if (b1 && b2) {
-            b1.classList.toggle('active', currentVariant === 'v1');
-            b2.classList.toggle('active', currentVariant === 'v2');
-        }
         if (mb1 && mb2) {
             mb1.classList.toggle('active', currentVariant === 'v1');
             mb2.classList.toggle('active', currentVariant === 'v2');
@@ -2879,27 +3115,28 @@
         playStrikeNoise(dry, strikeVol, 0.05);
     }
 
-    /* INTERMEDIATE LOCK/CYCLE GENTLE CHIME (528 HZ SOLFEGGIO SERENITY / ZERO CLICK) */
-    function playRepBell() {
+    /* START CHIME — GENTLE 528 HZ SOLFEGGIO TONE ON FRESH START */
+    function playStartChime() {
         try {
-            initAudio();
-            if (!audio) return;
-            var now = audio.currentTime;
-            var g = audio.createGain();
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.exponentialRampToValueAtTime(0.28, now + 0.03);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
-            g.connect(masterGain);
+            resumeAudioContext(false).then(function(ok) {
+                if (!ok || !audio || !masterGain) return;
+                var now = audio.currentTime;
+                var g = audio.createGain();
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.exponentialRampToValueAtTime(0.32, now + 0.03);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+                g.connect(masterGain);
 
-            var osc = audio.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(528, now); // 528 Hz Pure Heart / Transformation Tone
-            osc.connect(g);
-            osc.start(now);
-            osc.stop(now + 1.65);
-            osc.onended = function() {
-                try { osc.disconnect(); g.disconnect(); } catch(e){}
-            };
+                var osc = audio.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(528, now); // 528 Hz Pure Heart / Transformation Tone
+                osc.connect(g);
+                osc.start(now);
+                osc.stop(now + 1.65);
+                osc.onended = function() {
+                    try { osc.disconnect(); g.disconnect(); } catch(e){}
+                };
+            });
         } catch(e) {}
     }
 
@@ -3097,12 +3334,6 @@
         toast: document.getElementById('toast')
     };
 
-    function formatTime(s) {
-        var m = Math.floor(s / 60);
-        var sec = s % 60;
-        return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
-    }
-
     function updateTimerDisplay(s) {
         if (!els.display) return;
         var m = Math.floor(s / 60);
@@ -3141,6 +3372,7 @@
         appInitialized = true;
         syncVariantUI(true);
         syncZenAuraUI();
+        applyNyTheme();
         pipeline = buildPipeline();
         currentStageIdx = 0;
         loadStage(currentStageIdx, false);
@@ -3148,7 +3380,6 @@
         syncStepperDisplays();
         renderLifetimeDisplay();
         checkPinGate();
-        updateAuthSyncUI();
         initStillnessTracker();
     }
 
@@ -3178,7 +3409,6 @@
         }
 
         if (stage.isMultiCycle && stage.reps && stage.cycleSec) {
-            lastRepIndexAnnounced = -1;
             els.practiceSubtitle.style.display = 'block';
             els.practiceSubtitle.textContent = 'ПОДХОД 1 ИЗ ' + stage.reps + ' • ' + stage.cycleSec + ' С';
         } else {
@@ -3258,7 +3488,6 @@
             navigator.mediaSession.setActionHandler('pause', function() {
                 if (isRunning) pauseTimer();
             });
-            navigator.mediaSession.setActionHandler('nexttrack', skipStage);
         } catch(e) {}
     }
 
@@ -3266,22 +3495,24 @@
        PLAYBACK CONTROLS
        ===================================================== */
     function togglePlay() {
-        var willStart = (els.startBtn.textContent === 'ЗАНОВО' || stageSecRemaining <= 0 || !isRunning);
+        var isFreshStart = (els.startBtn.textContent === 'СТАРТ' || els.startBtn.textContent === 'ЗАНОВО' || stageSecRemaining <= 0);
+        var willStart = (isFreshStart || !isRunning);
         unlockAudioSession(willStart);
         if (els.startBtn.textContent === 'ЗАНОВО' || stageSecRemaining <= 0) {
             handleFullReset();
             startTimer();
+            playStartChime();
             return;
         }
         if (isRunning) {
             pauseTimer();
         } else {
             startTimer();
+            if (isFreshStart) playStartChime();
         }
     }
 
     var lastTickTimestamp = Date.now();
-    var lastRepIndexAnnounced = -1;
 
     function startTimer() {
         if (isRunning) return;
@@ -3353,13 +3584,6 @@
 
             els.practiceSubtitle.style.display = 'block';
             els.practiceSubtitle.textContent = 'ПОДХОД ' + currentRep + ' ИЗ ' + stage.reps + ' • ' + secInCurrentRep + ' С';
-
-            if (elapsedInZamki > 0 && (elapsedInZamki % stage.cycleSec === 0) && stageSecRemaining > 0) {
-                if (lastRepIndexAnnounced !== currentRep) {
-                    lastRepIndexAnnounced = currentRep;
-                    // playRepBell() отключен по запросу: сигнал после каждого замка убран
-                }
-            }
         }
 
         updateProgress();
@@ -3386,6 +3610,7 @@
 
     var finishGongTimer = null;
     function finishSession(delayedGong) {
+        markSessionCompleted();
         pauseTimer();
         cancelStillnessTimer();
         document.body.classList.remove('is-running', 'is-paused');
@@ -3430,26 +3655,6 @@
         if (!silent) showToast('Сброшено в начало');
     }
 
-    function skipStage() {
-        unlockAudioSession();
-        var stage = pipeline[currentStageIdx];
-        if (!stage) return;
-
-        var hadBell = false;
-        if (stage.bellAtEnd) {
-            playBell();
-            hadBell = true;
-        }
-
-        if (currentStageIdx + 1 < pipeline.length) {
-            currentStageIdx++;
-            loadStage(currentStageIdx, isRunning);
-            showToast('Следующий этап');
-        } else {
-            finishSession(hadBell);
-        }
-    }
-
     /* =====================================================
        SETTINGS MODAL LOGIC
        ===================================================== */
@@ -3459,7 +3664,7 @@
         syncVariantUI(true);
         syncZenAuraUI();
         syncStepperDisplays();
-        updateAuthSyncUI();
+        syncNyPreviewUI();
         checkStandaloneUI();
         var modal = document.getElementById('settingsModal');
         if (modal) {
@@ -3494,6 +3699,10 @@
 
         if (!isRunning && els.startBtn.textContent === 'СТАРТ') {
             loadStage(currentStageIdx, false);
+        }
+        if (nyThemeDirty) {
+            nyThemeDirty = false;
+            setTimeout(playNewYearIntro, 350);
         }
     }
 
@@ -3587,6 +3796,9 @@
                 updateTimerDisplay(stageSecRemaining);
                 updateProgress();
                 renderLifetimeDisplay();
+                if (stageSecRemaining <= 0 && pipeline[currentStageIdx]) {
+                    onStageComplete(pipeline[currentStageIdx]);
+                }
             }
         }
     });
@@ -3598,8 +3810,6 @@
     window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredInstallPrompt = e;
-        var pwaBtn = document.getElementById('installPwaBtn');
-        if (pwaBtn && !isStandaloneMode()) pwaBtn.style.display = 'inline-flex';
     });
 
     function isStandaloneMode() {
@@ -3611,8 +3821,6 @@
         if (headerBtn) {
             headerBtn.style.display = isStandaloneMode() ? 'none' : 'inline-flex';
         }
-        var btn1 = document.getElementById('installPwaBtn');
-        if (btn1 && isStandaloneMode()) btn1.style.display = 'none';
     }
 
     function handleInstallPwaClick() {
@@ -3678,9 +3886,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.19)
-    var CURRENT_APP_VERSION = '2.0.19';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.19';
+    // PWA Version Tracking & Safe Cache Management (v2.0.20)
+    var CURRENT_APP_VERSION = '2.0.20';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.20';
 
     function checkPwaVersionMigration() {
         try {
@@ -3706,7 +3914,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.19...');
+        showToast('Обновление PWA v2.0.20...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3732,7 +3940,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.19)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.20)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3743,7 +3951,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.19').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.20').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
@@ -3777,6 +3985,8 @@
                         renderLifetimeDisplay();
                     }
                     localStorage.setItem('prana_cloud_total_synced', 'true');
+                } else if (data && data.status === 'not_found') {
+                    handleStalePin(true);
                 }
             })
             .catch(function() {});
@@ -3802,6 +4012,7 @@
             safeFetchJson(url, 12000)
                 .then(function(data) {
                     if (data && data.status === 'ok') {
+                        storeUserIdentity(data);
                         var cloudSec = parseInt(data.totalSeconds, 10) || 0;
                         if (cloudSec > currentMbTotal) {
                             currentMbTotal = cloudSec;
@@ -3811,7 +4022,7 @@
                         localStorage.setItem('prana_cloud_total_synced', 'true');
                         showToast('✨ В облаке: ' + formatLifetimeTime(cloudSec));
                     } else if (data && data.status === 'not_found') {
-                        showToast('ПИН не совпал с таблицей');
+                        handleStalePin(true);
                     } else {
                         showToast((data && data.message) || 'Ошибка ответа');
                     }
@@ -3826,6 +4037,7 @@
     // Initialize application & auto-sync lifetime hours to cloud
     function handleAppInitSync() {
         initApp();
+        scheduleSplashHide();
         checkStandaloneUI();
         flushOfflineSyncBuffer();
         syncCloudTotalOnce();

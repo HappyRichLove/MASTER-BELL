@@ -1,5 +1,5 @@
-/* Service Worker — MASTER PRANA v2.0.19 */
-var CACHE_NAME = 'master-prana-v2.0.19';
+/* Service Worker — MASTER PRANA v2.0.20 */
+var CACHE_NAME = 'master-prana-v2.0.20';
 var ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ var ASSETS = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
+  './fonts/montserrat-cyrillic.woff2',
+  './fonts/montserrat-latin.woff2',
   './img/ios-step1.jpeg',
   './img/ios-step2.jpeg',
   './img/ios-step3.jpeg',
