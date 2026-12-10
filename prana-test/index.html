@@ -1360,10 +1360,12 @@
         }
         .ny-tree-scene {
             position: absolute;
-            left: calc(100% + 8px);
-            bottom: -2px;
+            right: 4px;
+            left: auto;
+            bottom: calc(100% - 4px);
             width: 30px;
-            height: 36px;
+            height: 32px;
+            z-index: 2;
             pointer-events: none;
             overflow: hidden;
             opacity: 0;
@@ -1371,14 +1373,14 @@
         }
         @keyframes nyTreeAppear {
             from { opacity: 0; transform: translateY(2px); }
-            to { opacity: 0.92; transform: translateY(0); }
+            to { opacity: 0.94; transform: translateY(0); }
         }
         .ny-tree-svg {
             position: absolute;
-            left: 5px;
+            left: 5.5px;
             bottom: 2px;
-            width: 20px;
-            height: 25px;
+            width: 19px;
+            height: 24px;
             display: block;
             overflow: visible;
         }
@@ -1402,7 +1404,7 @@
             0% { transform: translate3d(0, 0, 0); opacity: 0; }
             18% { opacity: 0.72; }
             78% { opacity: 0.58; }
-            100% { transform: translate3d(var(--tf-dx, 2px), 35px, 0); opacity: 0; }
+            100% { transform: translate3d(var(--tf-dx, 2px), 31px, 0); opacity: 0; }
         }
         /* При старте практики снежок вокруг ёлочки полностью прекращается */
         body.is-running .ny-tree-snow,
@@ -1633,7 +1635,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.21 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.22 ↻</div>
                 </div>
             </div>
         </div>
@@ -3100,39 +3102,27 @@
         playStrikeNoise(dry, strikeVol, 0.05);
     }
 
-    /* START CHIME — WARM VELVET TIBETAN SINGING BOWL BREATH (432 HZ + 216 HZ BODY, LPF 820 HZ, REVERB) */
+    /* START CHIME — CRYSTAL PURE HAND-HAMMERED TIBETAN BOWL (324 HZ + 2.756x RIM MODE, NATURAL BEATING, ZERO NOISE REVERB) */
     function playStartChime() {
         try {
             resumeAudioContext(false).then(function(ok) {
                 if (!ok || !audio || !masterGain) return;
-                ensureReverb();
                 var now = audio.currentTime;
 
                 var chimeBus = audio.createGain();
                 chimeBus.gain.setValueAtTime(1.0, now);
+                chimeBus.connect(masterGain);
                 activeBellGains.push(chimeBus);
 
-                var lp = audio.createBiquadFilter();
-                lp.type = 'lowpass';
-                lp.frequency.setValueAtTime(820, now);
-                lp.Q.setValueAtTime(0.707, now);
-
-                var dry = audio.createGain();
-                var wet = audio.createGain();
-                dry.gain.value = 0.78;
-                wet.gain.value = 0.24;
-
-                chimeBus.connect(lp);
-                lp.connect(dry);
-                lp.connect(wet);
-                dry.connect(masterGain);
-                wet.connect(reverbNode || masterGain);
-
-                // Warm bronze bowl harmonics: 216 Hz chest body + 432 Hz fundamental + soft 864 Hz octave
+                // Authentic bronze singing bowl partials (E4 in 432 Hz tuning = 324 Hz)
+                // Clean on iPhone speakers: no white-noise convolver, no muffled LPF, natural 1.2 Hz acoustic beating
                 var partials = [
-                    [216.0, 0.11, 2.3],
-                    [432.0, 0.15, 2.1],
-                    [864.0, 0.03, 1.2]
+                    // [freqHz, peakAmp, attackSec, decaySec]
+                    [324.0,  0.155, 0.018, 3.0], // Fundamental body
+                    [325.2,  0.110, 0.020, 2.8], // Detuned twin -> organic breathing shimmer (1.2 Hz)
+                    [893.0,  0.048, 0.010, 1.85], // Real bronze bowl rim overtone (2.756x)
+                    [894.8,  0.032, 0.012, 1.65], // Rim overtone beating pair (1.8 Hz)
+                    [1750.0, 0.010, 0.006, 0.50]  // Subtle initial touch clarity (5.40x), fades quickly
                 ];
 
                 partials.forEach(function(p) {
@@ -3141,40 +3131,23 @@
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(p[0], now);
 
-                    // Soft 45ms linear cushion attack — zero electronic beep or click
                     g.gain.setValueAtTime(0.0001, now);
-                    g.gain.linearRampToValueAtTime(p[1], now + 0.045);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + p[2]);
+                    g.gain.linearRampToValueAtTime(p[1], now + p[2]);
+                    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, p[1] * 0.38), now + p[3] * 0.35);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + p[3]);
 
                     osc.connect(g);
                     g.connect(chimeBus);
                     osc.start(now);
-                    osc.stop(now + p[2] + 0.06);
+                    osc.stop(now + p[3] + 0.06);
                     osc.onended = function() {
                         try { osc.disconnect(); g.disconnect(); } catch(e) {}
                     };
                 });
 
-                // Gentle suede mallet touch (240 Hz -> 130 Hz)
-                var mallet = audio.createOscillator();
-                var mGain = audio.createGain();
-                mallet.type = 'sine';
-                mallet.frequency.setValueAtTime(240, now);
-                mallet.frequency.exponentialRampToValueAtTime(130, now + 0.020);
-                mGain.gain.setValueAtTime(0.0001, now);
-                mGain.gain.linearRampToValueAtTime(0.028, now + 0.004);
-                mGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.024);
-                mallet.connect(mGain);
-                mGain.connect(chimeBus);
-                mallet.start(now);
-                mallet.stop(now + 0.030);
-                mallet.onended = function() {
-                    try { mallet.disconnect(); mGain.disconnect(); } catch(e) {}
-                };
-
                 setTimeout(function() {
-                    try { chimeBus.disconnect(); lp.disconnect(); dry.disconnect(); wet.disconnect(); } catch(e) {}
-                }, 2500);
+                    try { chimeBus.disconnect(); } catch(e) {}
+                }, 3200);
             });
         } catch(e) {}
     }
@@ -3919,9 +3892,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.21)
-    var CURRENT_APP_VERSION = '2.0.21';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.21';
+    // PWA Version Tracking & Safe Cache Management (v2.0.22)
+    var CURRENT_APP_VERSION = '2.0.22';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.22';
 
     function checkPwaVersionMigration() {
         try {
@@ -3947,7 +3920,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.21...');
+        showToast('Обновление PWA v2.0.22...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3973,7 +3946,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.21)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.22)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3984,7 +3957,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.21').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.22').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
