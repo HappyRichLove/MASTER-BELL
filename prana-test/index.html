@@ -1309,13 +1309,14 @@
             top: 100%;
             left: 50%;
             transform: translateX(-50%);
-            margin-top: -1px;
-            width: 82px;
-            height: 14px;
+            margin-top: -2px;
+            width: 96px;
+            height: 22px;
             pointer-events: none;
             z-index: 11;
             opacity: 0;
-            animation: nyGarlandSettle 10.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: nyGarlandAppear 1.2s ease forwards;
+            transition: opacity 0.9s ease;
         }
         .ny-prana-garland svg {
             width: 100%;
@@ -1323,19 +1324,46 @@
             overflow: visible;
             display: block;
         }
-        .ny-pearl-glow {
-            opacity: 0.42;
-            animation: nyPearlTwinkle 4.2s ease-in-out 2 forwards;
+        .ny-bulb-halo {
+            opacity: 0.22;
+            animation-name: nyBulbHaloGlow;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
         }
-        @keyframes nyGarlandSettle {
-            0% { opacity: 0; }
-            14% { opacity: 0.94; }
-            80% { opacity: 0.90; }
-            100% { opacity: 0.26; }
+        .ny-bulb-core {
+            opacity: 0.38;
+            animation-name: nyBulbCoreGlow;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
         }
-        @keyframes nyPearlTwinkle {
-            0%, 100% { opacity: 0.42; }
-            50% { opacity: 1; }
+        @keyframes nyGarlandAppear {
+            from { opacity: 0; transform: translateX(-50%) translateY(-1px); }
+            to { opacity: 0.94; transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes nyBulbHaloGlow {
+            0%, 100% { opacity: 0.14; }
+            45% { opacity: 0.92; }
+            65% { opacity: 0.32; }
+        }
+        @keyframes nyBulbCoreGlow {
+            0%, 100% { opacity: 0.32; }
+            45% { opacity: 1; }
+            65% { opacity: 0.52; }
+        }
+        /* При старте практики гирлянда перестаёт сверкать и мягко приглушается */
+        body.is-running .ny-prana-garland,
+        body.is-paused .ny-prana-garland {
+            opacity: 0.24 !important;
+        }
+        body.is-running .ny-bulb-halo,
+        body.is-paused .ny-bulb-halo {
+            animation: none !important;
+            opacity: 0.12 !important;
+        }
+        body.is-running .ny-bulb-core,
+        body.is-paused .ny-bulb-core {
+            animation: none !important;
+            opacity: 0.35 !important;
         }
         body.zen-aura-on.is-stillness .ny-prana-garland {
             opacity: 0.08 !important;
@@ -1407,8 +1435,8 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .ny-tree-snow { display: none !important; }
-            .ny-prana-garland { animation: none !important; opacity: 0.22; }
-            .ny-pearl-glow { animation: none !important; }
+            .ny-prana-garland { animation: none !important; opacity: 0.32; }
+            .ny-bulb-halo, .ny-bulb-core { animation: none !important; }
         }
         .app-splash {
             position: fixed;
@@ -1625,7 +1653,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.23 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.24 ↻</div>
                 </div>
             </div>
         </div>
@@ -2445,30 +2473,55 @@
         var wrap = document.createElement('div');
         wrap.className = 'ny-prana-garland';
         wrap.setAttribute('aria-hidden', 'true');
+        var bulbs = [
+            { x: 18.9, y: 4.1, dur: 3.7, del: 0.4 },
+            { x: 35.4, y: 5.9, dur: 5.1, del: 2.1 },
+            { x: 52.0, y: 6.5, dur: 4.3, del: 0.0 },
+            { x: 68.6, y: 5.9, dur: 5.9, del: 1.3 },
+            { x: 85.1, y: 4.1, dur: 4.7, del: 2.8 }
+        ];
+        var bulbsSvg = '';
+        for (var b = 0; b < bulbs.length; b++) {
+            var bl = bulbs[b];
+            var animStyle = 'animation-duration:' + bl.dur + 's;animation-delay:' + bl.del + 's;';
+            bulbsSvg +=
+                '<g transform="translate(' + bl.x + ',' + bl.y + ')">' +
+                    '<circle cx="0" cy="0" r="0.85" fill="#d99a36"/>' +
+                    '<rect x="-1.45" y="0.7" width="2.9" height="2.1" rx="0.55" fill="url(#nyBrassCap)" stroke="rgba(255,224,158,0.48)" stroke-width="0.35"/>' +
+                    '<circle class="ny-bulb-halo" style="' + animStyle + '" cx="0" cy="6.5" r="6.0" fill="url(#nyBulbHalo)"/>' +
+                    '<path d="M -1.2 2.8 C -2.75 4.3 -3.05 6.6 -2.05 8.3 C -1.35 9.45 1.35 9.45 2.05 8.3 C 3.05 6.6 2.75 4.3 1.2 2.8 Z" fill="rgba(253,172,59,0.16)" stroke="rgba(253,172,59,0.68)" stroke-width="0.62"/>' +
+                    '<ellipse class="ny-bulb-core" style="' + animStyle + '" cx="0" cy="6.2" rx="1.25" ry="1.8" fill="url(#nyCoreGlow)"/>' +
+                    '<path class="ny-bulb-core" style="' + animStyle + '" d="M -0.55 3.9 Q 0 6.5 0.55 3.9" fill="none" stroke="#fff9e3" stroke-width="0.65" stroke-linecap="round"/>' +
+                    '<path d="M -1.5 4.7 Q -1.9 5.9 -1.3 7.1" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="0.42" stroke-linecap="round"/>' +
+                '</g>';
+        }
         wrap.innerHTML =
-            '<svg viewBox="0 0 88 15">' +
+            '<svg viewBox="0 0 104 24">' +
                 '<defs>' +
                     '<linearGradient id="nySilkWire" x1="0%" y1="0%" x2="100%" y2="0%">' +
-                        '<stop offset="0%" stop-color="#fdac3b" stop-opacity="0.08"/>' +
-                        '<stop offset="22%" stop-color="#ffd98e" stop-opacity="0.58"/>' +
-                        '<stop offset="50%" stop-color="#fff0c4" stop-opacity="0.78"/>' +
-                        '<stop offset="78%" stop-color="#ffd98e" stop-opacity="0.58"/>' +
-                        '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0.08"/>' +
+                        '<stop offset="0%" stop-color="#fdac3b" stop-opacity="0.10"/>' +
+                        '<stop offset="20%" stop-color="#fdac3b" stop-opacity="0.55"/>' +
+                        '<stop offset="50%" stop-color="#ffe2a3" stop-opacity="0.72"/>' +
+                        '<stop offset="80%" stop-color="#fdac3b" stop-opacity="0.55"/>' +
+                        '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0.10"/>' +
                     '</linearGradient>' +
-                    '<radialGradient id="nyPearlHalo" cx="50%" cy="50%" r="50%">' +
-                        '<stop offset="0%" stop-color="#fff9e6" stop-opacity="0.95"/>' +
-                        '<stop offset="45%" stop-color="#fdac3b" stop-opacity="0.52"/>' +
+                    '<linearGradient id="nyBrassCap" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                        '<stop offset="0%" stop-color="#e5ae4b"/>' +
+                        '<stop offset="100%" stop-color="#7c5218"/>' +
+                    '</linearGradient>' +
+                    '<radialGradient id="nyBulbHalo" cx="50%" cy="50%" r="50%">' +
+                        '<stop offset="0%" stop-color="#fff4cc" stop-opacity="0.88"/>' +
+                        '<stop offset="42%" stop-color="#fdac3b" stop-opacity="0.45"/>' +
+                        '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0"/>' +
+                    '</radialGradient>' +
+                    '<radialGradient id="nyCoreGlow" cx="50%" cy="45%" r="55%">' +
+                        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>' +
+                        '<stop offset="55%" stop-color="#ffd57a" stop-opacity="0.75"/>' +
                         '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0"/>' +
                     '</radialGradient>' +
                 '</defs>' +
-                '<path d="M 4 2.5 Q 44 10.5 84 2.5" fill="none" stroke="url(#nySilkWire)" stroke-width="0.65" stroke-linecap="round"/>' +
-                '<g class="ny-pearl-glow" style="animation-delay:0.00s"><line x1="12" y1="3.95" x2="12" y2="5.1" stroke="#ffd98e" stroke-opacity="0.45" stroke-width="0.45"/><circle cx="12" cy="5.5" r="2.5" fill="url(#nyPearlHalo)"/><circle cx="12" cy="5.5" r="0.88" fill="#fff8e3"/></g>' +
-                '<g class="ny-pearl-glow" style="animation-delay:0.35s"><line x1="22.4" y1="5.35" x2="22.4" y2="6.6" stroke="#ffd98e" stroke-opacity="0.5" stroke-width="0.45"/><circle cx="22.4" cy="7.0" r="2.8" fill="url(#nyPearlHalo)"/><circle cx="22.4" cy="7.0" r="0.98" fill="#ffe9b3"/></g>' +
-                '<g class="ny-pearl-glow" style="animation-delay:0.70s"><line x1="33.2" y1="6.2" x2="33.2" y2="7.5" stroke="#ffd98e" stroke-opacity="0.55" stroke-width="0.45"/><circle cx="33.2" cy="7.9" r="2.7" fill="url(#nyPearlHalo)"/><circle cx="33.2" cy="7.9" r="0.95" fill="#fff8e3"/></g>' +
-                '<g class="ny-pearl-glow" style="animation-delay:1.05s"><line x1="44" y1="6.5" x2="44" y2="7.9" stroke="#ffd98e" stroke-opacity="0.6" stroke-width="0.48"/><circle cx="44" cy="8.3" r="3.2" fill="url(#nyPearlHalo)"/><circle cx="44" cy="8.3" r="1.10" fill="#fff5d1"/></g>' +
-                '<g class="ny-pearl-glow" style="animation-delay:1.40s"><line x1="54.8" y1="6.2" x2="54.8" y2="7.5" stroke="#ffd98e" stroke-opacity="0.55" stroke-width="0.45"/><circle cx="54.8" cy="7.9" r="2.7" fill="url(#nyPearlHalo)"/><circle cx="54.8" cy="7.9" r="0.95" fill="#fff8e3"/></g>' +
-                '<g class="ny-pearl-glow" style="animation-delay:1.75s"><line x1="65.6" y1="5.35" x2="65.6" y2="6.6" stroke="#ffd98e" stroke-opacity="0.5" stroke-width="0.45"/><circle cx="65.6" cy="7.0" r="2.8" fill="url(#nyPearlHalo)"/><circle cx="65.6" cy="7.0" r="0.98" fill="#ffe9b3"/></g>' +
-                '<g class="ny-pearl-glow" style="animation-delay:2.10s"><line x1="76" y1="3.95" x2="76" y2="5.1" stroke="#ffd98e" stroke-opacity="0.45" stroke-width="0.45"/><circle cx="76" cy="5.5" r="2.5" fill="url(#nyPearlHalo)"/><circle cx="76" cy="5.5" r="0.88" fill="#fff8e3"/></g>' +
+                '<path d="M 6 1.8 Q 52 11.2 98 1.8" fill="none" stroke="url(#nySilkWire)" stroke-width="0.7" stroke-linecap="round"/>' +
+                bulbsSvg +
             '</svg>';
         hdr.appendChild(wrap);
     }
@@ -3841,9 +3894,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.23)
-    var CURRENT_APP_VERSION = '2.0.23';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.23';
+    // PWA Version Tracking & Safe Cache Management (v2.0.24)
+    var CURRENT_APP_VERSION = '2.0.24';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.24';
 
     function checkPwaVersionMigration() {
         try {
@@ -3869,7 +3922,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.23...');
+        showToast('Обновление PWA v2.0.24...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3895,7 +3948,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.23)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.24)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3906,7 +3959,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.23').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.24').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
