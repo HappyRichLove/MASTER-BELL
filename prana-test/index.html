@@ -1869,7 +1869,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.32 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.33 ↻</div>
                 </div>
             </div>
         </div>
@@ -4488,9 +4488,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.32)
-    var CURRENT_APP_VERSION = '2.0.32';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.32';
+    // PWA Version Tracking & Safe Cache Management (v2.0.33)
+    var CURRENT_APP_VERSION = '2.0.33';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.33';
 
     function checkPwaVersionMigration() {
         try {
@@ -4501,6 +4501,8 @@
             var lastVer = localStorage.getItem('mb_prana_app_version');
             if (lastVer !== CURRENT_APP_VERSION) {
                 localStorage.setItem('mb_prana_app_version', CURRENT_APP_VERSION);
+                // Однократно освежаем имя профиля из таблицы и автоматически выводим со старых сменённых ПИН-кодов
+                localStorage.removeItem('prana_cloud_total_synced');
                 if ('caches' in window) {
                     caches.keys().then(function(keys) {
                         keys.forEach(function(k) {
@@ -4520,7 +4522,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.32...');
+        showToast('Обновление PWA v2.0.33...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -4546,7 +4548,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.32)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.33)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -4557,7 +4559,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.32').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.33').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
