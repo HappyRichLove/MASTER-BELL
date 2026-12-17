@@ -1795,18 +1795,18 @@
                     <div class="settings-total-value" id="settingsTotalVal">~26 МИНУТ</div>
                 </div>
 
-                <!-- STUDENT IDENTITY & QUIET RE-LOGIN PILL (PREVIEW FOR MP-001 & MP-002 -> PUBLIC) -->
+                <!-- STUDENT IDENTITY & QUIET LOGOUT ROW (ACTIVE FOR ALL STUDENTS) -->
                 <div class="settings-identity-row" id="settingsIdentityRow" style="display:none;">
                     <div class="settings-identity-pill">
                         <span class="settings-identity-dot"></span>
                         <span class="settings-identity-name" id="settingsIdentityName">Ученик</span>
                     </div>
-                    <button type="button" class="settings-relogin-btn" id="btnSettingsRelogin" onclick="startReloginFromSettings()">ReLogin</button>
+                    <button type="button" class="settings-relogin-btn" id="btnSettingsRelogin" onclick="startReloginFromSettings()">Выйти</button>
                 </div>
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.27 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.28 ↻</div>
                 </div>
             </div>
         </div>
@@ -2103,9 +2103,8 @@
         }
     }
 
-    // ПРЕВЬЮ ИМЕНИ, ПОДТВЕРЖДЕНИЯ ВХОДА И ПЕРЕЛОГИНА:
-    // false -> видно только Сергею (MP-001) и Максиму (MP-002); true -> раскатать на всех учеников
-    var AUTH_IDENTITY_PUBLIC_ROLLOUT = false;
+    // ИДЕНТИФИКАЦИЯ УЧЕНИКА, ПОДТВЕРЖДЕНИЕ ВХОДА И ВЫХОД/СМЕНА КОДА (АКТИВНО ДЛЯ ВСЕХ)
+    var AUTH_IDENTITY_PUBLIC_ROLLOUT = true;
     var pendingPinAuth = null;
     var isCheckingPinRequest = false;
     var isReloginSession = false;
@@ -2193,17 +2192,17 @@
         var btnEl = document.getElementById('btnSettingsRelogin');
         if (pin) {
             if (nameEl) nameEl.textContent = name || 'Ученик';
-            if (btnEl) btnEl.textContent = 'ReLogin';
+            if (btnEl) btnEl.textContent = 'Выйти';
         } else {
             if (nameEl) nameEl.textContent = 'Код не введён';
-            if (btnEl) btnEl.textContent = 'ReLogin';
+            if (btnEl) btnEl.textContent = 'Войти';
         }
         row.style.display = 'flex';
     }
 
     function startReloginFromSettings() {
         if (isRunning) {
-            showToast('Остановите практику перед ReLogin');
+            showToast('Остановите практику перед выходом');
             return;
         }
         if (isMasterUser()) {
@@ -4239,9 +4238,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.27)
-    var CURRENT_APP_VERSION = '2.0.27';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.27';
+    // PWA Version Tracking & Safe Cache Management (v2.0.28)
+    var CURRENT_APP_VERSION = '2.0.28';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.28';
 
     function checkPwaVersionMigration() {
         try {
@@ -4267,7 +4266,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.27...');
+        showToast('Обновление PWA v2.0.28...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -4293,7 +4292,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.27)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.28)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -4304,7 +4303,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.27').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.28').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
@@ -4366,7 +4365,7 @@
                 lastSyncTs = parseInt(localStorage.getItem(MANUAL_CLOUD_SYNC_TS_KEY), 10) || 0;
             } catch(e) {}
             if (lastSyncTs > 0 && (Date.now() - lastSyncTs) < MANUAL_CLOUD_SYNC_COOLDOWN_MS) {
-                showToast('✨ Синхронизировано · сверка раз в сутки');
+                showToast('✨ Синхронизировано');
                 return;
             }
             showToast('Сверка с облаком...');
