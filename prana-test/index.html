@@ -265,9 +265,6 @@
             overflow: hidden;
             margin-bottom: 18px;
         }
-        .progress-wrapper.ny-spark-active {
-            overflow: visible;
-        }
         .progress-bar {
             position: relative;
             height: 100%;
@@ -1586,9 +1583,7 @@
             .ny-prana-garland { animation: none !important; opacity: 0.32; }
             .ny-bulb-halo, .ny-bulb-core { animation: none !important; }
         }
-        /* =====================================================
-           ZEN NEW YEAR SHOWCASE FOR MP-001 (ISOLATED MODULE)
-           ===================================================== */
+        /* NY-SHOWCASE:BEGIN — ЗИМНИЙ ДЗЕН ДЛЯ MP-001 (ИЗОЛИРОВАННЫЙ МОДУЛЬ) */
         .ny-zen-aurora {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -1611,90 +1606,81 @@
             opacity: 0.22 !important;
         }
 
-        .ny-zen-stars {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 230px;
+        .ny-title-star {
+            position: absolute;
+            left: 50%;
+            top: calc(max(74px, calc(env(safe-area-inset-top, 47px) + 32px)) - 22px);
+            width: 15px;
+            height: 15px;
+            transform: translateX(-50%);
             pointer-events: none;
-            z-index: 1;
-            transition: opacity 1s ease;
+            z-index: 11;
+            opacity: 0;
+            animation: nyTitleStarIn 1.4s ease 0.3s forwards;
         }
-        .ny-zen-stars svg {
-            width: 100%;
-            height: 100%;
-            display: block;
+        .ny-title-star svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .ny-title-star-glint {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: nyTitleStarGlint 8.5s ease-in-out infinite;
         }
-        .ny-constellation-star {
-            opacity: 0.35;
-            animation-name: nyConstellationGlow;
-            animation-timing-function: ease-in-out;
-            animation-iteration-count: infinite;
+        @keyframes nyTitleStarIn { to { opacity: 0.92; } }
+        @keyframes nyTitleStarGlint {
+            0%, 78%, 100% { opacity: 0.52; transform: scale(0.9); }
+            89% { opacity: 1; transform: scale(1.18); }
         }
-        @keyframes nyConstellationGlow {
-            0%, 100% { opacity: 0.22; }
-            50% { opacity: 0.95; }
-        }
-        body.is-running .ny-zen-stars,
-        body.is-paused .ny-zen-stars {
-            opacity: 0.32 !important;
-        }
-        body.is-running .ny-constellation-star,
-        body.is-paused .ny-constellation-star {
+        body.is-running .ny-title-star-glint,
+        body.is-paused .ny-title-star-glint {
             animation: none !important;
             opacity: 0.45 !important;
         }
 
-        .ny-zen-frost {
+        .ny-hang {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            width: 24px;
             pointer-events: none;
-            z-index: 1;
+            z-index: 2;
+            transform-origin: 50% 0;
+            animation: nyHangSway 7.5s ease-in-out infinite;
             transition: opacity 1s ease;
         }
-        .ny-frost-corner {
-            position: absolute;
-            width: 54px;
-            height: 54px;
-            opacity: 0.24;
+        .ny-hang-left { left: 9%; }
+        .ny-hang-right { right: 9%; animation-duration: 8.6s; animation-delay: -2.3s; }
+        .ny-hang-thread {
+            width: 1px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, rgba(253, 172, 59, 0), rgba(253, 172, 59, 0.55));
         }
-        .ny-frost-tl { top: max(8px, env(safe-area-inset-top, 8px)); left: 8px; }
-        .ny-frost-tr { top: max(8px, env(safe-area-inset-top, 8px)); right: 8px; transform: scaleX(-1); }
-        .ny-frost-bl { bottom: max(8px, env(safe-area-inset-bottom, 8px)); left: 8px; transform: scaleY(-1); }
-        .ny-frost-br { bottom: max(8px, env(safe-area-inset-bottom, 8px)); right: 8px; transform: scale(-1, -1); }
-        body.is-running .ny-zen-frost {
-            opacity: 0.5 !important;
+        .ny-hang-left .ny-hang-thread { height: calc(env(safe-area-inset-top, 20px) + 56px); }
+        .ny-hang-right .ny-hang-thread { height: calc(env(safe-area-inset-top, 20px) + 38px); }
+        .ny-hang svg { display: block; width: 24px; height: auto; overflow: visible; }
+        @keyframes nyHangSway {
+            0%, 100% { transform: rotate(-2.2deg); }
+            50% { transform: rotate(2.2deg); }
+        }
+        body.is-running .ny-hang,
+        body.is-paused .ny-hang {
+            animation: none !important;
+            transform: rotate(0deg);
+            opacity: 0.42;
         }
 
-        .start-btn-anchor {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
         .ny-btn-snowcap {
             position: absolute;
             top: -6px;
-            left: 14px;
-            right: 14px;
-            height: 16px;
+            left: 26px;
+            right: 26px;
+            height: 9px;
             pointer-events: none;
             z-index: 3;
-            opacity: 0.94;
-            transform-origin: center bottom;
-            transition: opacity 0.75s ease, transform 0.75s ease;
+            opacity: 0.96;
+            filter: drop-shadow(0 1px 1px rgba(8, 14, 38, 0.22));
         }
-        .ny-btn-snowcap svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            overflow: visible;
-        }
-        body.is-running .ny-btn-snowcap,
-        body.is-paused .ny-btn-snowcap {
-            opacity: 0 !important;
-            transform: translateY(4px) scaleY(0.3);
-        }
+        .ny-btn-snowcap svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
+        .progress-wrapper { position: relative; }
+        .progress-wrapper.ny-spark-active { overflow: visible; }
         .ny-progress-spark {
             position: absolute;
             right: -6px;
@@ -1706,19 +1692,41 @@
             z-index: 3;
             filter: drop-shadow(0 0 5px rgba(253, 172, 59, 0.85));
         }
-        .ny-lantern-scene {
+        .ny-progress-bauble {
             position: absolute;
-            left: 3px;
-            bottom: calc(100% - 3px);
-            width: 24px;
+            right: 4px;
+            top: 100%;
+            width: 15px;
             height: 24px;
             pointer-events: none;
+            z-index: 3;
+            transform-origin: 50% 0;
+            animation: nyMiniDropSway 6.2s ease-in-out infinite;
+            transition: opacity 0.8s ease;
+        }
+        .ny-progress-bauble svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        @keyframes nyMiniDropSway {
+            0%, 100% { transform: rotate(-2.2deg); }
+            50% { transform: rotate(2.2deg); }
+        }
+        body.is-running .ny-progress-bauble,
+        body.is-paused .ny-progress-bauble {
+            animation: none !important;
+            transform: rotate(0deg);
+            opacity: 0.45;
+        }
+
+        .ny-lantern-scene {
+            position: absolute;
+            left: 15px;
+            bottom: calc(100% - 3px);
+            width: 21px;
+            height: 21px;
+            pointer-events: none;
             z-index: 2;
-            opacity: 0.92;
+            opacity: 0.93;
         }
-        .ny-lantern-glow {
-            animation: nyLanternWarmth 4.6s ease-in-out infinite;
-        }
+        .ny-lantern-glow { animation: nyLanternWarmth 4.6s ease-in-out infinite; }
         @keyframes nyLanternWarmth {
             0%, 100% { opacity: 0.52; }
             50% { opacity: 1; }
@@ -1740,11 +1748,7 @@
             margin: -2px 0 10px;
             line-height: 1.35;
         }
-        .ny-showcase-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .ny-showcase-grid { display: flex; flex-direction: column; gap: 6px; }
         .ny-showcase-toggle {
             display: flex;
             align-items: center;
@@ -1756,7 +1760,7 @@
             background: rgba(255, 255, 255, 0.03);
             color: rgba(255, 255, 255, 0.72);
             font-family: inherit;
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.18s ease;
@@ -1782,6 +1786,31 @@
             background: var(--gold);
             color: #090c1f;
         }
+        .ny-showcase-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .ny-showcase-act-btn {
+            flex: 1;
+            padding: 6px 8px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--accent);
+            font-family: inherit;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ny-showcase-act-btn:active {
+            border-color: rgba(253, 172, 59, 0.45);
+            color: #ffffff;
+        }
+        /* NY-SHOWCASE:END */
 
         .app-splash {
             position: fixed;
@@ -1998,12 +2027,17 @@
                     <div class="settings-total-value" id="settingsTotalVal">~26 МИНУТ</div>
                 </div>
 
-                <!-- ZEN NEW YEAR SHOWCASE FOR MP-001 ONLY -->
+                <!-- NY-SHOWCASE:BEGIN (ТОЛЬКО MP-001) -->
                 <div class="setting-card ny-showcase-card" id="nyShowcaseCard" style="display:none; margin-top: 12px;">
                     <div class="setting-card-title">❄️ ЗИМНИЙ ДЗЕН · ВИТРИНА MP-001</div>
-                    <div class="ny-showcase-note">Видно только тебе (MP-001). Нажимай, чтобы включать/выключать элементы по отдельности и выбрать лучшие:</div>
+                    <div class="ny-showcase-note">Видно только тебе (MP-001). Комбинируй любые из 8 украшений — ненужные потом вычистим одним срезом:</div>
                     <div class="ny-showcase-grid" id="nyShowcaseGrid"></div>
+                    <div class="ny-showcase-actions">
+                        <button type="button" class="ny-showcase-act-btn" onclick="setAllNyShowcase(false)">Выключить все</button>
+                        <button type="button" class="ny-showcase-act-btn" onclick="resetNyShowcasePreset()">Арт-пресет</button>
+                    </div>
                 </div>
+                <!-- NY-SHOWCASE:END -->
 
                 <!-- STUDENT IDENTITY & QUIET LOGOUT ROW (ACTIVE FOR ALL STUDENTS) -->
                 <div class="settings-identity-row" id="settingsIdentityRow" style="display:none;">
@@ -2016,7 +2050,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.29 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.30 ↻</div>
                 </div>
             </div>
         </div>
@@ -3227,30 +3261,100 @@
         anchor.appendChild(scene);
     }
 
-    /* =====================================================
-       ISOLATED ZEN NEW YEAR SHOWCASE FOR MP-001 (5 ACCENTS)
-       ===================================================== */
-    var NY_SHOWCASE_STORAGE_KEY = 'prana_ny_showcase_mp001';
+    /* NY-SHOWCASE:BEGIN — ЗИМНИЙ ДЗЕН ДЛЯ MP-001 (ИЗОЛИРОВАННЫЙ МОДУЛЬ: 8 ВАРИАНТОВ) */
+    var NY_SHOWCASE_STORAGE_KEY = 'prana_ny_showcase_mp001_v3';
+    try {
+        localStorage.removeItem('prana_ny_showcase_mp001');
+        localStorage.removeItem('prana_ny_showcase_mp001_v2');
+    } catch(e) {}
+
     var NY_SHOWCASE_ITEMS = [
-        { key: 'aurora',       label: '1. Полярное сияние в вышине' },
-        { key: 'stars',        label: '2. Созвездие Солнцестояния' },
-        { key: 'frost',        label: '3. Морозный иней в 4 углах' },
-        { key: 'snowcap',      label: '4. Тающий снежок на СТАРТ' },
-        { key: 'progressStar', label: '5. Путеводная искра и фонарик' }
+        { key: 'aurora',         label: 'Полярное сияние в вышине',          def: true },
+        { key: 'baubleLeft',     label: 'Ёлочный шар на нити (слева)',       def: true },
+        { key: 'lanternRight',   label: 'Подвесной фонарь на нити (справа)', def: false },
+        { key: 'titleStar',      label: 'Звезда над «МАСТЕР»',               def: false },
+        { key: 'progressBauble', label: 'Игрушка-капля на краешке линии',    def: true },
+        { key: 'progressStar',   label: 'Путеводная искра на бегунке',       def: false },
+        { key: 'snowcap',        label: 'Ровный снежок на кнопке СТАРТ',     def: true },
+        { key: 'capLantern',     label: 'Тёплый фонарик на счётчике',        def: true }
     ];
 
+    var NY_SVG_TITLE_STAR =
+        '<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="rgba(253,172,59,0.18)"/>' +
+        '<path class="ny-title-star-glint" d="M7 0.8 L7.9 6.1 L13.2 7 L7.9 7.9 L7 13.2 L6.1 7.9 L0.8 7 L6.1 6.1 Z" fill="#fff3cf"/></svg>';
+
+    var NY_SVG_BAUBLE =
+        '<div class="ny-hang-thread"></div>' +
+        '<svg viewBox="0 0 24 28"><defs>' +
+            '<radialGradient id="nyBaubleGold" cx="38%" cy="34%" r="70%"><stop offset="0%" stop-color="#fff4d2"/><stop offset="38%" stop-color="#f3b955"/><stop offset="100%" stop-color="#7a4d12"/></radialGradient>' +
+            '<linearGradient id="nyBaubleCap" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8f6524"/><stop offset="50%" stop-color="#f1cf86"/><stop offset="100%" stop-color="#8f6524"/></linearGradient>' +
+        '</defs>' +
+        '<circle cx="12" cy="16" r="11.5" fill="rgba(253,172,59,0.10)"/>' +
+        '<path d="M10.6 1.2 Q12 -0.4 13.4 1.2" fill="none" stroke="#d9a94e" stroke-width="0.7"/>' +
+        '<rect x="9.6" y="1.4" width="4.8" height="3.1" rx="0.7" fill="url(#nyBaubleCap)"/>' +
+        '<circle cx="12" cy="15" r="9.6" fill="url(#nyBaubleGold)" stroke="rgba(255,232,180,0.55)" stroke-width="0.5"/>' +
+        '<path d="M2.8 15.6 Q12 19.4 21.2 15.6" fill="none" stroke="rgba(255,248,226,0.6)" stroke-width="0.6"/>' +
+        '<circle cx="7" cy="17.2" r="0.55" fill="#fffaf0"/><circle cx="12" cy="18.1" r="0.6" fill="#fffaf0"/><circle cx="17" cy="17.2" r="0.55" fill="#fffaf0"/>' +
+        '<ellipse cx="8.4" cy="10.6" rx="2.4" ry="1.4" transform="rotate(-32 8.4 10.6)" fill="rgba(255,255,255,0.6)"/></svg>';
+
+    var NY_SVG_HANG_LANTERN =
+        '<div class="ny-hang-thread"></div>' +
+        '<svg viewBox="0 0 24 34">' +
+        '<circle class="ny-lantern-glow" cx="12" cy="16" r="10" fill="rgba(253,172,59,0.22)"/>' +
+        '<path d="M10.4 1.4 Q12 -0.2 13.6 1.4" fill="none" stroke="#d9a94e" stroke-width="0.7"/>' +
+        '<path d="M8 3.6 L16 3.6 L17.6 6.4 L6.4 6.4 Z" fill="#c38a2e"/>' +
+        '<rect x="7.2" y="6.4" width="9.6" height="15.4" rx="2" fill="rgba(253,172,59,0.16)" stroke="rgba(253,172,59,0.8)" stroke-width="0.7"/>' +
+        '<line x1="12" y1="6.6" x2="12" y2="21.6" stroke="rgba(253,172,59,0.45)" stroke-width="0.45"/>' +
+        '<ellipse class="ny-lantern-glow" cx="12" cy="14.4" rx="2" ry="3.2" fill="#fff4cc"/>' +
+        '<path d="M6.4 21.8 L17.6 21.8 L16 24.4 L8 24.4 Z" fill="#9c6b21"/>' +
+        '<line x1="12" y1="24.4" x2="12" y2="30" stroke="#d9a94e" stroke-width="0.6"/>' +
+        '<circle cx="12" cy="31" r="1" fill="#e5ae4b"/></svg>';
+
+    var NY_SVG_PROGRESS_BAUBLE =
+        '<svg viewBox="0 0 16 26"><defs>' +
+            '<radialGradient id="nyMiniDropFill" cx="38%" cy="35%" r="68%"><stop offset="0%" stop-color="#fff8de"/><stop offset="45%" stop-color="#fdac3b"/><stop offset="100%" stop-color="#7c4e12"/></radialGradient>' +
+        '</defs>' +
+        '<circle cx="8" cy="1.2" r="1.1" fill="none" stroke="#ffd98e" stroke-width="0.65"/>' +
+        '<line x1="8" y1="2.3" x2="8" y2="7.5" stroke="#ffd98e" stroke-opacity="0.7" stroke-width="0.6"/>' +
+        '<rect x="6.3" y="7.5" width="3.4" height="2.0" rx="0.5" fill="#d99a36"/>' +
+        '<circle cx="8" cy="17.2" r="7.2" fill="rgba(253,172,59,0.14)"/>' +
+        '<path d="M8 9.5 C4.5 13.0 3.3 16.4 4.3 19.6 C5.1 22.0 6.6 23.6 8 24.6 C9.4 23.6 10.9 22.0 11.7 19.6 C12.7 16.4 11.5 13.0 8 9.5 Z" fill="url(#nyMiniDropFill)" stroke="rgba(255,236,190,0.65)" stroke-width="0.5"/>' +
+        '<path d="M6.0 14.0 Q5.3 16.5 6.0 18.8" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="0.55" stroke-linecap="round"/></svg>';
+
+    var NY_SVG_SNOWCAP =
+        '<svg viewBox="0 0 168 10" preserveAspectRatio="none"><defs>' +
+            '<linearGradient id="nySnowFlat" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/><stop offset="72%" stop-color="#eef6ff" stop-opacity="0.94"/><stop offset="100%" stop-color="#cfe4ff" stop-opacity="0.88"/></linearGradient>' +
+        '</defs>' +
+        '<path d="M 0 8.5 C 2 4.6 10 3.0 24 2.8 C 42 2.5 56 3.5 74 2.6 C 92 1.8 112 3.3 132 2.6 C 148 2.1 162 3.5 168 8.5 L 0 8.5 Z" fill="url(#nySnowFlat)"/>' +
+        '<path d="M 6 5.2 C 24 3.4 54 4.0 84 3.1 C 114 2.4 144 3.4 162 5.2" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" opacity="0.85"/></svg>';
+
+    var NY_SVG_SPARK =
+        '<svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="rgba(253,172,59,0.28)"/>' +
+        '<path d="M 7 1.2 L 8.1 5.9 L 12.8 7 L 8.1 8.1 L 7 12.8 L 5.9 8.1 L 1.2 7 L 5.9 5.9 Z" fill="#fff9e6"/></svg>';
+
+    var NY_SVG_CAP_LANTERN =
+        '<svg viewBox="0 0 24 24">' +
+        '<path d="M 3 21.5 Q 12 19.0 21 21.5 Z" fill="rgba(225,240,255,0.68)"/>' +
+        '<circle class="ny-lantern-glow" cx="12" cy="14" r="6.8" fill="rgba(253,172,59,0.28)"/>' +
+        '<path d="M 10.2 7.5 Q 12 5.6 13.8 7.5" fill="none" stroke="#e5ae4b" stroke-width="0.7"/>' +
+        '<rect x="8.8" y="8.2" width="6.4" height="1.2" rx="0.5" fill="#c98e32"/>' +
+        '<rect x="9.3" y="9.4" width="5.4" height="8.6" rx="1.2" fill="rgba(253,172,59,0.18)" stroke="rgba(253,172,59,0.75)" stroke-width="0.65"/>' +
+        '<ellipse class="ny-lantern-glow" cx="12" cy="14.2" rx="1.4" ry="2.2" fill="#fff6d1"/>' +
+        '<rect x="8.5" y="18.0" width="7.0" height="1.3" rx="0.5" fill="#9c6b21"/></svg>';
+
     function getNyShowcasePrefs() {
-        var defaults = { aurora: true, stars: true, frost: true, snowcap: true, progressStar: true };
+        var prefs = {};
+        for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) prefs[NY_SHOWCASE_ITEMS[i].key] = NY_SHOWCASE_ITEMS[i].def;
         try {
             var raw = localStorage.getItem(NY_SHOWCASE_STORAGE_KEY);
             if (raw) {
                 var parsed = JSON.parse(raw);
-                for (var k in defaults) {
-                    if (typeof parsed[k] === 'boolean') defaults[k] = parsed[k];
+                for (var k in prefs) {
+                    if (typeof parsed[k] === 'boolean') prefs[k] = parsed[k];
                 }
             }
         } catch(e) {}
-        return defaults;
+        return prefs;
     }
 
     function toggleNyShowcaseItem(key) {
@@ -3261,146 +3365,54 @@
         syncNyShowcaseSettingsUI();
     }
 
-    function removeElById(id) {
+    function setAllNyShowcase(val) {
+        var prefs = {};
+        for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) prefs[NY_SHOWCASE_ITEMS[i].key] = Boolean(val);
+        try { localStorage.setItem(NY_SHOWCASE_STORAGE_KEY, JSON.stringify(prefs)); } catch(e) {}
+        renderZenNyShowcase();
+        syncNyShowcaseSettingsUI();
+    }
+
+    function resetNyShowcasePreset() {
+        try { localStorage.removeItem(NY_SHOWCASE_STORAGE_KEY); } catch(e) {}
+        renderZenNyShowcase();
+        syncNyShowcaseSettingsUI();
+    }
+
+    function nyMakeEl(cls, inner) {
+        var d = document.createElement('div');
+        d.className = cls;
+        d.innerHTML = inner || '';
+        return d;
+    }
+
+    function nyShowcaseSync(id, wanted, parent, build) {
         var el = document.getElementById(id);
-        if (el && el.parentNode) el.parentNode.removeChild(el);
+        if (!wanted) {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+            return;
+        }
+        if (el || !parent) return;
+        el = build();
+        el.id = id;
+        el.setAttribute('aria-hidden', 'true');
+        parent.appendChild(el);
     }
 
     function renderZenNyShowcase() {
-        var activeForUser = hasFeatureScope('nyZenShowcase') && isNySeason(new Date());
-        var prefs = getNyShowcasePrefs();
+        var on = hasFeatureScope('nyZenShowcase') && isNySeason(new Date());
+        var p = getNyShowcasePrefs();
         var progWrap = document.querySelector('.progress-wrapper');
 
-        // 1. Aurora
-        if (activeForUser && prefs.aurora) {
-            if (!document.getElementById('nyZenAurora')) {
-                var aur = document.createElement('div');
-                aur.id = 'nyZenAurora';
-                aur.className = 'ny-zen-aurora';
-                aur.setAttribute('aria-hidden', 'true');
-                document.body.appendChild(aur);
-            }
-        } else {
-            removeElById('nyZenAurora');
-        }
-
-        // 2. Constellation Stars
-        if (activeForUser && prefs.stars) {
-            if (!document.getElementById('nyZenStars')) {
-                var st = document.createElement('div');
-                st.id = 'nyZenStars';
-                st.className = 'ny-zen-stars';
-                st.setAttribute('aria-hidden', 'true');
-                st.innerHTML =
-                    '<svg viewBox="0 0 390 220" preserveAspectRatio="none">' +
-                        '<path d="M 32 48 L 68 34 L 94 64 L 54 92 M 358 44 L 320 32 L 296 66 L 336 94" fill="none" stroke="rgba(255,235,186,0.13)" stroke-width="0.6" stroke-dasharray="2 3"/>' +
-                        '<g class="ny-constellation-star" style="animation-duration:6.4s;animation-delay:0.2s"><circle cx="32" cy="48" r="3.5" fill="rgba(253,172,59,0.18)"/><path d="M32 44.5 L32.7 47.3 L35.5 48 L32.7 48.7 L32 51.5 L31.3 48.7 L28.5 48 L31.3 47.3 Z" fill="#fff5d6"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:8.1s;animation-delay:1.7s"><circle cx="68" cy="34" r="2.8" fill="rgba(210,235,255,0.18)"/><circle cx="68" cy="34" r="1.1" fill="#eef7ff"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:7.3s;animation-delay:3.1s"><circle cx="94" cy="64" r="3.2" fill="rgba(253,172,59,0.16)"/><circle cx="94" cy="64" r="1.15" fill="#ffe8ad"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:9.2s;animation-delay:0.9s"><circle cx="54" cy="92" r="2.5" fill="rgba(255,255,255,0.15)"/><circle cx="54" cy="92" r="0.95" fill="#ffffff"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:7.7s;animation-delay:2.4s"><circle cx="358" cy="44" r="3.5" fill="rgba(253,172,59,0.18)"/><path d="M358 40.5 L358.7 43.3 L361.5 44 L358.7 44.7 L358 47.5 L357.3 44.7 L354.5 44 L357.3 43.3 Z" fill="#fff5d6"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:8.8s;animation-delay:0.5s"><circle cx="320" cy="32" r="2.8" fill="rgba(210,235,255,0.18)"/><circle cx="320" cy="32" r="1.1" fill="#eef7ff"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:6.9s;animation-delay:2.9s"><circle cx="296" cy="66" r="3.1" fill="rgba(253,172,59,0.16)"/><circle cx="296" cy="66" r="1.1" fill="#ffe8ad"/></g>' +
-                        '<g class="ny-constellation-star" style="animation-duration:9.5s;animation-delay:1.4s"><circle cx="336" cy="94" r="2.5" fill="rgba(255,255,255,0.15)"/><circle cx="336" cy="94" r="0.95" fill="#ffffff"/></g>' +
-                    '</svg>';
-                document.body.appendChild(st);
-            }
-        } else {
-            removeElById('nyZenStars');
-        }
-
-        // 3. Frost Filigree in 4 Corners
-        if (activeForUser && prefs.frost) {
-            if (!document.getElementById('nyZenFrost')) {
-                var fr = document.createElement('div');
-                fr.id = 'nyZenFrost';
-                fr.className = 'ny-zen-frost';
-                fr.setAttribute('aria-hidden', 'true');
-                var cornerSvg =
-                    '<svg viewBox="0 0 54 54" fill="none">' +
-                        '<path d="M 3 38 C 3 18 18 3 38 3" stroke="rgba(215,236,255,0.55)" stroke-width="0.75" stroke-linecap="round"/>' +
-                        '<path d="M 7 25 Q 14 14 25 7" stroke="rgba(253,172,59,0.48)" stroke-width="0.65" stroke-linecap="round"/>' +
-                        '<path d="M 10 10 L 18 18 M 14 10 L 14 15 M 10 14 L 15 14" stroke="rgba(235,246,255,0.65)" stroke-width="0.65" stroke-linecap="round"/>' +
-                        '<path d="M 4 28 L 9 24 M 28 4 L 24 9 M 6 19 L 12 17 M 19 6 L 17 12" stroke="rgba(215,236,255,0.48)" stroke-width="0.6" stroke-linecap="round"/>' +
-                        '<circle cx="21" cy="21" r="0.9" fill="#ffe6a8" opacity="0.75"/>' +
-                    '</svg>';
-                fr.innerHTML =
-                    '<div class="ny-frost-corner ny-frost-tl">' + cornerSvg + '</div>' +
-                    '<div class="ny-frost-corner ny-frost-tr">' + cornerSvg + '</div>' +
-                    '<div class="ny-frost-corner ny-frost-bl">' + cornerSvg + '</div>' +
-                    '<div class="ny-frost-corner ny-frost-br">' + cornerSvg + '</div>';
-                document.body.appendChild(fr);
-            }
-        } else {
-            removeElById('nyZenFrost');
-        }
-
-        // 4. Melting Snowcap on START button
-        var btnAnchor = document.getElementById('startBtnAnchor');
-        if (activeForUser && prefs.snowcap && btnAnchor) {
-            if (!document.getElementById('nyBtnSnowcap')) {
-                var sc = document.createElement('div');
-                sc.id = 'nyBtnSnowcap';
-                sc.className = 'ny-btn-snowcap';
-                sc.setAttribute('aria-hidden', 'true');
-                sc.innerHTML =
-                    '<svg viewBox="0 0 192 16" preserveAspectRatio="none">' +
-                        '<defs>' +
-                            '<linearGradient id="nySnowDrift" x1="0%" y1="0%" x2="0%" y2="100%">' +
-                                '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>' +
-                                '<stop offset="100%" stop-color="#cfe6ff" stop-opacity="0.78"/>' +
-                            '</linearGradient>' +
-                        '</defs>' +
-                        '<path d="M 4 11 C 10 4 24 3 38 6 C 48 8 56 5 64 9 C 52 10 22 10 4 11 Z" fill="url(#nySnowDrift)"/>' +
-                        '<path d="M 134 9 C 144 4 156 5 166 3 C 176 2 184 5 188 11 C 172 10 148 10 134 9 Z" fill="url(#nySnowDrift)"/>' +
-                        '<circle cx="25" cy="5.5" r="0.9" fill="#fff7d6"/>' +
-                        '<circle cx="164" cy="5.2" r="0.9" fill="#fff7d6"/>' +
-                    '</svg>';
-                btnAnchor.appendChild(sc);
-            }
-        } else {
-            removeElById('nyBtnSnowcap');
-        }
-
-        // 5. Guiding Spark on Progress Bar + Warm Zen Lantern on Timer Capsule
-        var progBar = document.getElementById('progressBar');
-        var capAnchor = document.getElementById('bottomCapsuleAnchor');
-        if (activeForUser && prefs.progressStar) {
-            if (progWrap) progWrap.classList.add('ny-spark-active');
-            if (progBar && !document.getElementById('nyProgressSpark')) {
-                var sp = document.createElement('div');
-                sp.id = 'nyProgressSpark';
-                sp.className = 'ny-progress-spark';
-                sp.setAttribute('aria-hidden', 'true');
-                sp.innerHTML =
-                    '<svg viewBox="0 0 14 14">' +
-                        '<circle cx="7" cy="7" r="5.5" fill="rgba(253,172,59,0.28)"/>' +
-                        '<path d="M 7 1.2 L 8.1 5.9 L 12.8 7 L 8.1 8.1 L 7 12.8 L 5.9 8.1 L 1.2 7 L 5.9 5.9 Z" fill="#fff9e6"/>' +
-                    '</svg>';
-                progBar.appendChild(sp);
-            }
-            if (capAnchor && !document.getElementById('nyLanternScene')) {
-                var ln = document.createElement('div');
-                ln.id = 'nyLanternScene';
-                ln.className = 'ny-lantern-scene';
-                ln.setAttribute('aria-hidden', 'true');
-                ln.innerHTML =
-                    '<svg viewBox="0 0 24 24">' +
-                        '<path d="M 2 21.5 Q 11 18.8 20 21.5 Z" fill="rgba(225,240,255,0.65)"/>' +
-                        '<circle class="ny-lantern-glow" cx="11" cy="14" r="6.8" fill="rgba(253,172,59,0.28)"/>' +
-                        '<path d="M 9.2 7.5 Q 11 5.6 12.8 7.5" fill="none" stroke="#e5ae4b" stroke-width="0.7"/>' +
-                        '<rect x="7.8" y="8.2" width="6.4" height="1.2" rx="0.5" fill="#c98e32"/>' +
-                        '<rect x="8.3" y="9.4" width="5.4" height="8.6" rx="1.2" fill="rgba(253,172,59,0.18)" stroke="rgba(253,172,59,0.72)" stroke-width="0.65"/>' +
-                        '<ellipse class="ny-lantern-glow" cx="11" cy="14.2" rx="1.4" ry="2.2" fill="#fff6d1"/>' +
-                        '<rect x="7.5" y="18.0" width="7.0" height="1.3" rx="0.5" fill="#9c6b21"/>' +
-                    '</svg>';
-                capAnchor.appendChild(ln);
-            }
-        } else {
-            if (progWrap) progWrap.classList.remove('ny-spark-active');
-            removeElById('nyProgressSpark');
-            removeElById('nyLanternScene');
-        }
+        nyShowcaseSync('nyZenAurora', on && p.aurora, document.body, function() { return nyMakeEl('ny-zen-aurora'); });
+        nyShowcaseSync('nyTitleStar', on && p.titleStar, document.querySelector('.header-area'), function() { return nyMakeEl('ny-title-star', NY_SVG_TITLE_STAR); });
+        nyShowcaseSync('nyHangBauble', on && p.baubleLeft, document.body, function() { return nyMakeEl('ny-hang ny-hang-left', NY_SVG_BAUBLE); });
+        nyShowcaseSync('nyHangLantern', on && p.lanternRight, document.body, function() { return nyMakeEl('ny-hang ny-hang-right', NY_SVG_HANG_LANTERN); });
+        nyShowcaseSync('nyProgressBauble', on && p.progressBauble, progWrap, function() { return nyMakeEl('ny-progress-bauble', NY_SVG_PROGRESS_BAUBLE); });
+        nyShowcaseSync('nyBtnSnowcap', on && p.snowcap, document.getElementById('startBtnAnchor'), function() { return nyMakeEl('ny-btn-snowcap', NY_SVG_SNOWCAP); });
+        nyShowcaseSync('nyProgressSpark', on && p.progressStar, document.getElementById('progressBar'), function() { return nyMakeEl('ny-progress-spark', NY_SVG_SPARK); });
+        nyShowcaseSync('nyLanternScene', on && p.capLantern, document.getElementById('bottomCapsuleAnchor'), function() { return nyMakeEl('ny-lantern-scene', NY_SVG_CAP_LANTERN); });
+        if (progWrap) progWrap.classList.toggle('ny-spark-active', Boolean(on && (p.progressStar || p.progressBauble)));
     }
 
     function syncNyShowcaseSettingsUI() {
@@ -3412,18 +3424,19 @@
             return;
         }
         var prefs = getNyShowcasePrefs();
-        var html = '';
+        var out = '';
         for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) {
             var it = NY_SHOWCASE_ITEMS[i];
-            var on = Boolean(prefs[it.key]);
-            html += '<button type="button" class="ny-showcase-toggle' + (on ? ' is-on' : '') + '" onclick="toggleNyShowcaseItem(\'' + it.key + '\')">' +
-                        '<span>' + it.label + '</span>' +
-                        '<span class="ny-showcase-pill">' + (on ? 'ВКЛ' : 'ВЫКЛ') + '</span>' +
-                    '</button>';
+            var isOn = Boolean(prefs[it.key]);
+            out += '<button type="button" class="ny-showcase-toggle' + (isOn ? ' is-on' : '') + '" onclick="toggleNyShowcaseItem(\'' + it.key + '\')">' +
+                       '<span>' + (i + 1) + '. ' + it.label + '</span>' +
+                       '<span class="ny-showcase-pill">' + (isOn ? 'ВКЛ' : 'ВЫКЛ') + '</span>' +
+                   '</button>';
         }
-        grid.innerHTML = html;
+        grid.innerHTML = out;
         card.style.display = 'block';
     }
+    /* NY-SHOWCASE:END */
 
     function playNewYearIntro() {
         renderPranaGarland();
@@ -4747,9 +4760,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.29)
-    var CURRENT_APP_VERSION = '2.0.29';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.29';
+    // PWA Version Tracking & Safe Cache Management (v2.0.30)
+    var CURRENT_APP_VERSION = '2.0.30';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.30';
 
     function checkPwaVersionMigration() {
         try {
@@ -4775,7 +4788,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.29...');
+        showToast('Обновление PWA v2.0.30...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -4801,7 +4814,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.29)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.30)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -4812,7 +4825,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.29').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.30').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
