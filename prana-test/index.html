@@ -945,6 +945,158 @@
             color: var(--accent);
         }
 
+        /* MINIMALIST IDENTITY CONFIRMATION IN PIN MODAL & QUIET PROFILE PILL IN SETTINGS */
+        .pin-confirm-box {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 6px 4px 2px;
+            animation: pinConfirmFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes pinConfirmFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pin-confirm-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            opacity: 0.72;
+            margin-bottom: 8px;
+        }
+        .pin-confirm-name {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+            line-height: 1.3;
+            margin-bottom: 6px;
+            max-width: 100%;
+            word-break: break-word;
+        }
+        .pin-confirm-meta {
+            font-size: 0.72rem;
+            font-variant-numeric: tabular-nums;
+            color: var(--gold);
+            background: rgba(253, 172, 59, 0.08);
+            border: 1px solid rgba(253, 172, 59, 0.22);
+            border-radius: 12px;
+            padding: 3px 11px;
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+        }
+        .pin-confirm-question {
+            font-size: 0.76rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+            letter-spacing: 0.03em;
+        }
+        .pin-confirm-primary {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 16px;
+            border: none;
+            background: var(--gold);
+            color: #090c1f;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(253, 172, 59, 0.28);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+            margin-bottom: 10px;
+        }
+        .pin-confirm-primary:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+        .pin-confirm-secondary {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--accent);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pin-confirm-secondary:active {
+            transform: scale(0.97);
+            border-color: rgba(253, 172, 59, 0.35);
+            color: #ffffff;
+        }
+
+        .settings-identity-row {
+            padding: 14px 0 0;
+            display: flex;
+            justify-content: center;
+        }
+        .settings-identity-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(253, 172, 59, 0.16);
+            max-width: 100%;
+        }
+        .settings-identity-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 6px rgba(253, 172, 59, 0.6);
+            flex-shrink: 0;
+        }
+        .settings-identity-name {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.86);
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 165px;
+        }
+        .settings-identity-sep {
+            color: rgba(255, 255, 255, 0.22);
+            font-size: 0.72rem;
+            user-select: none;
+        }
+        .settings-relogin-btn {
+            background: none;
+            border: none;
+            padding: 2px 0;
+            font-family: inherit;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+            opacity: 0.86;
+            cursor: pointer;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.15s ease;
+        }
+        .settings-relogin-btn:active {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
         /* TOAST */
         .toast {
             position: fixed;
@@ -1651,9 +1803,19 @@
                     <div class="settings-total-value" id="settingsTotalVal">~26 МИНУТ</div>
                 </div>
 
+                <!-- STUDENT IDENTITY & QUIET RE-LOGIN PILL (PREVIEW FOR MP-001 & MP-002 -> PUBLIC) -->
+                <div class="settings-identity-row" id="settingsIdentityRow" style="display:none;">
+                    <div class="settings-identity-pill">
+                        <span class="settings-identity-dot"></span>
+                        <span class="settings-identity-name" id="settingsIdentityName">Участник</span>
+                        <span class="settings-identity-sep">·</span>
+                        <button type="button" class="settings-relogin-btn" id="btnSettingsRelogin" onclick="startReloginFromSettings()">сменить код</button>
+                    </div>
+                </div>
+
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
-                <div style="padding: 18px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.25 ↻</div>
+                <div style="padding: 12px 0 6px; display: flex; justify-content: center;">
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.26 ↻</div>
                 </div>
             </div>
         </div>
@@ -1774,7 +1936,7 @@
                 <div class="pin-dot" id="pinDot3"></div>
             </div>
 
-            <div class="keypad-grid">
+            <div class="keypad-grid" id="pinKeypadGrid">
                 <button class="key-btn" onclick="pressPin('1')">1</button>
                 <button class="key-btn" onclick="pressPin('2')">2</button>
                 <button class="key-btn" onclick="pressPin('3')">3</button>
@@ -1787,6 +1949,15 @@
                 <button class="key-btn action-key" onclick="clearPin()">C</button>
                 <button class="key-btn" onclick="pressPin('0')">0</button>
                 <button class="key-btn action-key" onclick="backspacePin()">⌫</button>
+            </div>
+
+            <div class="pin-confirm-box" id="pinConfirmBox" style="display:none;">
+                <div class="pin-confirm-label">ПРОФИЛЬ УЧАСТНИКА</div>
+                <div class="pin-confirm-name" id="pinConfirmName">—</div>
+                <div class="pin-confirm-meta" id="pinConfirmMeta">В облаке: 00:00:00</div>
+                <div class="pin-confirm-question">Войти под этим именем?</div>
+                <button type="button" class="pin-confirm-primary" id="btnPinConfirmYes" onclick="confirmPendingPinLogin()">Да, войти</button>
+                <button type="button" class="pin-confirm-secondary" onclick="cancelPendingPinLogin()">Другой ПИН-код</button>
             </div>
         </div>
     </div>
@@ -1942,10 +2113,116 @@
         }
     }
 
+    // ПРЕВЬЮ ИМЕНИ, ПОДТВЕРЖДЕНИЯ ВХОДА И ПЕРЕЛОГИНА:
+    // false -> видно только Сергею (MP-001) и Максиму (MP-002); true -> раскатать на всех учеников
+    var AUTH_IDENTITY_PUBLIC_ROLLOUT = false;
+    var pendingPinAuth = null;
+    var isCheckingPinRequest = false;
+
+    function isMasterIdValue(id) {
+        var clean = String(id || '').toUpperCase().trim();
+        return clean === 'MP-001' || clean === 'MP-002';
+    }
+
+    function isIdentityUiEnabled(candidateId) {
+        if (AUTH_IDENTITY_PUBLIC_ROLLOUT) return true;
+        if (isMasterUser()) return true;
+        if (candidateId && isMasterIdValue(candidateId)) return true;
+        try {
+            if (sessionStorage.getItem('prana_master_relogin_test') === '1') return true;
+        } catch(e) {}
+        return false;
+    }
+
+    function resetPinConfirmState(customDesc) {
+        pendingPinAuth = null;
+        isCheckingPinRequest = false;
+        var slots = document.getElementById('pinSlots');
+        var keypad = document.getElementById('pinKeypadGrid');
+        var confirmBox = document.getElementById('pinConfirmBox');
+        var desc = document.getElementById('pinModalDesc');
+        if (slots) slots.style.display = '';
+        if (keypad) keypad.style.display = '';
+        if (confirmBox) confirmBox.style.display = 'none';
+        if (desc) desc.textContent = customDesc || 'Введите пароль доступа';
+    }
+
+    function showPinIdentityConfirmation(pin, data) {
+        pendingPinAuth = { pin: pin, data: data };
+        var slots = document.getElementById('pinSlots');
+        var keypad = document.getElementById('pinKeypadGrid');
+        var confirmBox = document.getElementById('pinConfirmBox');
+        var desc = document.getElementById('pinModalDesc');
+        var nameEl = document.getElementById('pinConfirmName');
+        var metaEl = document.getElementById('pinConfirmMeta');
+
+        var displayName = String((data && data.name) || 'Участник').trim();
+        var cloudSec = Math.max(0, parseInt(data && data.totalSeconds, 10) || 0);
+
+        if (nameEl) nameEl.textContent = displayName;
+        if (metaEl) metaEl.textContent = 'Накоплено: ' + formatLifetimeTime(cloudSec);
+        if (desc) desc.textContent = 'Проверка профиля';
+        if (slots) slots.style.display = 'none';
+        if (keypad) keypad.style.display = 'none';
+        if (confirmBox) confirmBox.style.display = 'flex';
+    }
+
+    function confirmPendingPinLogin() {
+        if (!pendingPinAuth) return;
+        var auth = pendingPinAuth;
+        pendingPinAuth = null;
+        applyVerifiedPinLogin(auth.pin, auth.data);
+    }
+
+    function cancelPendingPinLogin() {
+        resetPinConfirmState('Введите свой персональный код');
+        clearPin();
+    }
+
+    function syncSettingsIdentityUI() {
+        var row = document.getElementById('settingsIdentityRow');
+        if (!row) return;
+        if (!isIdentityUiEnabled()) {
+            row.style.display = 'none';
+            return;
+        }
+        var pin = '';
+        var name = '';
+        try {
+            pin = (localStorage.getItem('mb_user_pin') || '').trim();
+            name = (localStorage.getItem('mb_user_name') || '').trim();
+        } catch(e) {}
+        var nameEl = document.getElementById('settingsIdentityName');
+        var btnEl = document.getElementById('btnSettingsRelogin');
+        if (pin) {
+            if (nameEl) nameEl.textContent = name || 'Участник';
+            if (btnEl) btnEl.textContent = 'сменить код';
+        } else {
+            if (nameEl) nameEl.textContent = 'Код не введён';
+            if (btnEl) btnEl.textContent = 'войти';
+        }
+        row.style.display = 'flex';
+    }
+
+    function startReloginFromSettings() {
+        if (isRunning) {
+            showToast('Остановите практику перед сменой кода');
+            return;
+        }
+        if (isMasterUser()) {
+            try { sessionStorage.setItem('prana_master_relogin_test', '1'); } catch(e) {}
+        }
+        closeSettingsModal();
+        setTimeout(function() {
+            openPinAuthModal(true);
+        }, 120);
+    }
+
     function checkPinGate() {
         var closeBtn = document.getElementById('btnPinModalClose');
         if (closeBtn) closeBtn.style.display = 'flex';
         if (!isPranaUnlocked()) {
+            resetPinConfirmState('Введите пароль доступа');
             var modal = document.getElementById('pinModal');
             if (modal) {
                 modal.classList.remove('closing');
@@ -1955,9 +2232,10 @@
         }
     }
 
-    function openPinAuthModal() {
+    function openPinAuthModal(isRelogin) {
         unlockAudioSession();
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        resetPinConfirmState(isRelogin ? 'Введите свой персональный код' : 'Введите пароль доступа');
         clearPin();
         var modal = document.getElementById('pinModal');
         var closeBtn = document.getElementById('btnPinModalClose');
@@ -1978,7 +2256,10 @@
             modal.classList.add('closing');
             setTimeout(function() {
                 modal.classList.remove('closing');
+                resetPinConfirmState('Введите пароль доступа');
             }, 300);
+        } else {
+            resetPinConfirmState('Введите пароль доступа');
         }
         clearPin();
     }
@@ -1987,6 +2268,7 @@
     var pinAutoCheckTimer = null;
 
     function pressPin(digit) {
+        if (pendingPinAuth || isCheckingPinRequest) return;
         if (getPinLockRemainingMs() > 0) return;
         if (enteredPin.length >= 4) return;
         enteredPin += digit;
@@ -2063,9 +2345,79 @@
         });
     }
 
+    function applyVerifiedPinLogin(pin, data) {
+        var prevUserId = '';
+        var prevPin = '';
+        try {
+            prevUserId = (localStorage.getItem('mb_user_id') || '').trim();
+            prevPin = (localStorage.getItem('mb_user_pin') || '').trim();
+        } catch(e) {}
+
+        var newUserId = String((data && data.id) || '').trim();
+        var isAccountSwitch = Boolean(
+            (prevUserId && newUserId && prevUserId !== newUserId) ||
+            (!prevUserId && prevPin && prevPin !== pin)
+        );
+
+        var unlockUntil = Date.now() + AUTH_TOKEN_VALIDITY_MS;
+        try { localStorage.setItem(UNLOCK_KEY, unlockUntil.toString()); } catch(e) {}
+
+        storeUserIdentity(data);
+        try {
+            localStorage.setItem('mb_user_pin', pin);
+            localStorage.removeItem(FAILED_ATTEMPTS_KEY);
+            localStorage.removeItem(LOCK_UNTIL_KEY);
+        } catch(e) {}
+
+        var cloudSec = Math.max(0, parseInt(data && data.totalSeconds, 10) || 0);
+
+        if (isAccountSwitch) {
+            // Смена профиля на другого участника: строго берём часы нового профиля из облака без примешивания чужого счётчика
+            currentMbTotal = cloudSec;
+            try {
+                localStorage.setItem('mb_total', currentMbTotal.toString());
+                localStorage.setItem(PENDING_SYNC_KEY, '0');
+                localStorage.setItem(PENDING_SESSIONS_KEY, '0');
+                localStorage.setItem('prana_cloud_total_synced', 'true');
+            } catch(e) {}
+        } else {
+            // Первый или повторный вход того же участника: бережная синхронизация без потери офлайн-практики
+            if (cloudSec > currentMbTotal) {
+                currentMbTotal = cloudSec;
+                try {
+                    localStorage.setItem('mb_total', currentMbTotal.toString());
+                } catch(e) {}
+            } else if (currentMbTotal > cloudSec) {
+                var diffSec = currentMbTotal - cloudSec;
+                if (diffSec > 0) {
+                    queuePracticeSecondsForSync(diffSec);
+                }
+            }
+            try { localStorage.setItem('prana_cloud_total_synced', 'true'); } catch(e) {}
+        }
+
+        renderLifetimeDisplay();
+        syncSettingsIdentityUI();
+        resetPinConfirmState('Введите пароль доступа');
+
+        showToast((data.name || 'Ученик') + ' ✨ Доступ открыт');
+
+        setTimeout(function() {
+            var modal = document.getElementById('pinModal');
+            if (modal) {
+                modal.classList.add('closing');
+                setTimeout(function() {
+                    modal.classList.remove('open', 'closing');
+                }, 280);
+            }
+            clearPin();
+        }, 220);
+    }
+
     function checkPin() {
         var pin = enteredPin.trim();
         if (!pin || pin.length < 4) return;
+        if (isCheckingPinRequest || pendingPinAuth) return;
         if (getPinLockRemainingMs() > 0) return;
 
         // ВАЖНО: всегда идём в таблицу для проверки ПИН-кода.
@@ -2076,50 +2428,20 @@
             return;
         }
 
+        isCheckingPinRequest = true;
         showToast('Проверка доступа...');
         var url = GOOGLE_SHEETS_API_URL + '?action=check_pin&pin=' + encodeURIComponent(pin) +
                   '&clientTotalSeconds=' + encodeURIComponent(currentMbTotal);
 
         safeFetchJson(url, 12000)
             .then(function(data) {
+                isCheckingPinRequest = false;
                 if (data && data.status === 'ok') {
-                    var unlockUntil = Date.now() + AUTH_TOKEN_VALIDITY_MS;
-                    localStorage.setItem(UNLOCK_KEY, unlockUntil.toString());
-
-                    storeUserIdentity(data);
-                    localStorage.setItem('mb_user_pin', pin);
-
-                    try {
-                        localStorage.removeItem(FAILED_ATTEMPTS_KEY);
-                        localStorage.removeItem(LOCK_UNTIL_KEY);
-                    } catch(e) {}
-
-                    // Синхронизация времени без риска удвоения
-                    if (data.totalSeconds && data.totalSeconds > currentMbTotal) {
-                        currentMbTotal = data.totalSeconds;
-                        try {
-                            localStorage.setItem('mb_total', currentMbTotal.toString());
-                        } catch(e) {}
-                    } else if (currentMbTotal > (data.totalSeconds || 0)) {
-                        var diffSec = currentMbTotal - (data.totalSeconds || 0);
-                        if (diffSec > 0) {
-                            queuePracticeSecondsForSync(diffSec);
-                        }
+                    if (isIdentityUiEnabled(data.id)) {
+                        showPinIdentityConfirmation(pin, data);
+                    } else {
+                        applyVerifiedPinLogin(pin, data);
                     }
-                    renderLifetimeDisplay();
-
-                    showToast((data.name || 'Ученик') + ' ✨ Доступ открыт');
-
-                    setTimeout(function() {
-                        var modal = document.getElementById('pinModal');
-                        if (modal) {
-                            modal.classList.add('closing');
-                            setTimeout(function() {
-                                modal.classList.remove('open', 'closing');
-                            }, 280);
-                        }
-                        clearPin();
-                    }, 250);
                 } else if (data && data.status === 'rate_limited') {
                     showPinError(data.message || 'Слишком много попыток. Подождите минуту.');
                 } else if (data && data.status === 'blocked') {
@@ -2130,6 +2452,7 @@
                 }
             })
             .catch(function(err) {
+                isCheckingPinRequest = false;
                 showPinError('Ошибка связи с сервером');
             });
     }
@@ -2238,6 +2561,7 @@
         localStorage.setItem('mb_user_id', assignedId);
         localStorage.setItem('mb_user_role', assignedRole);
         localStorage.setItem('mb_user_name', data.name || (assignedId === 'MP-001' ? 'Сергей П (Архитектор)' : (assignedId === 'MP-002' ? 'Максим Б (Мастер)' : 'Ученик')));
+        syncSettingsIdentityUI();
         if (typeof playNewYearIntro === 'function') playNewYearIntro();
     }
 
@@ -2247,8 +2571,10 @@
                 localStorage.removeItem(k);
             });
         } catch(e) {}
+        syncSettingsIdentityUI();
         if (typeof playNewYearIntro === 'function') playNewYearIntro();
         if (!openModal) return;
+        resetPinConfirmState('Введите пароль доступа');
         clearPin();
         var modal = document.getElementById('pinModal');
         if (modal) {
@@ -2272,6 +2598,16 @@
     window.addEventListener('keydown', function(e) {
         var modal = document.getElementById('pinModal');
         if (!modal || !modal.classList.contains('open')) return;
+        if (pendingPinAuth) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                confirmPendingPinLogin();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                cancelPendingPinLogin();
+            }
+            return;
+        }
         if (e.key >= '0' && e.key <= '9') {
             pressPin(e.key);
         } else if (e.key === 'Backspace' || e.key === 'Delete') {
@@ -3679,6 +4015,7 @@
         syncZenAuraUI();
         syncStepperDisplays();
         checkStandaloneUI();
+        syncSettingsIdentityUI();
         var modal = document.getElementById('settingsModal');
         if (modal) {
             modal._isClosing = false;
@@ -3895,9 +4232,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.25)
-    var CURRENT_APP_VERSION = '2.0.25';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.25';
+    // PWA Version Tracking & Safe Cache Management (v2.0.26)
+    var CURRENT_APP_VERSION = '2.0.26';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.26';
 
     function checkPwaVersionMigration() {
         try {
@@ -3923,7 +4260,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.25...');
+        showToast('Обновление PWA v2.0.26...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -3949,7 +4286,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.25)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.26)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -3960,7 +4297,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.25').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.26').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
@@ -4047,6 +4384,7 @@
     // Initialize application & auto-sync lifetime hours to cloud
     function handleAppInitSync() {
         initApp();
+        syncSettingsIdentityUI();
         scheduleSplashHide();
         checkStandaloneUI();
         flushOfflineSyncBuffer();
