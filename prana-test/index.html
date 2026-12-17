@@ -1643,165 +1643,6 @@
             transition: opacity 1.4s ease;
         }
 
-        /* NY-SHOWCASE:BEGIN — ЛАБОРАТОРИЯ СВЕТА V2 ДЛЯ MP-001 (ИЗОЛИРОВАННЫЙ МОДУЛЬ) */
-        .ny-candle-halo {
-            position: absolute;
-            top: 34px;
-            left: 50%;
-            width: 270px;
-            height: 132px;
-            margin-left: -135px;
-            pointer-events: none;
-            z-index: -1;
-            background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(253, 172, 59, 0.22) 0%, rgba(212, 145, 42, 0.08) 48%, rgba(253, 172, 59, 0) 76%);
-            animation: nyCandleHaloBreath 7.2s ease-in-out infinite;
-            transition: opacity 1s ease;
-        }
-        @keyframes nyCandleHaloBreath {
-            0%, 100% { opacity: 0.52; transform: scale(0.96); }
-            50% { opacity: 1; transform: scale(1.05); }
-        }
-        body.is-running .ny-candle-halo,
-        body.is-paused .ny-candle-halo {
-            animation: none !important;
-            opacity: 0.30 !important;
-        }
-
-        body.ny-rim-warmth .bottom-lifetime-capsule {
-            border-top-color: rgba(255, 224, 156, 0.46);
-            box-shadow: inset 0 1px 0 rgba(255, 238, 194, 0.30), 0 -3px 14px rgba(253, 172, 59, 0.11);
-        }
-        body.ny-rim-warmth .btn-main:not(.paused) {
-            box-shadow: inset 0 1.5px 1px rgba(255, 250, 232, 0.72), 0 8px 26px var(--gold-glow);
-        }
-
-        .ny-deep-snow {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-            transition: opacity 1.1s ease;
-        }
-        .ny-deep-mote {
-            position: absolute;
-            top: -8px;
-            border-radius: 50%;
-            background: rgba(242, 247, 255, 0.78);
-            box-shadow: 0 0 4px rgba(255, 236, 198, 0.42);
-            opacity: 0;
-            animation-name: nyDeepSnowDrift;
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
-        }
-        @keyframes nyDeepSnowDrift {
-            0% { transform: translate3d(0, 0, 0); opacity: 0; }
-            14% { opacity: var(--dm-op, 0.46); }
-            82% { opacity: var(--dm-op, 0.38); }
-            100% { transform: translate3d(var(--dm-dx, 14px), 78vh, 0); opacity: 0; }
-        }
-        body.is-running .ny-deep-snow,
-        body.is-paused .ny-deep-snow {
-            opacity: 0 !important;
-        }
-        body.is-running .ny-deep-mote,
-        body.is-paused .ny-deep-mote {
-            animation-play-state: paused !important;
-        }
-
-        .ny-chandra-moon {
-            position: fixed;
-            right: 20%;
-            top: calc(env(safe-area-inset-top, 20px) + 20px);
-            width: 18px;
-            height: 18px;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.88;
-            filter: drop-shadow(0 0 6px rgba(255, 232, 178, 0.38));
-            transition: opacity 1.2s ease;
-        }
-        .ny-chandra-moon svg { width: 100%; height: 100%; display: block; overflow: visible; }
-        body.is-running .ny-chandra-moon,
-        body.is-paused .ny-chandra-moon {
-            opacity: 0.40;
-        }
-
-        .ny-showcase-card {
-            border-color: rgba(253, 172, 59, 0.28);
-            background: rgba(253, 172, 59, 0.04);
-        }
-        .ny-showcase-note {
-            font-size: 0.66rem;
-            color: var(--accent);
-            opacity: 0.82;
-            margin: -2px 0 10px;
-            line-height: 1.35;
-        }
-        .ny-showcase-grid { display: flex; flex-direction: column; gap: 6px; }
-        .ny-showcase-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 8px 12px;
-            border-radius: 11px;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            background: rgba(255, 255, 255, 0.03);
-            color: rgba(255, 255, 255, 0.72);
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.18s ease;
-            -webkit-tap-highlight-color: transparent;
-            text-align: left;
-        }
-        .ny-showcase-toggle.is-on {
-            border-color: rgba(253, 172, 59, 0.48);
-            background: rgba(253, 172, 59, 0.11);
-            color: #ffffff;
-        }
-        .ny-showcase-pill {
-            font-size: 0.58rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-        .ny-showcase-toggle.is-on .ny-showcase-pill {
-            background: var(--gold);
-            color: #090c1f;
-        }
-        .ny-showcase-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .ny-showcase-act-btn {
-            flex: 1;
-            padding: 6px 8px;
-            border-radius: 9px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--accent);
-            font-family: inherit;
-            font-size: 0.62rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .ny-showcase-act-btn:active {
-            border-color: rgba(253, 172, 59, 0.45);
-            color: #ffffff;
-        }
-        /* NY-SHOWCASE:END */
-
         .app-splash {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -2017,18 +1858,6 @@
                     <div class="settings-total-value" id="settingsTotalVal">~26 МИНУТ</div>
                 </div>
 
-                <!-- NY-SHOWCASE:BEGIN (ТОЛЬКО MP-001) -->
-                <div class="setting-card ny-showcase-card" id="nyShowcaseCard" style="display:none; margin-top: 12px;">
-                    <div class="setting-card-title">🕯️ ЛАБОРАТОРИЯ СВЕТА V2 · MP-001</div>
-                    <div class="ny-showcase-note">3 фонарика уже стоят в расписании для всех (18 / 21 / 22 дек – конец зимы). Здесь только тебе: тест всех 3 фонариков сразу и 4 новых атмосферных варианта без «игрушек»:</div>
-                    <div class="ny-showcase-grid" id="nyShowcaseGrid"></div>
-                    <div class="ny-showcase-actions">
-                        <button type="button" class="ny-showcase-act-btn" onclick="setAllNyShowcase(false)">Выключить все</button>
-                        <button type="button" class="ny-showcase-act-btn" onclick="enableNyLanternPreviewOnly()">Тест 22.12 (3 фонаря)</button>
-                    </div>
-                </div>
-                <!-- NY-SHOWCASE:END -->
-
                 <!-- STUDENT IDENTITY & QUIET LOGOUT ROW (ACTIVE FOR ALL STUDENTS) -->
                 <div class="settings-identity-row" id="settingsIdentityRow" style="display:none;">
                     <div class="settings-identity-pill">
@@ -2040,7 +1869,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.31 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.32 ↻</div>
                 </div>
             </div>
         </div>
@@ -2342,8 +2171,7 @@
     var FEATURE_SCOPES = {
         nyBaseDecor: 'all',        // Гирлянда под PRANA и растущая ёлочка на счётчике (1 дек – 14 янв)
         winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (18 / 21 / 22 дек – конец февраля)
-        studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
-        nyZenShowcase: 'architect' // Лаборатория атмосферы света V2 (строго только MP-001)
+        studentIdentity: 'all'     // Имя ученика, кнопка «Выйти» и подтверждение входа
     };
 
     function hasFeatureScope(featureKey, candidateId) {
@@ -2850,6 +2678,16 @@
             .then(function(data) {
                 isSyncingBuffer = false;
                 if (data && (data.status === 'success' || data.status === 'ok')) {
+                    if (data.name) {
+                        var freshServerName = String(data.name).trim();
+                        if (freshServerName && freshServerName !== 'Ученик') {
+                            try {
+                                localStorage.setItem('mb_user_name', freshServerName);
+                                localStorage.setItem(LAST_OWNER_NAME_KEY, freshServerName);
+                            } catch(e) {}
+                            syncSettingsIdentityUI();
+                        }
+                    }
                     var remainingSec = 0;
                     try {
                         var nowPending = parseInt(localStorage.getItem(PENDING_SYNC_KEY), 10) || 0;
@@ -3304,184 +3142,34 @@
     function renderWinterLanterns(customDate) {
         var d = customDate || new Date();
         var allowed = hasFeatureScope('winterLanterns');
-        var previewAll = (typeof isNyLanternPreviewOn === 'function') && isNyLanternPreviewOn();
 
         syncWinterLanternNode(
             'nyLanternScene',
-            allowed && (previewAll || isWinterLanternDate(18, d)),
+            allowed && isWinterLanternDate(18, d),
             document.getElementById('bottomCapsuleAnchor'),
             'ny-lantern-scene',
             NY_SVG_CAP_LANTERN
         );
         syncWinterLanternNode(
             'nyHangLanternLeft',
-            allowed && (previewAll || isWinterLanternDate(21, d)),
+            allowed && isWinterLanternDate(21, d),
             document.body,
             'ny-hang ny-hang-left',
             NY_SVG_HANG_LANTERN
         );
         syncWinterLanternNode(
             'nyHangLanternRight',
-            allowed && (previewAll || isWinterLanternDate(22, d)),
+            allowed && isWinterLanternDate(22, d),
             document.body,
             'ny-hang ny-hang-right',
             NY_SVG_HANG_LANTERN
         );
     }
 
-    /* NY-SHOWCASE:BEGIN — ЛАБОРАТОРИЯ СВЕТА V2 ДЛЯ MP-001 (ИЗОЛИРОВАННЫЙ МОДУЛЬ) */
-    var NY_SHOWCASE_STORAGE_KEY = 'prana_ny_showcase_mp001_v4';
-    try {
-        localStorage.removeItem('prana_ny_showcase_mp001');
-        localStorage.removeItem('prana_ny_showcase_mp001_v2');
-        localStorage.removeItem('prana_ny_showcase_mp001_v3');
-    } catch(e) {}
-
-    var NY_SHOWCASE_ITEMS = [
-        { key: 'previewLanterns22', label: 'Тест 22.12: все 3 фонарика сразу',          def: false },
-        { key: 'candleHalo',        label: 'V2.1 · Отсвет живой свечи за цифрами',      def: false },
-        { key: 'rimWarmth',         label: 'V2.2 · Тёплый блик огня на гранях капсул',  def: false },
-        { key: 'deepSnow',          label: 'V2.3 · Тихий снег в глубине (до СТАРТ)',    def: false },
-        { key: 'chandraMoon',       label: 'V2.4 · Тонкий серп Зимней Луны (Чандра)',   def: false }
-    ];
-
-    var NY_SVG_CHANDRA_MOON =
-        '<svg viewBox="0 0 20 20">' +
-        '<path d="M 13.6 2.2 A 7.8 7.8 0 1 0 17.8 14.2 A 6.4 6.4 0 1 1 13.6 2.2 Z" fill="#fff2cf" opacity="0.92"/>' +
-        '</svg>';
-
-    function buildNyDeepSnowHtml() {
-        var motes = [
-            { l: 16, s: 2.1, d: 22, dl: -3,  dx: '12px',  op: 0.42, bl: 0 },
-            { l: 33, s: 1.6, d: 26, dl: -11, dx: '-10px', op: 0.30, bl: 0.5 },
-            { l: 48, s: 2.6, d: 19, dl: -6,  dx: '15px',  op: 0.48, bl: 0 },
-            { l: 64, s: 1.8, d: 25, dl: -17, dx: '-12px', op: 0.32, bl: 0.5 },
-            { l: 79, s: 2.3, d: 21, dl: -9,  dx: '10px',  op: 0.44, bl: 0 },
-            { l: 89, s: 1.5, d: 27, dl: -14, dx: '-8px',  op: 0.28, bl: 0.6 }
-        ];
-        var html = '';
-        for (var i = 0; i < motes.length; i++) {
-            var m = motes[i];
-            var blurCss = m.bl ? 'filter:blur(' + m.bl + 'px);' : '';
-            html += '<span class="ny-deep-mote" style="left:' + m.l + '%;width:' + m.s + 'px;height:' + m.s + 'px;animation-duration:' + m.d + 's;animation-delay:' + m.dl + 's;--dm-dx:' + m.dx + ';--dm-op:' + m.op + ';' + blurCss + '"></span>';
-        }
-        return html;
-    }
-
-    function getNyShowcasePrefs() {
-        var prefs = {};
-        for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) prefs[NY_SHOWCASE_ITEMS[i].key] = NY_SHOWCASE_ITEMS[i].def;
-        try {
-            var raw = localStorage.getItem(NY_SHOWCASE_STORAGE_KEY);
-            if (raw) {
-                var parsed = JSON.parse(raw);
-                for (var k in prefs) {
-                    if (typeof parsed[k] === 'boolean') prefs[k] = parsed[k];
-                }
-            }
-        } catch(e) {}
-        return prefs;
-    }
-
-    function isNyLanternPreviewOn() {
-        if (!hasFeatureScope('nyZenShowcase')) return false;
-        return Boolean(getNyShowcasePrefs().previewLanterns22);
-    }
-
-    function toggleNyShowcaseItem(key) {
-        var prefs = getNyShowcasePrefs();
-        prefs[key] = !prefs[key];
-        try { localStorage.setItem(NY_SHOWCASE_STORAGE_KEY, JSON.stringify(prefs)); } catch(e) {}
-        renderWinterLanterns();
-        renderZenNyShowcase();
-        syncNyShowcaseSettingsUI();
-    }
-
-    function setAllNyShowcase(val) {
-        var prefs = {};
-        for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) prefs[NY_SHOWCASE_ITEMS[i].key] = Boolean(val);
-        try { localStorage.setItem(NY_SHOWCASE_STORAGE_KEY, JSON.stringify(prefs)); } catch(e) {}
-        renderWinterLanterns();
-        renderZenNyShowcase();
-        syncNyShowcaseSettingsUI();
-    }
-
-    function enableNyLanternPreviewOnly() {
-        var prefs = {};
-        for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) {
-            var k = NY_SHOWCASE_ITEMS[i].key;
-            prefs[k] = (k === 'previewLanterns22');
-        }
-        try { localStorage.setItem(NY_SHOWCASE_STORAGE_KEY, JSON.stringify(prefs)); } catch(e) {}
-        renderWinterLanterns();
-        renderZenNyShowcase();
-        syncNyShowcaseSettingsUI();
-    }
-
-    function nyMakeEl(cls, inner) {
-        var d = document.createElement('div');
-        d.className = cls;
-        d.innerHTML = inner || '';
-        return d;
-    }
-
-    function nyShowcaseSync(id, wanted, parent, build) {
-        var el = document.getElementById(id);
-        if (!wanted) {
-            if (el && el.parentNode) el.parentNode.removeChild(el);
-            return;
-        }
-        if (el || !parent) return;
-        el = build();
-        el.id = id;
-        el.setAttribute('aria-hidden', 'true');
-        parent.appendChild(el);
-    }
-
-    function renderZenNyShowcase() {
-        var on = hasFeatureScope('nyZenShowcase');
-        var p = getNyShowcasePrefs();
-
-        nyShowcaseSync('nyCandleHalo', on && p.candleHalo, document.querySelector('.center-stage'), function() {
-            return nyMakeEl('ny-candle-halo');
-        });
-        nyShowcaseSync('nyDeepSnow', on && p.deepSnow, document.body, function() {
-            return nyMakeEl('ny-deep-snow', buildNyDeepSnowHtml());
-        });
-        nyShowcaseSync('nyChandraMoon', on && p.chandraMoon, document.body, function() {
-            return nyMakeEl('ny-chandra-moon', NY_SVG_CHANDRA_MOON);
-        });
-        document.body.classList.toggle('ny-rim-warmth', Boolean(on && p.rimWarmth));
-    }
-
-    function syncNyShowcaseSettingsUI() {
-        var card = document.getElementById('nyShowcaseCard');
-        var grid = document.getElementById('nyShowcaseGrid');
-        if (!card || !grid) return;
-        if (!hasFeatureScope('nyZenShowcase')) {
-            card.style.display = 'none';
-            return;
-        }
-        var prefs = getNyShowcasePrefs();
-        var out = '';
-        for (var i = 0; i < NY_SHOWCASE_ITEMS.length; i++) {
-            var it = NY_SHOWCASE_ITEMS[i];
-            var isOn = Boolean(prefs[it.key]);
-            out += '<button type="button" class="ny-showcase-toggle' + (isOn ? ' is-on' : '') + '" onclick="toggleNyShowcaseItem(\'' + it.key + '\')">' +
-                       '<span>' + (i + 1) + '. ' + it.label + '</span>' +
-                       '<span class="ny-showcase-pill">' + (isOn ? 'ВКЛ' : 'ВЫКЛ') + '</span>' +
-                   '</button>';
-        }
-        grid.innerHTML = out;
-        card.style.display = 'block';
-    }
-    /* NY-SHOWCASE:END */
-
     function playNewYearIntro() {
         renderPranaGarland();
         renderMiniFirTree();
         renderWinterLanterns();
-        if (typeof renderZenNyShowcase === 'function') renderZenNyShowcase();
     }
 
     function selectVariant(v) {
@@ -4583,7 +4271,6 @@
         syncStepperDisplays();
         checkStandaloneUI();
         syncSettingsIdentityUI();
-        if (typeof syncNyShowcaseSettingsUI === 'function') syncNyShowcaseSettingsUI();
         var modal = document.getElementById('settingsModal');
         if (modal) {
             modal._isClosing = false;
@@ -4801,12 +4488,16 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.31)
-    var CURRENT_APP_VERSION = '2.0.31';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.31';
+    // PWA Version Tracking & Safe Cache Management (v2.0.32)
+    var CURRENT_APP_VERSION = '2.0.32';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.32';
 
     function checkPwaVersionMigration() {
         try {
+            localStorage.removeItem('prana_ny_showcase_mp001');
+            localStorage.removeItem('prana_ny_showcase_mp001_v2');
+            localStorage.removeItem('prana_ny_showcase_mp001_v3');
+            localStorage.removeItem('prana_ny_showcase_mp001_v4');
             var lastVer = localStorage.getItem('mb_prana_app_version');
             if (lastVer !== CURRENT_APP_VERSION) {
                 localStorage.setItem('mb_prana_app_version', CURRENT_APP_VERSION);
@@ -4829,7 +4520,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.31...');
+        showToast('Обновление PWA v2.0.32...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -4855,7 +4546,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.31)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.32)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -4866,7 +4557,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.31').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.32').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
