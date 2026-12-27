@@ -1585,7 +1585,7 @@
             .ny-hang, .ny-lantern-glow { animation: none !important; }
         }
 
-        /* ЗИМНИЕ ХРАМОВЫЕ ФОНАРИКИ ПО ДАТАМ (18 / 21 / 22 ДЕК — КОНЕЦ ФЕВРАЛЯ) */
+        /* ЗИМНИЕ ХРАМОВЫЕ ФОНАРИКИ ПО ДАТАМ (18 / 21 / 22 ДЕК — 16 ЯНВ; С 17 ЯНВ ВЫКЛ) */
         .ny-lantern-scene {
             position: absolute;
             left: 15px;
@@ -2142,7 +2142,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.35 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.36 ↻</div>
                 </div>
             </div>
         </div>
@@ -2442,10 +2442,11 @@
     // ЕДИНЫЙ ЧИСТЫЙ ПУЛЬТ ВИДИМОСТИ ФИЧ (БЕЗ РАЗРОЗНЕННЫХ ФЛАГОВ):
     // 'architect' -> только MP-001 | 'masters' -> MP-001 и MP-002 | 'all' -> все ученики | 'none' -> выкл
     var FEATURE_SCOPES = {
-        nyBaseDecor: 'all',        // Гирлянда под PRANA и растущая ёлочка на счётчике (1 дек – 14 янв)
-        winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (18 / 21 / 22 дек – конец февраля)
+        nyBaseDecor: 'all',        // Гирлянда под PRANA и растущая ёлочка на счётчике (1 дек – 14 янв; с 15 янв выкл)
+        nyCapsuleStory: 'all',     // Новогодняя дзен-история с Сантой и оленями + финал практики (27 дек – 14 янв; с 15 янв выкл)
+        winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (18 / 21 / 22 дек – 16 янв; с 17 янв всё выкл)
         studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
-        nyCapsuleStory: 'architect'// Новогодняя дзен-история на капсуле и крутилка дат (строго только MP-001)
+        nyStoryDial: 'none'        // Тестовая крутилка дат (выкл в боевом релизе — чистый экран у всех)
     };
 
     function hasFeatureScope(featureKey, candidateId) {
@@ -3366,9 +3367,10 @@
 
     /* =====================================================
        WINTER TEMPLE LANTERNS (PUBLIC SCHEDULED ROLLOUT)
-       - 18.12 – конец февраля: тёплый фонарик на счётчике 00:00:00
-       - 21.12 – конец февраля: фонарик на нитке слева
-       - 22.12 – конец февраля: фонарик на нитке справа
+       - 18.12 – 16.01: тёплый фонарик на счётчике 00:00:00
+       - 21.12 – 16.01: фонарик на нитке слева
+       - 22.12 – 16.01: фонарик на нитке справа
+       - С 17.01 все фонарики полностью отключаются
        ===================================================== */
     var NY_SVG_CAP_LANTERN =
         '<svg viewBox="0 0 24 24">' +
@@ -3395,7 +3397,7 @@
 
     function isWinterLanternDate(startDecDay, d) {
         var m = d.getMonth(), day = d.getDate();
-        return (m === 11 && day >= startDecDay) || m === 0 || m === 1;
+        return (m === 11 && day >= startDecDay) || (m === 0 && day <= 16);
     }
 
     function syncWinterLanternNode(id, wanted, parent, cls, inner) {
@@ -3455,11 +3457,12 @@
         { y: 2027, m: 0,  d: 4,  tag: '4 янв',  title: '3–5 янв · 5. Тёплый очаг тишины' },
         { y: 2027, m: 0,  d: 7,  tag: '7 янв',  title: '6–7 янв · 6. Рождественская звезда' },
         { y: 2027, m: 0,  d: 11, tag: '11 янв', title: '8–14 янв · 7. Полёт упряжки в небо' },
-        { y: 2027, m: 0,  d: 15, tag: '15 янв', title: '15 янв · Ёлка и история выкл (фонарики)' },
-        { y: 2027, m: 2,  d: 1,  tag: '1 мар',  title: '1 мар · Весна (весь декор выкл)' }
+        { y: 2027, m: 0,  d: 15, tag: '15 янв', title: '15–16 янв · Ёлка и история выкл (фонарики)' },
+        { y: 2027, m: 0,  d: 17, tag: '17 янв', title: '17 янв · Фонарики тоже выкл (чистый экран)' }
     ];
 
     function getNyStoryHeroMode() {
+        if (!hasFeatureScope('nyStoryDial')) return 'santa';
         try {
             var v = localStorage.getItem(NY_STORY_HERO_KEY);
             if (v === 'master' || v === 'off' || v === 'santa') return v;
@@ -3469,7 +3472,7 @@
 
     function getNyStoryEffectiveDate(customDate) {
         if (customDate) return customDate;
-        if (nyStoryPreviewIdx >= 0 && nyStoryPreviewIdx < NY_STORY_TIMELINE.length && hasFeatureScope('nyCapsuleStory')) {
+        if (nyStoryPreviewIdx >= 0 && nyStoryPreviewIdx < NY_STORY_TIMELINE.length && hasFeatureScope('nyStoryDial')) {
             var st = NY_STORY_TIMELINE[nyStoryPreviewIdx];
             return new Date(st.y, st.m, st.d, 12, 0, 0);
         }
@@ -3496,8 +3499,7 @@
     function findClosestTimelineIndex(d) {
         var ch = getNyStoryChapter(d);
         if (ch >= 1 && ch <= 7) return ch - 1;
-        var m = d.getMonth();
-        if (m === 0 || m === 1) return 7;
+        if (d.getMonth() === 0 && d.getDate() <= 16) return 7;
         return 8;
     }
 
@@ -3943,7 +3945,7 @@
     }
 
     function setNyStoryPreviewStep(idx) {
-        if (!hasFeatureScope('nyCapsuleStory')) return;
+        if (!hasFeatureScope('nyStoryDial')) return;
         stopNyStoryPracticeFinale(true);
         if (idx < 0 || idx >= NY_STORY_TIMELINE.length) {
             nyStoryPreviewIdx = -1;
@@ -3978,7 +3980,7 @@
 
     function renderNyStoryDial() {
         var existing = document.getElementById('nyStoryDial');
-        if (!hasFeatureScope('nyCapsuleStory')) {
+        if (!hasFeatureScope('nyStoryDial')) {
             if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
             return;
         }
@@ -5353,9 +5355,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.35)
-    var CURRENT_APP_VERSION = '2.0.35';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.35';
+    // PWA Version Tracking & Safe Cache Management (v2.0.36)
+    var CURRENT_APP_VERSION = '2.0.36';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.36';
 
     function checkPwaVersionMigration() {
         try {
@@ -5363,6 +5365,8 @@
             localStorage.removeItem('prana_ny_showcase_mp001_v2');
             localStorage.removeItem('prana_ny_showcase_mp001_v3');
             localStorage.removeItem('prana_ny_showcase_mp001_v4');
+            localStorage.removeItem('prana_ny_story_hero_mp001');
+            localStorage.removeItem('prana_ny_story_dial_collapsed_mp001');
             var lastVer = localStorage.getItem('mb_prana_app_version');
             if (lastVer !== CURRENT_APP_VERSION) {
                 if (!lastVer || lastVer < '2.0.33') {
@@ -5388,7 +5392,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.35...');
+        showToast('Обновление PWA v2.0.36...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -5414,7 +5418,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.35)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.36)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -5425,7 +5429,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.35').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.36').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
