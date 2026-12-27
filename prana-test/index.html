@@ -1643,14 +1643,14 @@
             transition: opacity 1.4s ease;
         }
 
-        /* === NY-CAPSULE-STORY:BEGIN (MP-001 ARCHITECT ONLY, v2.0.34) === */
+        /* === NY-CAPSULE-STORY:BEGIN (MP-001 ARCHITECT ONLY, v2.0.35) === */
         .ny-capsule-story {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            bottom: calc(100% - 3px);
-            width: 184px;
-            height: 58px;
+            bottom: calc(100% - 2px);
+            width: 210px;
+            height: 68px;
             pointer-events: none;
             z-index: 3;
             opacity: 0;
@@ -1665,48 +1665,63 @@
         }
         @keyframes nyStoryFadeIn {
             from { opacity: 0; transform: translateX(-50%) translateY(2px); }
-            to { opacity: 0.96; transform: translateX(-50%) translateY(0); }
+            to { opacity: 0.98; transform: translateX(-50%) translateY(0); }
         }
         .ny-story-hero-calm {
-            transform-origin: 90px 53.5px;
-            animation: nyHeroCalmBreath 4.8s ease-in-out infinite;
+            transform-origin: 102px 65.5px;
+            animation: nyHeroCalmBreath 5.2s ease-in-out infinite;
         }
         @keyframes nyHeroCalmBreath {
             0%, 100% { transform: translateY(0) scaleY(1); }
-            50% { transform: translateY(-0.45px) scaleY(1.022); }
+            50% { transform: translateY(-0.35px) scaleY(1.015); }
         }
         .ny-story-hero-joy {
-            transform-origin: 90px 53.5px;
-            animation: nyHeroJoyHop 3.4s ease-in-out infinite;
+            transform-origin: 102px 65.5px;
+            animation: nyHeroFestiveSway 4.2s ease-in-out infinite;
         }
-        @keyframes nyHeroJoyHop {
-            0%, 18%, 54%, 100% { transform: translateY(0); }
-            28% { transform: translateY(-2.1px); }
-            36% { transform: translateY(0); }
-            44% { transform: translateY(-1.5px); }
+        @keyframes nyHeroFestiveSway {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            35% { transform: translateY(-0.9px) rotate(-0.8deg); }
+            70% { transform: translateY(-0.4px) rotate(0.8deg); }
+        }
+        .ny-wand-spark {
+            transform-origin: 111.2px 44.2px;
+            animation: nyWandTwinkle 1.9s ease-in-out infinite;
+        }
+        @keyframes nyWandTwinkle {
+            0%, 100% { opacity: 0.68; transform: scale(0.86); }
+            50% { opacity: 1; transform: scale(1.16); }
+        }
+        /* Парящая в воздухе припаркованная упряжка оленей */
+        .ny-sleigh-hover-group {
+            animation: nySleighAirHover 4.4s ease-in-out infinite;
+        }
+        @keyframes nySleighAirHover {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2.4px); }
+        }
+        .ny-hover-cushion {
+            animation: nyHoverCushionPulse 4.4s ease-in-out infinite;
+        }
+        @keyframes nyHoverCushionPulse {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 0.95; }
         }
         .ny-story-deer-lead {
-            transform-origin: 51px 53.5px;
-            animation: nyDeerGentleNod 5.8s ease-in-out infinite;
+            transform-origin: 58px 50px;
+            animation: nyDeerGentleNod 5.6s ease-in-out infinite;
         }
         @keyframes nyDeerGentleNod {
-            0%, 70%, 100% { transform: rotate(0deg) translateY(0); }
-            82% { transform: rotate(2.5deg) translateY(0.3px); }
+            0%, 68%, 100% { transform: rotate(0deg); }
+            82% { transform: rotate(2.6deg); }
         }
-        .ny-capsule-story.is-celebrating .ny-story-deer-lead {
-            animation: nyDeerJoyPrance 3.4s ease-in-out infinite;
+        /* Отлёт упряжки влево-вверх в звёздное небо (8–14 января) */
+        .ny-story-sky-flight-left {
+            animation: nySleighFlyLeft 5.0s ease-in-out infinite;
         }
-        @keyframes nyDeerJoyPrance {
-            0%, 24%, 60%, 100% { transform: translateY(0) rotate(0deg); }
-            36% { transform: translateY(-1.4px) rotate(-2.5deg); }
-            48% { transform: translateY(-0.8px) rotate(-1.2deg); }
-        }
-        .ny-story-sky-flight {
-            animation: nySleighSkyFloat 5.2s ease-in-out infinite;
-        }
-        @keyframes nySleighSkyFloat {
-            0%, 100% { transform: translate(6px, -13px) rotate(-10deg); }
-            50% { transform: translate(8px, -15px) rotate(-11.5deg); }
+        @keyframes nySleighFlyLeft {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2.6px, -2.2px); }
         }
         .ny-story-fire-ember {
             animation: nyFireEmberRise 2.9s ease-out infinite;
@@ -1714,30 +1729,38 @@
         .ny-story-fire-ember.e2 { animation-delay: 1.1s; animation-duration: 3.3s; }
         .ny-story-fire-ember.e3 { animation-delay: 2.0s; animation-duration: 2.7s; }
         @keyframes nyFireEmberRise {
-            0% { transform: translateY(0) scale(0.8); opacity: 0; }
-            25% { opacity: 0.9; }
-            100% { transform: translateY(-9px) scale(0.35); opacity: 0; }
+            0% { transform: translateY(0) scale(0.85); opacity: 0; }
+            25% { opacity: 0.92; }
+            100% { transform: translateY(-10px) scale(0.35); opacity: 0; }
         }
         .ny-story-star-pulse {
-            transform-origin: 90px 11px;
-            animation: nyBethlehemGlow 4.6s ease-in-out infinite;
+            transform-origin: 103px 13px;
+            animation: nyBethlehemGlow 4.8s ease-in-out infinite;
         }
         @keyframes nyBethlehemGlow {
-            0%, 100% { opacity: 0.76; transform: scale(0.96); }
-            50% { opacity: 1; transform: scale(1.06); }
+            0%, 100% { opacity: 0.84; transform: scale(0.97); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .ny-eve-dial-glow {
+            transform-origin: 103px 22px;
+            animation: nyEveClockPulse 4.5s ease-in-out infinite;
+        }
+        @keyframes nyEveClockPulse {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
         }
         .ny-fw-burst {
             opacity: 0;
-            animation: nyZenFirework 2.85s cubic-bezier(0.18, 0.75, 0.32, 1) infinite;
+            animation: nyZenFirework 2.6s cubic-bezier(0.16, 0.78, 0.3, 1) infinite;
         }
-        .ny-fw-b1 { transform-origin: 54px 18px; animation-delay: 0s; }
-        .ny-fw-b2 { transform-origin: 90px 10px; animation-delay: 0.95s; }
-        .ny-fw-b3 { transform-origin: 126px 17px; animation-delay: 1.9s; }
+        .ny-fw-b1 { transform-origin: 60px 21px; animation-delay: 0s; }
+        .ny-fw-b2 { transform-origin: 103px 12px; animation-delay: 0.85s; }
+        .ny-fw-b3 { transform-origin: 145px 19px; animation-delay: 1.7s; }
         @keyframes nyZenFirework {
-            0%, 6% { opacity: 0; transform: scale(0.24); }
-            24% { opacity: 1; transform: scale(0.9); }
-            56% { opacity: 0.72; transform: scale(1.08); }
-            86%, 100% { opacity: 0; transform: scale(1.2); }
+            0%, 4% { opacity: 0; transform: scale(0.28); }
+            24% { opacity: 1; transform: scale(0.94); }
+            66% { opacity: 0.82; transform: scale(1.08); }
+            94%, 100% { opacity: 0; transform: scale(1.2); }
         }
         /* Полная тишина и статика во время дыхания — ноль отвлечения */
         body.is-running .ny-capsule-story,
@@ -2119,7 +2142,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.34 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.35 ↻</div>
                 </div>
             </div>
         </div>
@@ -3478,117 +3501,314 @@
         return 8;
     }
 
+    function buildNyStoryDefs() {
+        return '<defs>' +
+            '<linearGradient id="nySantaVelvet" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="#cc4436"/>' +
+                '<stop offset="55%" stop-color="#a52c22"/>' +
+                '<stop offset="100%" stop-color="#751b16"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="nySantaFur" x1="0%" y1="0%" x2="0%" y2="100%">' +
+                '<stop offset="0%" stop-color="#ffffff"/>' +
+                '<stop offset="65%" stop-color="#f7eedc"/>' +
+                '<stop offset="100%" stop-color="#dfd0b4"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="nyGoldFiligree" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="#fff0c2"/>' +
+                '<stop offset="50%" stop-color="#f5ba54"/>' +
+                '<stop offset="100%" stop-color="#b87a1e"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="nySleighBody" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="#9e362b"/>' +
+                '<stop offset="100%" stop-color="#521916"/>' +
+            '</linearGradient>' +
+            '<radialGradient id="nyWarmHalo" cx="50%" cy="50%" r="50%">' +
+                '<stop offset="0%" stop-color="#fff6d6" stop-opacity="0.78"/>' +
+                '<stop offset="42%" stop-color="#fdac3b" stop-opacity="0.32"/>' +
+                '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0"/>' +
+            '</radialGradient>' +
+            '<radialGradient id="nyHoverDust" cx="50%" cy="50%" r="50%">' +
+                '<stop offset="0%" stop-color="#ffe6a3" stop-opacity="0.34"/>' +
+                '<stop offset="60%" stop-color="#fdac3b" stop-opacity="0.12"/>' +
+                '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="nyNativityBeam" x1="50%" y1="0%" x2="50%" y2="100%">' +
+                '<stop offset="0%" stop-color="#fff4cc" stop-opacity="0.28"/>' +
+                '<stop offset="55%" stop-color="#fdac3b" stop-opacity="0.08"/>' +
+                '<stop offset="100%" stop-color="#fdac3b" stop-opacity="0"/>' +
+            '</linearGradient>' +
+        '</defs>';
+    }
+
     function buildNyHeroSvg(heroMode, joyful) {
         if (heroMode === 'master') {
-            if (joyful) {
-                return '<g class="ny-story-hero-joy">' +
-                    '<circle cx="90" cy="43" r="6.2" fill="rgba(253,172,59,0.16)"/>' +
-                    '<path d="M 86.2 53.5 L 87.6 44.5 Q 90 43.4 92.4 44.5 L 93.8 53.5 Z" fill="rgba(253,172,59,0.26)" stroke="#ffe3a1" stroke-width="0.65" stroke-linejoin="round"/>' +
-                    '<circle cx="90" cy="41.4" r="2.15" fill="#171d42" stroke="#ffe7a8" stroke-width="0.68"/>' +
-                    '<path d="M 87.7 45.2 Q 84.8 42.2 84.2 39.2" fill="none" stroke="#ffe7a8" stroke-width="0.72" stroke-linecap="round"/>' +
-                    '<path d="M 92.3 45.2 Q 95.2 42.2 95.8 39.2" fill="none" stroke="#ffe7a8" stroke-width="0.72" stroke-linecap="round"/>' +
-                    '<circle cx="84.1" cy="39.0" r="0.65" fill="#fff7db"/>' +
-                    '<circle cx="95.9" cy="39.0" r="0.65" fill="#fff7db"/>' +
-                    '<circle cx="90" cy="47.2" r="0.95" fill="#fff7db"/>' +
-                '</g>';
-            }
-            return '<g class="ny-story-hero-calm">' +
-                '<circle cx="90" cy="44.2" r="5.6" fill="rgba(253,172,59,0.14)"/>' +
-                '<path d="M 85.8 53.5 C 86.3 48.2 87.5 45.0 90 44.8 C 92.5 45.0 93.7 48.2 94.2 53.5 Z" fill="rgba(253,172,59,0.22)" stroke="#ffe2a3" stroke-width="0.65" stroke-linejoin="round"/>' +
-                '<circle cx="90" cy="42.1" r="2.1" fill="#171d42" stroke="#ffe7a8" stroke-width="0.65"/>' +
-                '<path d="M 87.6 47.6 Q 90 49.2 92.4 47.6" fill="none" stroke="#ffe7a8" stroke-width="0.6" stroke-linecap="round"/>' +
-                '<circle cx="90" cy="47.4" r="0.88" fill="#fff7db"/>' +
+            var masterArms = joyful
+                ? '<path d="M 99.0 55.2 C 97.2 53.8 96.0 51.8 95.6 49.8" fill="none" stroke="url(#nyGoldFiligree)" stroke-width="1.25" stroke-linecap="round"/>' +
+                  '<path d="M 105.0 55.2 C 106.8 53.8 108.0 51.8 108.4 49.8" fill="none" stroke="url(#nyGoldFiligree)" stroke-width="1.25" stroke-linecap="round"/>' +
+                  '<circle cx="95.5" cy="49.4" r="0.85" fill="#fff8e3"/>' +
+                  '<circle cx="108.5" cy="49.4" r="0.85" fill="#fff8e3"/>' +
+                  '<g class="ny-wand-spark" style="transform-origin:102px 44.5px">' +
+                      '<path d="M 102 42.1 L 102.5 44.0 L 104.4 44.5 L 102.5 45.0 L 102 46.9 L 101.5 45.0 L 99.6 44.5 L 101.5 44.0 Z" fill="#fff8e3"/>' +
+                  '</g>'
+                : '<path d="M 98.8 56.4 Q 102 58.6 105.2 56.4" fill="none" stroke="#ffe5a8" stroke-width="1.05" stroke-linecap="round"/>' +
+                  '<circle cx="102" cy="57.0" r="1.15" fill="#fff7db"/>';
+            return '<g class="' + (joyful ? 'ny-story-hero-joy' : 'ny-story-hero-calm') + '">' +
+                '<circle cx="102" cy="53.5" r="7.5" fill="url(#nyWarmHalo)" opacity="0.55"/>' +
+                '<ellipse cx="102" cy="65.5" rx="4.8" ry="0.75" fill="rgba(0,0,0,0.38)"/>' +
+                '<path d="M 97.2 65.3 C 97.6 59.5 99.0 54.8 102 54.4 C 105.0 54.8 106.4 59.5 106.8 65.3 Z" fill="rgba(253,172,59,0.24)" stroke="url(#nyGoldFiligree)" stroke-width="0.75" stroke-linejoin="round"/>' +
+                '<path d="M 99.6 54.8 L 102 65.2 L 104.4 54.8" fill="none" stroke="rgba(255,235,185,0.35)" stroke-width="0.45"/>' +
+                '<circle cx="102" cy="51.2" r="2.35" fill="#181f45" stroke="url(#nyGoldFiligree)" stroke-width="0.78"/>' +
+                '<circle cx="102" cy="51.2" r="4.0" fill="none" stroke="rgba(255,231,168,0.32)" stroke-width="0.4"/>' +
+                masterArms +
             '</g>';
         }
 
-        // Санта-Путник (благородный тёплый терракотово-золотой дзен-силуэт)
-        if (joyful) {
-            return '<g class="ny-story-hero-joy">' +
-                '<ellipse cx="90" cy="53.6" rx="4.6" ry="0.8" fill="rgba(253,172,59,0.22)"/>' +
-                '<path d="M 85.6 53.2 L 87.2 44.6 Q 90 43.8 92.8 44.6 L 94.4 53.2 Z" fill="rgba(204,84,58,0.78)" stroke="#fdac3b" stroke-width="0.62" stroke-linejoin="round"/>' +
-                '<line x1="86.0" y1="52.9" x2="94.0" y2="52.9" stroke="#fff3d1" stroke-width="1.05" stroke-linecap="round"/>' +
-                '<path d="M 87.3 45.2 Q 84.3 42.2 83.8 39.2" fill="none" stroke="#fdac3b" stroke-width="0.85" stroke-linecap="round"/>' +
-                '<path d="M 92.7 45.2 Q 95.7 42.2 96.2 39.2" fill="none" stroke="#fdac3b" stroke-width="0.85" stroke-linecap="round"/>' +
-                '<circle cx="83.7" cy="39.0" r="0.82" fill="#fff6db"/>' +
-                '<circle cx="96.3" cy="39.0" r="0.82" fill="#fff6db"/>' +
-                '<circle cx="90" cy="41.8" r="2.15" fill="#ffe4bc"/>' +
-                '<path d="M 87.8 42.3 Q 90 46.2 92.2 42.3 Z" fill="#fff8e8"/>' +
-                '<path d="M 87.5 40.8 Q 90.2 36.5 93.8 38.6 Q 91.5 39.6 92.4 40.8 Z" fill="rgba(204,84,58,0.9)" stroke="#fdac3b" stroke-width="0.48"/>' +
-                '<circle cx="94.1" cy="38.7" r="0.85" fill="#fff9eb"/>' +
-            '</g>';
-        }
-        return '<g class="ny-story-hero-calm">' +
-            '<ellipse cx="90" cy="53.6" rx="4.6" ry="0.8" fill="rgba(253,172,59,0.2)"/>' +
-            '<path d="M 85.5 53.2 L 87.3 44.8 Q 90 44.0 92.7 44.8 L 94.5 53.2 Z" fill="rgba(204,84,58,0.75)" stroke="#fdac3b" stroke-width="0.62" stroke-linejoin="round"/>' +
-            '<line x1="85.9" y1="52.9" x2="94.1" y2="52.9" stroke="#fff3d1" stroke-width="1.05" stroke-linecap="round"/>' +
-            '<path d="M 87.4 46.0 Q 85.2 47.2 84.8 48.3" fill="none" stroke="#fdac3b" stroke-width="0.78" stroke-linecap="round"/>' +
-            '<circle cx="84.7" cy="48.4" r="0.72" fill="#fff6db"/>' +
-            '<circle cx="90" cy="42.0" r="2.1" fill="#ffe4bc"/>' +
-            '<path d="M 87.8 42.5 Q 90 46.3 92.2 42.5 Z" fill="#fff8e8"/>' +
-            '<path d="M 87.5 41.0 Q 90.2 36.7 93.8 38.8 Q 91.5 39.8 92.4 41.0 Z" fill="rgba(204,84,58,0.88)" stroke="#fdac3b" stroke-width="0.48"/>' +
-            '<circle cx="94.1" cy="38.9" r="0.85" fill="#fff9eb"/>' +
+        // Детальный ювелирный Санта (бархатный кафтан, меховая опушка, ремень с пряжкой, пышная борода, колпак с помпоном — без пересекающих дуг!)
+        var armsSvg = joyful
+            ? '<path d="M 98.6 54.2 C 96.9 55.2 95.8 56.6 95.3 58.0" fill="none" stroke="url(#nySantaVelvet)" stroke-width="2.1" stroke-linecap="round"/>' +
+              '<circle cx="95.2" cy="58.2" r="1.05" fill="url(#nySantaFur)"/>' +
+              '<circle cx="94.9" cy="58.8" r="0.78" fill="#d99736"/>' +
+              '<path d="M 105.3 54.0 C 107.2 52.5 108.6 50.6 109.4 48.7" fill="none" stroke="url(#nySantaVelvet)" stroke-width="2.1" stroke-linecap="round"/>' +
+              '<circle cx="109.5" cy="48.5" r="1.08" fill="url(#nySantaFur)"/>' +
+              '<circle cx="109.9" cy="47.8" r="0.82" fill="#e5a53d"/>' +
+              '<line x1="110.1" y1="47.5" x2="111.2" y2="44.3" stroke="url(#nyGoldFiligree)" stroke-width="0.65" stroke-linecap="round"/>' +
+              '<g class="ny-wand-spark">' +
+                  '<circle cx="111.2" cy="44.2" r="2.9" fill="url(#nyWarmHalo)"/>' +
+                  '<path d="M 111.2 41.6 L 111.7 43.7 L 113.8 44.2 L 111.7 44.7 L 111.2 46.8 L 110.7 44.7 L 108.6 44.2 L 110.7 43.7 Z" fill="#fffaf0"/>' +
+              '</g>'
+            : '<path d="M 98.6 54.2 C 97.1 55.5 96.4 57.2 96.6 58.7" fill="none" stroke="url(#nySantaVelvet)" stroke-width="2.1" stroke-linecap="round"/>' +
+              '<circle cx="96.7" cy="58.8" r="1.02" fill="url(#nySantaFur)"/>' +
+              '<circle cx="97.0" cy="59.4" r="0.76" fill="#d99736"/>' +
+              '<path d="M 105.4 54.2 C 106.9 55.5 107.6 57.2 107.4 58.7" fill="none" stroke="url(#nySantaVelvet)" stroke-width="2.1" stroke-linecap="round"/>' +
+              '<circle cx="107.3" cy="58.8" r="1.02" fill="url(#nySantaFur)"/>' +
+              '<circle cx="107.0" cy="59.4" r="0.76" fill="#d99736"/>';
+
+        return '<g class="' + (joyful ? 'ny-story-hero-joy' : 'ny-story-hero-calm') + '">' +
+            '<ellipse cx="102" cy="65.6" rx="5.4" ry="0.85" fill="rgba(0,0,0,0.42)"/>' +
+            // Сапожки на кромке капсулы
+            '<path d="M 98.7 63.4 L 101.2 63.4 L 101.2 65.4 L 98.0 65.4 Q 97.8 64.3 98.7 63.4 Z" fill="#2b1a12" stroke="rgba(253,172,59,0.4)" stroke-width="0.35"/>' +
+            '<path d="M 102.8 63.4 L 105.3 63.4 Q 106.2 64.3 106.0 65.4 L 102.8 65.4 Z" fill="#2b1a12" stroke="rgba(253,172,59,0.4)" stroke-width="0.35"/>' +
+            // Рукава позади/сбоку кафтана
+            armsSvg +
+            // Бархатный зимний кафтан
+            '<path d="M 97.0 63.0 C 97.3 58.4 98.3 54.6 99.6 53.0 L 104.4 53.0 C 105.7 54.6 106.7 58.4 107.0 63.0 Z" fill="url(#nySantaVelvet)" stroke="rgba(253,172,59,0.55)" stroke-width="0.42" stroke-linejoin="round"/>' +
+            // Вертикальная меховая планка и пушистый меховой подол (без чужеродных линий!)
+            '<rect x="101.2" y="54.2" width="1.6" height="8.6" rx="0.8" fill="url(#nySantaFur)"/>' +
+            '<path d="M 96.5 62.4 Q 102 63.3 107.5 62.4 C 107.7 63.2 107.4 63.9 106.8 64.0 Q 102 64.8 97.2 64.0 C 96.6 63.9 96.3 63.2 96.5 62.4 Z" fill="url(#nySantaFur)"/>' +
+            // Кожаный пояс и золотая пряжка
+            '<path d="M 97.8 58.5 Q 102 59.2 106.2 58.5" fill="none" stroke="#26160f" stroke-width="1.35" stroke-linecap="round"/>' +
+            '<rect x="101.05" y="57.75" width="1.9" height="1.65" rx="0.35" fill="#26160f" stroke="#ffd980" stroke-width="0.58"/>' +
+            // Тёплое лицо, щёчки и глазки
+            '<circle cx="102" cy="50.5" r="2.45" fill="#ffd9b3"/>' +
+            '<circle cx="100.7" cy="50.9" r="0.5" fill="rgba(225,105,88,0.45)"/>' +
+            '<circle cx="103.3" cy="50.9" r="0.5" fill="rgba(225,105,88,0.45)"/>' +
+            '<circle cx="101.15" cy="50.15" r="0.32" fill="#2a1912"/>' +
+            '<circle cx="102.85" cy="50.15" r="0.32" fill="#2a1912"/>' +
+            // Объёмная фигурная борода и усы
+            '<path d="M 99.1 51.1 C 98.5 53.0 99.1 55.3 100.5 56.1 C 101.3 56.8 102.7 56.8 103.5 56.1 C 104.9 55.3 105.5 53.0 104.9 51.1 Q 102 52.2 99.1 51.1 Z" fill="url(#nySantaFur)"/>' +
+            '<path d="M 99.8 51.2 Q 101.0 50.5 102 51.25 Q 103.0 50.5 104.2 51.2" fill="none" stroke="#ffffff" stroke-width="0.88" stroke-linecap="round"/>' +
+            // Фирменный изогнутый колпак с меховой опушкой и пушистым помпоном
+            '<path d="M 99.4 49.1 C 99.9 45.2 103.7 44.5 106.8 46.8 C 105.2 47.2 104.4 48.0 104.5 49.1 Z" fill="url(#nySantaVelvet)" stroke="rgba(253,172,59,0.45)" stroke-width="0.35"/>' +
+            '<path d="M 99.0 49.2 Q 102 48.2 105.0 49.2" fill="none" stroke="url(#nySantaFur)" stroke-width="1.65" stroke-linecap="round"/>' +
+            '<circle cx="107.1" cy="47.1" r="1.2" fill="url(#nySantaFur)"/>' +
         '</g>';
     }
 
-    function buildNyReindeerSleighSvg(glowBag, flyingHome) {
-        var groupCls = flyingHome ? ' class="ny-story-sky-flight"' : '';
-        var bagGlow = glowBag
-            ? '<circle cx="22.5" cy="47.2" r="3.8" fill="rgba(253,172,59,0.28)"/><circle cx="22.5" cy="47.4" r="1.9" fill="#ffe49e" opacity="0.92"/>'
-            : '<circle cx="22.4" cy="48.0" r="1.7" fill="rgba(253,172,59,0.48)" stroke="#ffe2a3" stroke-width="0.45"/>';
-        var skyTrail = flyingHome
-            ? '<path d="M 4 55 Q 14 54.5 24 52.8" fill="none" stroke="rgba(255,231,168,0.45)" stroke-width="0.6" stroke-dasharray="1.3 1.5" stroke-linecap="round"/>' +
-              '<circle cx="8" cy="54.8" r="0.65" fill="#fff6d6" opacity="0.75"/><circle cx="13" cy="54.2" r="0.5" fill="#fdac3b" opacity="0.7"/>'
-            : '<path d="M 11 53.7 Q 34 52.9 58 53.7" fill="none" stroke="rgba(225,240,255,0.34)" stroke-width="0.7" stroke-linecap="round"/>';
+    function buildSingleHoverDeerSvg(tx, ty, scale, isLead) {
+        var leadCls = isLead ? ' class="ny-story-deer-lead"' : '';
+        var noseGlow = isLead ? '<circle cx="13.0" cy="3.1" r="1.3" fill="url(#nyWarmHalo)"/><circle cx="13.0" cy="3.1" r="0.58" fill="#ffe7a3"/>' : '';
+        return '<g' + leadCls + '>' +
+            '<g transform="translate(' + tx + ',' + ty + ') scale(' + scale + ')">' +
+                // Изящные полусогнутые в парении ноги (видно, что олень парит в воздухе, а не стоит на палках)
+                '<path d="M 2.4 7.6 L 1.2 9.8 L 2.3 10.9 M 3.8 7.7 L 3.1 10.3 L 4.0 11.2" fill="none" stroke="#d99f3e" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M 8.6 7.4 L 9.8 9.4 L 8.9 10.6 M 9.5 7.1 L 11.2 8.7 L 10.5 10.0" fill="none" stroke="#f2be5c" stroke-width="0.76" stroke-linecap="round" stroke-linejoin="round"/>' +
+                // Стройный корпус, хвост и грациозная шея
+                '<path d="M 1.4 6.6 Q 0.4 5.8 0.9 5.1" fill="none" stroke="#ffe5a8" stroke-width="0.7" stroke-linecap="round"/>' +
+                '<path d="M 1.6 6.8 C 1.6 5.4 3.4 5.0 6.2 5.1 C 8.1 5.1 9.0 4.2 9.7 2.6 L 11.1 3.1 C 10.6 5.2 10.2 7.2 8.6 7.6 C 6.4 8.0 3.4 7.9 1.6 6.8 Z" fill="url(#nyGoldFiligree)" stroke="#ffe8b0" stroke-width="0.38" stroke-linejoin="round"/>' +
+                // Голова, ушко и золотая упряжь с колокольчиком
+                '<path d="M 9.4 2.5 C 10.2 1.8 11.9 2.1 12.8 2.9 C 12.6 3.7 11.2 3.9 9.9 3.6 Z" fill="url(#nyGoldFiligree)"/>' +
+                '<path d="M 9.5 2.4 L 8.7 1.7" stroke="#ffe8b0" stroke-width="0.65" stroke-linecap="round"/>' +
+                '<path d="M 8.7 4.7 Q 9.5 5.4 10.4 5.0" fill="none" stroke="#cc4436" stroke-width="0.7" stroke-linecap="round"/>' +
+                '<circle cx="9.9" cy="5.5" r="0.62" fill="#fff6d6"/>' +
+                // Ветвистые благородные рога
+                '<path d="M 10.1 2.1 C 9.6 0.8 8.6 0.1 7.5 0.0 M 9.3 1.0 L 8.5 0.9 M 8.6 0.4 L 8.1 -0.4 M 10.6 2.1 C 10.7 0.9 11.2 0.2 11.9 -0.1 M 11.0 1.0 L 11.8 0.9" fill="none" stroke="#fff0c2" stroke-width="0.52" stroke-linecap="round"/>' +
+                noseGlow +
+            '</g>' +
+        '</g>';
+    }
 
-        var deer1 =
-            '<g transform="translate(34, 44.2)">' +
-                '<path d="M 0.8 5.2 L 5.6 5.2 L 6.7 3.0 L 7.6 3.3 L 6.6 5.8 L 6.4 9.2 M 1.5 5.6 L 1.1 9.2 M 2.7 5.7 L 2.9 9.2 M 5.2 5.8 L 4.9 9.2" fill="none" stroke="#e8b254" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<ellipse cx="3.6" cy="5.2" rx="2.7" ry="1.25" fill="rgba(253,172,59,0.3)" stroke="#e8b254" stroke-width="0.55"/>' +
-                '<ellipse cx="7.4" cy="2.9" rx="1.15" ry="0.72" fill="#e8b254"/>' +
-                '<path d="M 6.9 2.3 L 6.2 0.4 M 6.5 1.2 L 5.5 0.9 M 7.3 2.2 L 7.6 0.5" fill="none" stroke="#ffe5a8" stroke-width="0.5" stroke-linecap="round"/>' +
+    function buildNySleighUnitSvg(glowBag, heroInSleigh, heroMode) {
+        var passenger = '';
+        if (heroInSleigh) {
+            if (heroMode === 'master') {
+                passenger =
+                    '<circle cx="22.8" cy="4.4" r="3.4" fill="url(#nyWarmHalo)" opacity="0.6"/>' +
+                    '<path d="M 20.5 9.2 L 21.4 5.8 Q 22.8 5.2 24.2 5.8 L 25.0 9.2 Z" fill="rgba(253,172,59,0.34)" stroke="#ffe5a8" stroke-width="0.55"/>' +
+                    '<circle cx="22.8" cy="3.8" r="1.65" fill="#181f45" stroke="#ffe7a8" stroke-width="0.62"/>';
+            } else {
+                // Санта сидит в санях и машет рукой на прощание при отлёте влево!
+                passenger =
+                    '<path d="M 20.2 9.2 L 21.2 5.5 L 24.6 5.5 L 25.4 9.2 Z" fill="url(#nySantaVelvet)" stroke="rgba(253,172,59,0.5)" stroke-width="0.35"/>' +
+                    '<path d="M 24.3 6.2 L 26.2 4.3" stroke="url(#nySantaVelvet)" stroke-width="1.5" stroke-linecap="round"/>' +
+                    '<circle cx="26.4" cy="4.1" r="0.72" fill="url(#nySantaFur)"/>' +
+                    '<circle cx="22.8" cy="4.0" r="1.75" fill="#ffd9b3"/>' +
+                    '<path d="M 21.0 4.4 C 20.8 5.8 21.6 7.0 22.8 7.1 C 24.0 7.0 24.6 5.8 24.4 4.4 Z" fill="url(#nySantaFur)"/>' +
+                    '<path d="M 21.1 3.1 C 21.6 0.6 24.4 0.4 26.2 2.0 C 25.0 2.2 24.4 2.6 24.4 3.2 Z" fill="url(#nySantaVelvet)"/>' +
+                    '<path d="M 20.9 3.2 Q 22.8 2.6 24.6 3.2" fill="none" stroke="url(#nySantaFur)" stroke-width="1.15" stroke-linecap="round"/>' +
+                    '<circle cx="26.4" cy="2.1" r="0.82" fill="url(#nySantaFur)"/>';
+            }
+        }
+
+        var giftsInSleigh = glowBag
+            ? '<circle cx="17.8" cy="6.8" r="5.5" fill="url(#nyWarmHalo)"/>' +
+              '<path d="M 14.5 9.2 C 14.2 6.2 15.8 4.6 17.8 4.8 C 19.8 4.6 21.0 6.4 20.6 9.2 Z" fill="#c97a2b" stroke="#ffe5a8" stroke-width="0.5"/>' +
+              '<rect x="19.4" y="5.8" width="3.2" height="3.0" rx="0.4" fill="#2b6158" stroke="#ffd980" stroke-width="0.48"/>' +
+              '<line x1="21.0" y1="5.8" x2="21.0" y2="8.8" stroke="#fff3c4" stroke-width="0.45"/>'
+            : '<path d="M 14.8 9.2 C 14.6 6.6 16.0 5.3 17.8 5.4 C 19.5 5.3 20.6 6.7 20.4 9.2 Z" fill="#9e5c21" stroke="#f0b857" stroke-width="0.48"/>' +
+              '<rect x="19.6" y="6.4" width="2.8" height="2.6" rx="0.35" fill="rgba(253,172,59,0.35)" stroke="#ffe2a3" stroke-width="0.42"/>';
+
+        return '<g transform="translate(0, 0)">' +
+            // Изящные кованые золотые полозья с завитком
+            '<path d="M 11.2 12.6 L 28.0 12.6 C 30.8 12.6 32.4 10.6 31.6 8.6 C 31.2 7.8 30.1 7.9 30.2 8.7" fill="none" stroke="url(#nyGoldFiligree)" stroke-width="0.82" stroke-linecap="round"/>' +
+            '<line x1="16.2" y1="10.2" x2="16.2" y2="12.5" stroke="#e0a23e" stroke-width="0.65"/>' +
+            '<line x1="24.6" y1="10.2" x2="24.6" y2="12.5" stroke="#e0a23e" stroke-width="0.65"/>' +
+            giftsInSleigh +
+            passenger +
+            // Резной кузов саней с золотым кантом
+            '<path d="M 12.4 6.2 C 13.0 9.6 15.2 10.4 18.6 10.4 L 26.2 10.4 C 28.5 10.4 29.8 8.8 30.4 6.8 C 28.4 7.4 26.6 8.1 23.8 8.1 C 19.6 8.1 16.4 7.8 14.4 5.4 C 13.4 4.8 12.3 5.2 12.4 6.2 Z" fill="url(#nySleighBody)" stroke="url(#nyGoldFiligree)" stroke-width="0.72" stroke-linejoin="round"/>' +
+            '<path d="M 14.0 7.9 Q 21.0 9.1 28.2 7.8" fill="none" stroke="rgba(255,232,175,0.45)" stroke-width="0.42" stroke-linecap="round"/>' +
+        '</g>';
+    }
+
+    function buildNyReindeerSleighSvg(glowBag, flyingHome, heroMode) {
+        if (flyingHome) {
+            // Глава 7 (8–14 января): Упряжка РАЗВЁРНУТА ВЛЕВО и взмывает с полянки дугой ВЫШЕ фонарика в ночное небо!
+            var cometWake =
+                '<path d="M 101 56 Q 82 43 58 40.5" fill="none" stroke="rgba(255,232,172,0.44)" stroke-width="0.7" stroke-dasharray="1.4 2.2" stroke-linecap="round"/>' +
+                '<path d="M 98 54.5 Q 80 43.5 59 41.5" fill="none" stroke="rgba(253,172,59,0.16)" stroke-width="1.6" stroke-linecap="round"/>' +
+                '<circle cx="94" cy="51.8" r="0.65" fill="#fff7dc" opacity="0.8"/>' +
+                '<circle cx="83" cy="45.8" r="0.85" fill="#ffe49e" opacity="0.9"/>' +
+                '<circle cx="70" cy="42.2" r="0.72" fill="#fff7dc" opacity="0.88"/>';
+
+            // Отражаем горизонтально (scale(-1, 1)) и наклоняем вверх-влево (rotate(15)), чтобы ведущий олень летел ВЛЕВО-ВВЕРХ!
+            var formation =
+                '<g transform="translate(65, 34) rotate(15) scale(-1, 1)">' +
+                    buildNySleighUnitSvg(true, true, heroMode) +
+                    '<path d="M 30.0 7.6 Q 38 8.0 54 6.4" fill="none" stroke="rgba(255,234,178,0.52)" stroke-width="0.5" stroke-dasharray="1.3 1.0"/>' +
+                    buildSingleHoverDeerSvg(34.5, 1.4, 0.96, false) +
+                    buildSingleHoverDeerSvg(48.5, 0.4, 1.02, true) +
+                '</g>';
+
+            return '<g class="ny-story-sky-flight-left">' + cometWake + formation + '</g>';
+        }
+
+        // Главы 2–6 (29 дек – 7 янв): Припаркованы ПАРЯЩИМИ В ВОЗДУХЕ слева от фонарика (на 9px выше уровня капсулы!)
+        var hoverMagicCushion =
+            '<g class="ny-hover-cushion">' +
+                '<ellipse cx="39" cy="58.2" rx="28" ry="2.8" fill="url(#nyHoverDust)"/>' +
+                '<path d="M 15 57.6 Q 39 59.2 63 57.4" fill="none" stroke="rgba(255,232,172,0.26)" stroke-width="0.5" stroke-dasharray="1.2 2.4" stroke-linecap="round"/>' +
+                '<circle cx="21" cy="58.4" r="0.55" fill="#ffe9ad" opacity="0.8"/>' +
+                '<circle cx="33" cy="59.0" r="0.65" fill="#fff7dc" opacity="0.9"/>' +
+                '<circle cx="46" cy="58.7" r="0.55" fill="#fdac3b" opacity="0.85"/>' +
+                '<circle cx="58" cy="57.9" r="0.6" fill="#fff7dc" opacity="0.85"/>' +
             '</g>';
 
-        var deer2 =
-            '<g class="ny-story-deer-lead">' +
-                '<g transform="translate(46.5, 43.8)">' +
-                    '<path d="M 0.8 5.4 L 5.8 5.4 L 7.0 2.9 L 7.9 3.2 L 6.8 5.9 L 6.6 9.5 M 1.5 5.8 L 1.1 9.5 M 2.8 5.9 L 3.0 9.5 M 5.4 5.9 L 5.0 9.5" fill="none" stroke="#f4c163" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round"/>' +
-                    '<ellipse cx="3.7" cy="5.4" rx="2.85" ry="1.3" fill="rgba(253,172,59,0.36)" stroke="#f4c163" stroke-width="0.58"/>' +
-                    '<ellipse cx="7.7" cy="2.8" rx="1.2" ry="0.75" fill="#f4c163"/>' +
-                    '<circle cx="8.95" cy="2.85" r="0.58" fill="#fff3c4"/>' +
-                    '<path d="M 7.1 2.2 L 6.3 0.1 M 6.6 1.0 L 5.5 0.7 M 7.5 2.1 L 7.9 0.2 M 7.7 1.1 L 8.5 0.8" fill="none" stroke="#ffeab8" stroke-width="0.52" stroke-linecap="round"/>' +
+        var parkedAirGroup =
+            '<g class="ny-sleigh-hover-group">' +
+                hoverMagicCushion +
+                '<g transform="translate(2, 43.2) rotate(-2.2, 38, 8)">' +
+                    buildNySleighUnitSvg(glowBag, false, heroMode) +
+                    '<path d="M 30.0 7.6 Q 39 8.1 54 6.5" fill="none" stroke="rgba(255,234,178,0.5)" stroke-width="0.5" stroke-dasharray="1.3 1.0"/>' +
+                    buildSingleHoverDeerSvg(34.5, 1.4, 0.95, false) +
+                    buildSingleHoverDeerSvg(48.5, 0.5, 1.02, true) +
                 '</g>' +
             '</g>';
 
-        var sleigh =
-            '<path d="M 14.5 53.3 L 27.5 53.3 Q 30.2 53.3 30.8 50.9" fill="none" stroke="#d99d3b" stroke-width="0.72" stroke-linecap="round"/>' +
-            '<line x1="18.2" y1="51.4" x2="18.2" y2="53.2" stroke="#d99d3b" stroke-width="0.6"/>' +
-            '<line x1="25.2" y1="51.4" x2="25.2" y2="53.2" stroke="#d99d3b" stroke-width="0.6"/>' +
-            bagGlow +
-            '<path d="M 15.8 48.2 Q 16.5 51.4 20.0 51.4 L 26.5 51.4 Q 28.4 51.4 29.2 49.0 L 24.8 49.4 Q 20.5 49.8 18.2 47.5 Z" fill="rgba(253,172,59,0.24)" stroke="#f0b857" stroke-width="0.65" stroke-linejoin="round"/>' +
-            '<path d="M 28.8 49.6 Q 35 49.8 49 48.8" fill="none" stroke="rgba(255,230,168,0.42)" stroke-width="0.45" stroke-dasharray="1.2 1.1"/>';
-
-        return '<g' + groupCls + '>' + skyTrail + sleigh + deer1 + deer2 + '</g>';
+        return parkedAirGroup;
     }
 
     function buildNyFireworkUnit(cx, cy, cls, rMain) {
-        var rays = '';
-        for (var a = 0; a < 8; a++) {
-            var rad = (a * Math.PI) / 4;
-            var r1 = rMain * 0.32;
-            var r2 = (a % 2 === 0) ? rMain : rMain * 0.76;
+        // Благородный хризантемовый салют с изогнутыми золотыми дугами («плакучая ива» / шампань) вместо прямых палочек
+        var trails = '';
+        var count = 12;
+        for (var a = 0; a < count; a++) {
+            var rad = (a * 2 * Math.PI) / count;
+            var isMajor = (a % 2 === 0);
+            var r1 = rMain * 0.18;
+            var r2 = isMajor ? rMain : rMain * 0.72;
             var x1 = (cx + Math.cos(rad) * r1).toFixed(1);
             var y1 = (cy + Math.sin(rad) * r1).toFixed(1);
+            // Лёгкий гравитационный изгиб кончиков вниз — как настоящий живой золотой салют
+            var qx = (cx + Math.cos(rad) * (r2 * 0.58)).toFixed(1);
+            var qy = (cy + Math.sin(rad) * (r2 * 0.58) - 0.5).toFixed(1);
             var x2 = (cx + Math.cos(rad) * r2).toFixed(1);
-            var y2 = (cy + Math.sin(rad) * r2).toFixed(1);
-            var col = (a % 2 === 0) ? '#fff0c2' : '#fdac3b';
-            rays += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="0.76" stroke-linecap="round"/>';
-            if (a % 2 === 0) {
-                var xd = (cx + Math.cos(rad) * (rMain * 1.18)).toFixed(1);
-                var yd = (cy + Math.sin(rad) * (rMain * 1.18)).toFixed(1);
-                rays += '<circle cx="' + xd + '" cy="' + yd + '" r="0.68" fill="#fffaf0"/>';
-            }
+            var y2 = (cy + Math.sin(rad) * r2 + 1.35).toFixed(1);
+            var col = isMajor ? '#fff4d2' : '#f5b248';
+            var sw = isMajor ? '0.72' : '0.52';
+            trails += '<path d="M ' + x1 + ' ' + y1 + ' Q ' + qx + ' ' + qy + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
+            var tipR = isMajor ? '0.68' : '0.45';
+            var tipCol = isMajor ? '#ffffff' : '#ffe39e';
+            trails += '<circle cx="' + x2 + '" cy="' + y2 + '" r="' + tipR + '" fill="' + tipCol + '"/>';
         }
-        return '<g class="ny-fw-burst ' + cls + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + (rMain * 0.62).toFixed(1) + '" fill="rgba(253,172,59,0.18)"/>' + rays + '</g>';
+        return '<g class="ny-fw-burst ' + cls + '">' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rMain * 0.85).toFixed(1) + '" fill="url(#nyWarmHalo)"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="1.1" fill="#fffaf0"/>' +
+            trails +
+        '</g>';
+    }
+
+    function buildNyEveClockFiligree() {
+        // 31 декабря — ювелирный часовой циферблат полуночи (без двух минут двенадцать — 11:58) + звёздная пыль
+        var ticks = '';
+        for (var t = 0; t < 12; t++) {
+            var ang = (t * Math.PI) / 6;
+            var rIn = (t % 3 === 0) ? 7.7 : 8.4;
+            var rOut = 9.3;
+            var tx1 = (103 + Math.sin(ang) * rIn).toFixed(1);
+            var ty1 = (22 - Math.cos(ang) * rIn).toFixed(1);
+            var tx2 = (103 + Math.sin(ang) * rOut).toFixed(1);
+            var ty2 = (22 - Math.cos(ang) * rOut).toFixed(1);
+            ticks += '<line x1="' + tx1 + '" y1="' + ty1 + '" x2="' + tx2 + '" y2="' + ty2 + '" stroke="#ffe6a8" stroke-width="' + (t % 3 === 0 ? '0.65' : '0.4') + '" stroke-linecap="round"/>';
+        }
+        return '<g class="ny-eve-dial-glow">' +
+            '<circle cx="103" cy="22" r="13.5" fill="url(#nyWarmHalo)" opacity="0.55"/>' +
+            '<circle cx="103" cy="22" r="9.8" fill="rgba(14,19,46,0.38)" stroke="rgba(255,230,168,0.48)" stroke-width="0.55"/>' +
+            '<circle cx="103" cy="22" r="8.0" fill="none" stroke="rgba(253,172,59,0.2)" stroke-width="0.35" stroke-dasharray="1.0 1.4"/>' +
+            ticks +
+            // Часовая и минутная стрелки на 11:58 (две минуты до Нового года!)
+            '<line x1="103" y1="22" x2="102.2" y2="16.9" stroke="#ffe5a3" stroke-width="0.78" stroke-linecap="round"/>' +
+            '<line x1="103" y1="22" x2="102.3" y2="14.4" stroke="#ffffff" stroke-width="0.58" stroke-linecap="round"/>' +
+            '<circle cx="103" cy="22" r="0.85" fill="#ffd980"/>' +
+            // Искра полуночи на 12 часах + волшебный шлейф от саней к ёлке
+            '<path d="M 103 9.8 L 103.5 11.4 L 105.1 11.9 L 103.5 12.4 L 103 14.0 L 102.5 12.4 L 100.9 11.9 L 102.5 11.4 Z" fill="#fffaf0"/>' +
+            '<path d="M 38 39 C 60 27 82 22 92 22 M 114 22 C 123 23 130 27 134 33" fill="none" stroke="rgba(255,232,172,0.34)" stroke-width="0.5" stroke-dasharray="1.2 2.0" stroke-linecap="round"/>' +
+            '<circle cx="56" cy="30.5" r="0.7" fill="#fff6d6"/>' +
+            '<circle cx="75" cy="24.5" r="0.85" fill="#ffe39e"/>' +
+            '<circle cx="124" cy="25.0" r="0.75" fill="#fff6d6"/>' +
+        '</g>';
+    }
+
+    function buildNyBethlehemStarSvg() {
+        // 6–7 января — гранёная Вифлеемская Рождественская звезда с нисходящим лучом благодати
+        return '<g>' +
+            '<polygon points="103,14 89,65 117,65" fill="url(#nyNativityBeam)"/>' +
+            '<g class="ny-story-star-pulse">' +
+                '<circle cx="103" cy="13.5" r="12.5" fill="url(#nyWarmHalo)"/>' +
+                '<circle cx="103" cy="13.5" r="5.6" fill="rgba(255,246,214,0.32)"/>' +
+                // Диагональные золотые лучи второго плана
+                '<path d="M 103 13.5 L 97.6 8.1 M 103 13.5 L 108.4 8.1 M 103 13.5 L 97.6 18.9 M 103 13.5 L 108.4 18.9" stroke="#ffd984" stroke-width="0.72" stroke-linecap="round"/>' +
+                '<circle cx="103" cy="13.5" r="6.2" fill="none" stroke="rgba(255,234,178,0.34)" stroke-width="0.4"/>' +
+                // Главный гранёный 4-лучевой крест Вифлеемской звезды (нижний луч длиннее классически)
+                '<path d="M 103 2.5 L 104.35 12.15 L 113.5 13.5 L 104.35 14.85 L 103 26.2 L 101.65 14.85 L 92.5 13.5 L 101.65 12.15 Z" fill="#fffaf0" stroke="#ffe39e" stroke-width="0.32" stroke-linejoin="round"/>' +
+                // Внутренний бриллиантовый ромб
+                '<polygon points="103,9.8 105.2,13.5 103,17.8 100.8,13.5" fill="#ffffff"/>' +
+                // Спутники-искорки вокруг звезды
+                '<circle cx="88.5" cy="10.0" r="0.68" fill="#fff6dc"/>' +
+                '<circle cx="117.5" cy="10.5" r="0.68" fill="#fff6dc"/>' +
+                '<circle cx="94.5" cy="21.0" r="0.52" fill="#ffe39e"/>' +
+                '<circle cx="111.5" cy="21.0" r="0.52" fill="#ffe39e"/>' +
+            '</g>' +
+        '</g>';
     }
 
     function renderNyCapsuleStory(customDate) {
@@ -3617,77 +3837,80 @@
         var isJoyful = (chapter === 4) || nyStoryFinaleActive;
         existing.classList.toggle('is-celebrating', isJoyful);
 
-        var parts = [];
-        // Мягкая снежная кромка между фонариком и ёлочкой
-        parts.push('<path d="M 70 53.7 Q 90 52.8 110 53.7" fill="none" stroke="rgba(225,240,255,0.42)" stroke-width="0.75" stroke-linecap="round"/>');
+        var parts = [buildNyStoryDefs()];
 
-        // Маленький золотой подарок у ёлочки (с 27 дек по 7 янв)
+        // Детальные подарочные коробочки с бантами у подножия ёлочки (с 27 дек по 7 янв — без лишней дуги-сугроба!)
         if (chapter >= 1 && chapter <= 6) {
             parts.push(
-                '<g transform="translate(103.5, 49.4)">' +
-                    '<rect x="0" y="0.8" width="4.4" height="3.5" rx="0.55" fill="rgba(253,172,59,0.28)" stroke="#f0b857" stroke-width="0.55"/>' +
-                    '<line x1="2.2" y1="0.8" x2="2.2" y2="4.3" stroke="#fff2c9" stroke-width="0.5"/>' +
-                    '<path d="M 1.1 0.8 Q 2.2 -0.3 3.3 0.8" fill="none" stroke="#fff2c9" stroke-width="0.5"/>' +
+                '<g transform="translate(113.2, 60.5)">' +
+                    '<rect x="0" y="1.0" width="4.8" height="3.9" rx="0.55" fill="rgba(184,54,42,0.82)" stroke="#f5ba54" stroke-width="0.52"/>' +
+                    '<line x1="2.4" y1="1.0" x2="2.4" y2="4.9" stroke="#fff3c4" stroke-width="0.6"/>' +
+                    '<line x1="0" y1="2.9" x2="4.8" y2="2.9" stroke="#fff3c4" stroke-width="0.48"/>' +
+                    '<path d="M 1.2 1.0 C 1.2 -0.2 2.4 0.3 2.4 1.0 C 2.4 0.3 3.6 -0.2 3.6 1.0" fill="none" stroke="#fff3c4" stroke-width="0.55"/>' +
                 '</g>'
             );
+            if (chapter >= 3) {
+                parts.push(
+                    '<g transform="translate(118.6, 61.7)">' +
+                        '<rect x="0" y="0.7" width="3.7" height="3.0" rx="0.45" fill="#23544c" stroke="#f5ba54" stroke-width="0.48"/>' +
+                        '<line x1="1.85" y1="0.7" x2="1.85" y2="3.7" stroke="#ffe7a8" stroke-width="0.5"/>' +
+                        '<path d="M 0.9 0.7 Q 1.85 -0.2 2.8 0.7" fill="none" stroke="#ffe7a8" stroke-width="0.48"/>' +
+                    '</g>'
+                );
+            }
         }
 
-        // Олени с санями: со 2-й главы (29 дек), а в 7-й главе (8–14 янв) взлетают в звёздное небо
+        // Олени с санями: со 2-й главы парят в воздухе слева от фонаря, а в 7-й главе (8–14 янв) разворачиваются и улетают ВЛЕВО-ВВЕРХ вместе с героем!
         if (chapter >= 2) {
-            parts.push(buildNyReindeerSleighSvg(chapter === 3 || isJoyful, chapter === 7));
+            var flyLeft = (chapter === 7 && !nyStoryFinaleActive);
+            parts.push(buildNyReindeerSleighSvg(chapter === 3 || isJoyful, flyLeft, heroMode));
         }
 
-        // Канун чуда (31 дек): тонкая золотая звёздная дуга ожидания
+        // Канун чуда (31 дек): ювелирный циферблат полуночи 11:58 и волшебная пыль
         if (chapter === 3 && !isJoyful) {
-            parts.push(
-                '<path d="M 52 29 Q 90 17 124 27" fill="none" stroke="rgba(255,231,168,0.32)" stroke-width="0.5" stroke-dasharray="1.1 2.2" stroke-linecap="round"/>' +
-                '<circle cx="72" cy="22" r="0.75" fill="#fff6d6" opacity="0.85"/>' +
-                '<circle cx="90" cy="19.5" r="0.95" fill="#ffe49e" opacity="0.95"/>' +
-                '<circle cx="107" cy="22.5" r="0.7" fill="#fff6d6" opacity="0.8"/>'
-            );
+            parts.push(buildNyEveClockFiligree());
         }
 
         // Тёплый очаг тишины (3–5 янв, глава 5)
         if (chapter === 5) {
             parts.push(
-                '<g transform="translate(77.5, 49.8)">' +
-                    '<circle cx="2.5" cy="2.0" r="3.6" fill="rgba(253,172,59,0.2)"/>' +
-                    '<line x1="0.4" y1="3.7" x2="4.6" y2="2.7" stroke="#b57c2c" stroke-width="0.65" stroke-linecap="round"/>' +
-                    '<line x1="0.6" y1="2.7" x2="4.4" y2="3.7" stroke="#99651f" stroke-width="0.65" stroke-linecap="round"/>' +
-                    '<path d="M 2.5 0.1 C 1.3 1.4 1.4 2.8 2.5 3.1 C 3.6 2.8 3.7 1.4 2.5 0.1 Z" fill="#ffd984"/>' +
-                    '<circle class="ny-story-fire-ember" cx="2.3" cy="-0.4" r="0.48" fill="#fff6d6"/>' +
-                    '<circle class="ny-story-fire-ember e2" cx="3.2" cy="-0.8" r="0.42" fill="#fdac3b"/>' +
-                    '<circle class="ny-story-fire-ember e3" cx="1.7" cy="-1.0" r="0.38" fill="#ffe9b3"/>' +
+                '<g transform="translate(88.2, 60.8)">' +
+                    '<circle cx="3.0" cy="2.0" r="4.8" fill="url(#nyWarmHalo)"/>' +
+                    '<line x1="0.5" y1="4.4" x2="5.5" y2="3.1" stroke="#a66f24" stroke-width="0.8" stroke-linecap="round"/>' +
+                    '<line x1="0.7" y1="3.1" x2="5.3" y2="4.4" stroke="#7d5116" stroke-width="0.8" stroke-linecap="round"/>' +
+                    '<path d="M 3.0 -0.4 C 1.4 1.3 1.5 3.2 3.0 3.6 C 4.5 3.2 4.6 1.3 3.0 -0.4 Z" fill="#ffcf6e"/>' +
+                    '<path d="M 3.0 0.8 C 2.2 1.8 2.3 2.9 3.0 3.2 C 3.7 2.9 3.8 1.8 3.0 0.8 Z" fill="#fff8e0"/>' +
+                    '<circle class="ny-story-fire-ember" cx="2.7" cy="-0.8" r="0.52" fill="#fff6d6"/>' +
+                    '<circle class="ny-story-fire-ember e2" cx="3.8" cy="-1.2" r="0.45" fill="#fdac3b"/>' +
+                    '<circle class="ny-story-fire-ember e3" cx="2.0" cy="-1.4" r="0.4" fill="#ffe9b3"/>' +
                 '</g>'
             );
         }
 
         // Рождественская Вифлеемская звезда (6–7 янв, глава 6)
-        if (chapter === 6) {
-            parts.push(
-                '<g class="ny-story-star-pulse">' +
-                    '<circle cx="90" cy="11" r="7.5" fill="rgba(255,236,184,0.16)"/>' +
-                    '<circle cx="90" cy="11" r="3.6" fill="rgba(253,172,59,0.28)"/>' +
-                    '<path d="M 90 3.2 L 91.1 9.5 L 97.2 11 L 91.1 12.5 L 90 18.8 L 88.9 12.5 L 82.8 11 L 88.9 9.5 Z" fill="#fff6dc"/>' +
-                    '<line x1="86.5" y1="7.5" x2="93.5" y2="14.5" stroke="#ffe2a3" stroke-width="0.55" stroke-linecap="round"/>' +
-                    '<line x1="93.5" y1="7.5" x2="86.5" y2="14.5" stroke="#ffe2a3" stroke-width="0.55" stroke-linecap="round"/>' +
-                '</g>'
-            );
+        if (chapter === 6 && !isJoyful) {
+            parts.push(buildNyBethlehemStarSvg());
         }
 
-        // Герой (в главах 1–6 стоит на полянке между фонарём и ёлкой; в главе 7 при обычном дне уже улетел в санях, но на финале практики радуется!)
-        if (chapter <= 6 || isJoyful) {
+        // Герой на капсуле (в главах 1–6 стоит между фонарём и ёлкой; в 7-й главе уже сидит в улетающих влево санях!)
+        if (chapter <= 6 || nyStoryFinaleActive) {
             parts.push(buildNyHeroSvg(heroMode, isJoyful));
         }
 
-        // Новогодний дзен-салют позади капсулы (1–2 января ИЛИ 12 секунд после завершения любой практики!)
+        // Новогодний хризантемовый дзен-салют позади капсулы (1–2 января ИЛИ 12 секунд после завершения практики)
         if (isJoyful) {
-            parts.push(buildNyFireworkUnit(54, 18, 'ny-fw-b1', 8.2));
-            parts.push(buildNyFireworkUnit(90, 10, 'ny-fw-b2', 9.6));
-            parts.push(buildNyFireworkUnit(126, 17, 'ny-fw-b3', 8.0));
+            parts.push(
+                '<circle cx="80" cy="26" r="0.65" fill="#fff6dc" opacity="0.82"/>' +
+                '<circle cx="124" cy="24" r="0.7" fill="#ffe39e" opacity="0.85"/>' +
+                '<path d="M 85 16.5 L 85.4 17.8 L 86.7 18.2 L 85.4 18.6 L 85 19.9 L 84.6 18.6 L 83.3 18.2 L 84.6 17.8 Z" fill="#fff8e6" opacity="0.85"/>' +
+                '<path d="M 122 13.5 L 122.4 14.7 L 123.6 15.1 L 122.4 15.5 L 122 16.7 L 121.6 15.5 L 120.4 15.1 L 121.6 14.7 Z" fill="#ffe8ab" opacity="0.85"/>'
+            );
+            parts.push(buildNyFireworkUnit(60, 21, 'ny-fw-b1', 9.4));
+            parts.push(buildNyFireworkUnit(103, 12, 'ny-fw-b2', 11.5));
+            parts.push(buildNyFireworkUnit(145, 19, 'ny-fw-b3', 9.2));
         }
 
-        existing.innerHTML = '<svg viewBox="0 0 184 58">' + parts.join('') + '</svg>';
+        existing.innerHTML = '<svg viewBox="0 0 210 68">' + parts.join('') + '</svg>';
     }
 
     function stopNyStoryPracticeFinale(skipRender) {
@@ -5130,9 +5353,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.34)
-    var CURRENT_APP_VERSION = '2.0.34';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.34';
+    // PWA Version Tracking & Safe Cache Management (v2.0.35)
+    var CURRENT_APP_VERSION = '2.0.35';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.35';
 
     function checkPwaVersionMigration() {
         try {
@@ -5165,7 +5388,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.34...');
+        showToast('Обновление PWA v2.0.35...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -5191,7 +5414,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.34)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.35)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -5202,7 +5425,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.34').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.35').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
