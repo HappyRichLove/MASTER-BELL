@@ -1643,6 +1643,256 @@
             transition: opacity 1.4s ease;
         }
 
+        /* === NY-CAPSULE-STORY:BEGIN (MP-001 ARCHITECT ONLY, v2.0.34) === */
+        .ny-capsule-story {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(100% - 3px);
+            width: 184px;
+            height: 58px;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            animation: nyStoryFadeIn 0.85s ease forwards;
+            transition: opacity 0.6s ease;
+        }
+        .ny-capsule-story svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+        @keyframes nyStoryFadeIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(2px); }
+            to { opacity: 0.96; transform: translateX(-50%) translateY(0); }
+        }
+        .ny-story-hero-calm {
+            transform-origin: 90px 53.5px;
+            animation: nyHeroCalmBreath 4.8s ease-in-out infinite;
+        }
+        @keyframes nyHeroCalmBreath {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-0.45px) scaleY(1.022); }
+        }
+        .ny-story-hero-joy {
+            transform-origin: 90px 53.5px;
+            animation: nyHeroJoyHop 3.4s ease-in-out infinite;
+        }
+        @keyframes nyHeroJoyHop {
+            0%, 18%, 54%, 100% { transform: translateY(0); }
+            28% { transform: translateY(-2.1px); }
+            36% { transform: translateY(0); }
+            44% { transform: translateY(-1.5px); }
+        }
+        .ny-story-deer-lead {
+            transform-origin: 51px 53.5px;
+            animation: nyDeerGentleNod 5.8s ease-in-out infinite;
+        }
+        @keyframes nyDeerGentleNod {
+            0%, 70%, 100% { transform: rotate(0deg) translateY(0); }
+            82% { transform: rotate(2.5deg) translateY(0.3px); }
+        }
+        .ny-capsule-story.is-celebrating .ny-story-deer-lead {
+            animation: nyDeerJoyPrance 3.4s ease-in-out infinite;
+        }
+        @keyframes nyDeerJoyPrance {
+            0%, 24%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+            36% { transform: translateY(-1.4px) rotate(-2.5deg); }
+            48% { transform: translateY(-0.8px) rotate(-1.2deg); }
+        }
+        .ny-story-sky-flight {
+            animation: nySleighSkyFloat 5.2s ease-in-out infinite;
+        }
+        @keyframes nySleighSkyFloat {
+            0%, 100% { transform: translate(6px, -13px) rotate(-10deg); }
+            50% { transform: translate(8px, -15px) rotate(-11.5deg); }
+        }
+        .ny-story-fire-ember {
+            animation: nyFireEmberRise 2.9s ease-out infinite;
+        }
+        .ny-story-fire-ember.e2 { animation-delay: 1.1s; animation-duration: 3.3s; }
+        .ny-story-fire-ember.e3 { animation-delay: 2.0s; animation-duration: 2.7s; }
+        @keyframes nyFireEmberRise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            25% { opacity: 0.9; }
+            100% { transform: translateY(-9px) scale(0.35); opacity: 0; }
+        }
+        .ny-story-star-pulse {
+            transform-origin: 90px 11px;
+            animation: nyBethlehemGlow 4.6s ease-in-out infinite;
+        }
+        @keyframes nyBethlehemGlow {
+            0%, 100% { opacity: 0.76; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        .ny-fw-burst {
+            opacity: 0;
+            animation: nyZenFirework 2.85s cubic-bezier(0.18, 0.75, 0.32, 1) infinite;
+        }
+        .ny-fw-b1 { transform-origin: 54px 18px; animation-delay: 0s; }
+        .ny-fw-b2 { transform-origin: 90px 10px; animation-delay: 0.95s; }
+        .ny-fw-b3 { transform-origin: 126px 17px; animation-delay: 1.9s; }
+        @keyframes nyZenFirework {
+            0%, 6% { opacity: 0; transform: scale(0.24); }
+            24% { opacity: 1; transform: scale(0.9); }
+            56% { opacity: 0.72; transform: scale(1.08); }
+            86%, 100% { opacity: 0; transform: scale(1.2); }
+        }
+        /* Полная тишина и статика во время дыхания — ноль отвлечения */
+        body.is-running .ny-capsule-story,
+        body.is-paused .ny-capsule-story {
+            opacity: 0.24 !important;
+        }
+        body.is-running .ny-capsule-story *,
+        body.is-paused .ny-capsule-story * {
+            animation: none !important;
+        }
+        body.zen-aura-on.is-stillness .ny-capsule-story {
+            opacity: 0.12 !important;
+        }
+
+        /* Крутилка дат прямо на главной странице (СТРОГО ТОЛЬКО ДЛЯ MP-001) */
+        .ny-story-dial-wrap {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: max(118px, calc(env(safe-area-inset-bottom, 12px) + 106px));
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            width: min(92vw, 336px);
+            padding: 8px 11px 9px;
+            border-radius: 16px;
+            background: rgba(14, 18, 42, 0.86);
+            border: 1px solid rgba(253, 172, 59, 0.28);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        body.is-running .ny-story-dial-wrap,
+        body.is-paused .ny-story-dial-wrap {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        .ny-story-dial-wrap.is-collapsed {
+            width: auto;
+            left: auto;
+            right: 12px;
+            transform: none;
+            bottom: max(22px, calc(env(safe-area-inset-bottom, 12px) + 12px));
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(20, 25, 56, 0.78);
+            border-color: rgba(253, 172, 59, 0.24);
+        }
+        .ny-dial-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 6px;
+        }
+        .ny-dial-step-btn {
+            background: rgba(253, 172, 59, 0.12);
+            border: 1px solid rgba(253, 172, 59, 0.3);
+            color: var(--gold);
+            border-radius: 8px;
+            width: 26px;
+            height: 24px;
+            font-size: 0.72rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ny-dial-step-btn:active { transform: scale(0.93); }
+        .ny-dial-label {
+            flex: 1;
+            text-align: center;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #ffe6ad;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ny-dial-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, rgba(253,172,59,0.22), rgba(253,172,59,0.65), rgba(154,166,207,0.25));
+            outline: none;
+            margin: 3px 0 2px;
+        }
+        .ny-dial-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fdac3b;
+            border: 2px solid #fff6db;
+            box-shadow: 0 0 10px rgba(253, 172, 59, 0.75);
+            cursor: pointer;
+        }
+        .ny-dial-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 5px;
+        }
+        .ny-dial-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.86);
+            border-radius: 8px;
+            padding: 3px 7px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ny-dial-chip.is-active {
+            background: rgba(253, 172, 59, 0.2);
+            border-color: rgba(253, 172, 59, 0.55);
+            color: #ffe7a8;
+        }
+        .ny-dial-mini-pill {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        @media (max-height: 805px) {
+            .ny-story-dial-wrap:not(.is-collapsed) {
+                bottom: auto;
+                top: max(152px, calc(env(safe-area-inset-top, 20px) + 124px));
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ny-capsule-story, .ny-capsule-story * { animation: none !important; }
+        }
+        /* === NY-CAPSULE-STORY:END === */
+
         .app-splash {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -1841,21 +2091,21 @@
                     <div class="setting-card" id="cardZamki">
                         <div class="setting-card-title" id="title_zamki">4. ЗАМКИ</div>
                         <div class="stepper-row">
-                            <span class="stepper-label">Повторы (по 25 с):</span>
+                            <span class="stepper-label">Повторы (по 30 с):</span>
                             <div class="stepper-ctrls">
                                 <button class="step-btn" onclick="stepChange('zamkiReps', -1)">−</button>
                                 <span class="step-value" id="val_zamkiReps">7</span>
                                 <button class="step-btn" onclick="stepChange('zamkiReps', 1)">+</button>
                             </div>
                         </div>
-                        <div class="fixed-time-note" id="note_zamkiTotal">Общее время: 02:55 (7 × 25 с)</div>
+                        <div class="fixed-time-note" id="note_zamkiTotal">Общее время: 03:30 (7 × 30 с)</div>
                     </div>
                 </div>
 
                 <!-- SUMMARY TOTAL CONFIGURED TIME BANNER -->
                 <div class="settings-total-banner">
                     <div class="settings-total-label">ИТОГОВОЕ ВРЕМЯ ПО НАСТРОЙКАМ:</div>
-                    <div class="settings-total-value" id="settingsTotalVal">~26 МИНУТ</div>
+                    <div class="settings-total-value" id="settingsTotalVal">~27 МИНУТ</div>
                 </div>
 
                 <!-- STUDENT IDENTITY & QUIET LOGOUT ROW (ACTIVE FOR ALL STUDENTS) -->
@@ -1869,7 +2119,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.33 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.34 ↻</div>
                 </div>
             </div>
         </div>
@@ -2171,7 +2421,8 @@
     var FEATURE_SCOPES = {
         nyBaseDecor: 'all',        // Гирлянда под PRANA и растущая ёлочка на счётчике (1 дек – 14 янв)
         winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (18 / 21 / 22 дек – конец февраля)
-        studentIdentity: 'all'     // Имя ученика, кнопка «Выйти» и подтверждение входа
+        studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
+        nyCapsuleStory: 'architect'// Новогодняя дзен-история на капсуле и крутилка дат (строго только MP-001)
     };
 
     function hasFeatureScope(featureKey, candidateId) {
@@ -2884,7 +3135,7 @@
         kapalaCycleTime: 120,    // 2:00
         kapalaRestSec: 60,       // 60s rest between cycles
         zamkiReps: 7,            // 7 reps
-        zamkiHoldTime: 25        // STRICT 25s
+        zamkiHoldTime: 30        // STRICT 30s
     };
 
     var defaultSettingsV2 = {
@@ -2894,7 +3145,7 @@
         kapalaCycleTime: 120,    // 2:00
         kapalaRestSec: 60,       // 60s rest between cycles
         zamkiReps: 7,            // 7 reps
-        zamkiHoldTime: 25,       // STRICT 25s
+        zamkiHoldTime: 30,       // STRICT 30s
         anulomTime: 600          // 10:00
     };
 
@@ -2914,7 +3165,7 @@
                 for (var kl in pLegacy) if (typeof defaultSettingsV1[kl] !== 'undefined') settingsV1[kl] = pLegacy[kl];
             }
         }
-        settingsV1.zamkiHoldTime = 25;
+        settingsV1.zamkiHoldTime = 30;
     } catch(e) {}
 
     // Загрузка настроек Варианта 2
@@ -2930,7 +3181,7 @@
                 for (var kl2 in pLegacy2) if (typeof defaultSettingsV2[kl2] !== 'undefined') settingsV2[kl2] = pLegacy2[kl2];
             }
         }
-        settingsV2.zamkiHoldTime = 25;
+        settingsV2.zamkiHoldTime = 30;
     } catch(e) {}
 
     function getActiveSettings() {
@@ -2939,8 +3190,8 @@
 
     function saveSettings() {
         try {
-            settingsV1.zamkiHoldTime = 25;
-            settingsV2.zamkiHoldTime = 25;
+            settingsV1.zamkiHoldTime = 30;
+            settingsV2.zamkiHoldTime = 30;
             localStorage.setItem(SETTINGS_KEY_V1, JSON.stringify(settingsV1));
             localStorage.setItem(SETTINGS_KEY_V2, JSON.stringify(settingsV2));
             localStorage.setItem(OLD_SETTINGS_KEY, JSON.stringify(getActiveSettings()));
@@ -2967,15 +3218,15 @@
         return (m === 11 && day >= 1) || (m === 0 && day <= 14);
     }
 
-    function isNyDecorActive() {
-        return hasFeatureScope('nyBaseDecor') && isNySeason(new Date());
+    function isNyDecorActive(customDate) {
+        return hasFeatureScope('nyBaseDecor') && isNySeason(customDate || new Date());
     }
 
-    function renderPranaGarland() {
+    function renderPranaGarland(customDate) {
         var hdr = document.querySelector('.header-area');
         if (!hdr) return;
         var existing = hdr.querySelector('.ny-prana-garland');
-        if (!isNyDecorActive()) {
+        if (!isNyDecorActive(customDate)) {
             if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
             return;
         }
@@ -3037,11 +3288,11 @@
         hdr.appendChild(wrap);
     }
 
-    function renderMiniFirTree() {
+    function renderMiniFirTree(customDate) {
         var anchor = document.getElementById('bottomCapsuleAnchor');
         if (!anchor) return;
         var existing = anchor.querySelector('.ny-tree-scene');
-        if (!isNyDecorActive()) {
+        if (!isNyDecorActive(customDate)) {
             if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
             return;
         }
@@ -3166,10 +3417,398 @@
         );
     }
 
-    function playNewYearIntro() {
-        renderPranaGarland();
-        renderMiniFirTree();
-        renderWinterLanterns();
+    /* === NY-CAPSULE-STORY:BEGIN (MP-001 ARCHITECT ONLY, v2.0.34) === */
+    var NY_STORY_HERO_KEY = 'prana_ny_story_hero_mp001'; // 'santa' | 'master' | 'off'
+    var NY_STORY_DIAL_COLLAPSED_KEY = 'prana_ny_story_dial_collapsed_mp001';
+    var nyStoryPreviewIdx = -1; // -1 = реальная текущая дата календаря
+    var nyStoryFinaleActive = false;
+    var nyStoryFinaleTimer = null;
+
+    var NY_STORY_TIMELINE = [
+        { y: 2026, m: 11, d: 27, tag: '27 дек', title: '27–28 дек · 1. Путник у фонаря' },
+        { y: 2026, m: 11, d: 29, tag: '29 дек', title: '29–30 дек · 2. Подъехали олени' },
+        { y: 2026, m: 11, d: 31, tag: '31 дек', title: '31 дек · 3. Канун чуда' },
+        { y: 2027, m: 0,  d: 1,  tag: '1 янв',  title: '1–2 янв · 4. Новый год и салют!' },
+        { y: 2027, m: 0,  d: 4,  tag: '4 янв',  title: '3–5 янв · 5. Тёплый очаг тишины' },
+        { y: 2027, m: 0,  d: 7,  tag: '7 янв',  title: '6–7 янв · 6. Рождественская звезда' },
+        { y: 2027, m: 0,  d: 11, tag: '11 янв', title: '8–14 янв · 7. Полёт упряжки в небо' },
+        { y: 2027, m: 0,  d: 15, tag: '15 янв', title: '15 янв · Ёлка и история выкл (фонарики)' },
+        { y: 2027, m: 2,  d: 1,  tag: '1 мар',  title: '1 мар · Весна (весь декор выкл)' }
+    ];
+
+    function getNyStoryHeroMode() {
+        try {
+            var v = localStorage.getItem(NY_STORY_HERO_KEY);
+            if (v === 'master' || v === 'off' || v === 'santa') return v;
+        } catch(e) {}
+        return 'santa';
+    }
+
+    function getNyStoryEffectiveDate(customDate) {
+        if (customDate) return customDate;
+        if (nyStoryPreviewIdx >= 0 && nyStoryPreviewIdx < NY_STORY_TIMELINE.length && hasFeatureScope('nyCapsuleStory')) {
+            var st = NY_STORY_TIMELINE[nyStoryPreviewIdx];
+            return new Date(st.y, st.m, st.d, 12, 0, 0);
+        }
+        return new Date();
+    }
+
+    function getNyStoryChapter(d) {
+        var m = d.getMonth(), day = d.getDate();
+        if (m === 11) {
+            if (day < 27) return 0;
+            if (day <= 28) return 1; // Путник у фонаря + подарок
+            if (day <= 30) return 2; // Олени с санями слева от фонаря
+            return 3;                // 31 дек — Канун чуда
+        }
+        if (m === 0) {
+            if (day <= 2) return 4;  // 1–2 янв — Руки вверх, лёгкий прыжок + дзен-салют
+            if (day <= 5) return 5;  // 3–5 янв — Очаг тишины с искорками
+            if (day <= 7) return 6;  // 6–7 янв — Рождественская звезда
+            if (day <= 14) return 7; // 8–14 янв — Полёт упряжки в звёздное небо
+        }
+        return 0; // 15 янв и далее — история полностью отключена
+    }
+
+    function findClosestTimelineIndex(d) {
+        var ch = getNyStoryChapter(d);
+        if (ch >= 1 && ch <= 7) return ch - 1;
+        var m = d.getMonth();
+        if (m === 0 || m === 1) return 7;
+        return 8;
+    }
+
+    function buildNyHeroSvg(heroMode, joyful) {
+        if (heroMode === 'master') {
+            if (joyful) {
+                return '<g class="ny-story-hero-joy">' +
+                    '<circle cx="90" cy="43" r="6.2" fill="rgba(253,172,59,0.16)"/>' +
+                    '<path d="M 86.2 53.5 L 87.6 44.5 Q 90 43.4 92.4 44.5 L 93.8 53.5 Z" fill="rgba(253,172,59,0.26)" stroke="#ffe3a1" stroke-width="0.65" stroke-linejoin="round"/>' +
+                    '<circle cx="90" cy="41.4" r="2.15" fill="#171d42" stroke="#ffe7a8" stroke-width="0.68"/>' +
+                    '<path d="M 87.7 45.2 Q 84.8 42.2 84.2 39.2" fill="none" stroke="#ffe7a8" stroke-width="0.72" stroke-linecap="round"/>' +
+                    '<path d="M 92.3 45.2 Q 95.2 42.2 95.8 39.2" fill="none" stroke="#ffe7a8" stroke-width="0.72" stroke-linecap="round"/>' +
+                    '<circle cx="84.1" cy="39.0" r="0.65" fill="#fff7db"/>' +
+                    '<circle cx="95.9" cy="39.0" r="0.65" fill="#fff7db"/>' +
+                    '<circle cx="90" cy="47.2" r="0.95" fill="#fff7db"/>' +
+                '</g>';
+            }
+            return '<g class="ny-story-hero-calm">' +
+                '<circle cx="90" cy="44.2" r="5.6" fill="rgba(253,172,59,0.14)"/>' +
+                '<path d="M 85.8 53.5 C 86.3 48.2 87.5 45.0 90 44.8 C 92.5 45.0 93.7 48.2 94.2 53.5 Z" fill="rgba(253,172,59,0.22)" stroke="#ffe2a3" stroke-width="0.65" stroke-linejoin="round"/>' +
+                '<circle cx="90" cy="42.1" r="2.1" fill="#171d42" stroke="#ffe7a8" stroke-width="0.65"/>' +
+                '<path d="M 87.6 47.6 Q 90 49.2 92.4 47.6" fill="none" stroke="#ffe7a8" stroke-width="0.6" stroke-linecap="round"/>' +
+                '<circle cx="90" cy="47.4" r="0.88" fill="#fff7db"/>' +
+            '</g>';
+        }
+
+        // Санта-Путник (благородный тёплый терракотово-золотой дзен-силуэт)
+        if (joyful) {
+            return '<g class="ny-story-hero-joy">' +
+                '<ellipse cx="90" cy="53.6" rx="4.6" ry="0.8" fill="rgba(253,172,59,0.22)"/>' +
+                '<path d="M 85.6 53.2 L 87.2 44.6 Q 90 43.8 92.8 44.6 L 94.4 53.2 Z" fill="rgba(204,84,58,0.78)" stroke="#fdac3b" stroke-width="0.62" stroke-linejoin="round"/>' +
+                '<line x1="86.0" y1="52.9" x2="94.0" y2="52.9" stroke="#fff3d1" stroke-width="1.05" stroke-linecap="round"/>' +
+                '<path d="M 87.3 45.2 Q 84.3 42.2 83.8 39.2" fill="none" stroke="#fdac3b" stroke-width="0.85" stroke-linecap="round"/>' +
+                '<path d="M 92.7 45.2 Q 95.7 42.2 96.2 39.2" fill="none" stroke="#fdac3b" stroke-width="0.85" stroke-linecap="round"/>' +
+                '<circle cx="83.7" cy="39.0" r="0.82" fill="#fff6db"/>' +
+                '<circle cx="96.3" cy="39.0" r="0.82" fill="#fff6db"/>' +
+                '<circle cx="90" cy="41.8" r="2.15" fill="#ffe4bc"/>' +
+                '<path d="M 87.8 42.3 Q 90 46.2 92.2 42.3 Z" fill="#fff8e8"/>' +
+                '<path d="M 87.5 40.8 Q 90.2 36.5 93.8 38.6 Q 91.5 39.6 92.4 40.8 Z" fill="rgba(204,84,58,0.9)" stroke="#fdac3b" stroke-width="0.48"/>' +
+                '<circle cx="94.1" cy="38.7" r="0.85" fill="#fff9eb"/>' +
+            '</g>';
+        }
+        return '<g class="ny-story-hero-calm">' +
+            '<ellipse cx="90" cy="53.6" rx="4.6" ry="0.8" fill="rgba(253,172,59,0.2)"/>' +
+            '<path d="M 85.5 53.2 L 87.3 44.8 Q 90 44.0 92.7 44.8 L 94.5 53.2 Z" fill="rgba(204,84,58,0.75)" stroke="#fdac3b" stroke-width="0.62" stroke-linejoin="round"/>' +
+            '<line x1="85.9" y1="52.9" x2="94.1" y2="52.9" stroke="#fff3d1" stroke-width="1.05" stroke-linecap="round"/>' +
+            '<path d="M 87.4 46.0 Q 85.2 47.2 84.8 48.3" fill="none" stroke="#fdac3b" stroke-width="0.78" stroke-linecap="round"/>' +
+            '<circle cx="84.7" cy="48.4" r="0.72" fill="#fff6db"/>' +
+            '<circle cx="90" cy="42.0" r="2.1" fill="#ffe4bc"/>' +
+            '<path d="M 87.8 42.5 Q 90 46.3 92.2 42.5 Z" fill="#fff8e8"/>' +
+            '<path d="M 87.5 41.0 Q 90.2 36.7 93.8 38.8 Q 91.5 39.8 92.4 41.0 Z" fill="rgba(204,84,58,0.88)" stroke="#fdac3b" stroke-width="0.48"/>' +
+            '<circle cx="94.1" cy="38.9" r="0.85" fill="#fff9eb"/>' +
+        '</g>';
+    }
+
+    function buildNyReindeerSleighSvg(glowBag, flyingHome) {
+        var groupCls = flyingHome ? ' class="ny-story-sky-flight"' : '';
+        var bagGlow = glowBag
+            ? '<circle cx="22.5" cy="47.2" r="3.8" fill="rgba(253,172,59,0.28)"/><circle cx="22.5" cy="47.4" r="1.9" fill="#ffe49e" opacity="0.92"/>'
+            : '<circle cx="22.4" cy="48.0" r="1.7" fill="rgba(253,172,59,0.48)" stroke="#ffe2a3" stroke-width="0.45"/>';
+        var skyTrail = flyingHome
+            ? '<path d="M 4 55 Q 14 54.5 24 52.8" fill="none" stroke="rgba(255,231,168,0.45)" stroke-width="0.6" stroke-dasharray="1.3 1.5" stroke-linecap="round"/>' +
+              '<circle cx="8" cy="54.8" r="0.65" fill="#fff6d6" opacity="0.75"/><circle cx="13" cy="54.2" r="0.5" fill="#fdac3b" opacity="0.7"/>'
+            : '<path d="M 11 53.7 Q 34 52.9 58 53.7" fill="none" stroke="rgba(225,240,255,0.34)" stroke-width="0.7" stroke-linecap="round"/>';
+
+        var deer1 =
+            '<g transform="translate(34, 44.2)">' +
+                '<path d="M 0.8 5.2 L 5.6 5.2 L 6.7 3.0 L 7.6 3.3 L 6.6 5.8 L 6.4 9.2 M 1.5 5.6 L 1.1 9.2 M 2.7 5.7 L 2.9 9.2 M 5.2 5.8 L 4.9 9.2" fill="none" stroke="#e8b254" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<ellipse cx="3.6" cy="5.2" rx="2.7" ry="1.25" fill="rgba(253,172,59,0.3)" stroke="#e8b254" stroke-width="0.55"/>' +
+                '<ellipse cx="7.4" cy="2.9" rx="1.15" ry="0.72" fill="#e8b254"/>' +
+                '<path d="M 6.9 2.3 L 6.2 0.4 M 6.5 1.2 L 5.5 0.9 M 7.3 2.2 L 7.6 0.5" fill="none" stroke="#ffe5a8" stroke-width="0.5" stroke-linecap="round"/>' +
+            '</g>';
+
+        var deer2 =
+            '<g class="ny-story-deer-lead">' +
+                '<g transform="translate(46.5, 43.8)">' +
+                    '<path d="M 0.8 5.4 L 5.8 5.4 L 7.0 2.9 L 7.9 3.2 L 6.8 5.9 L 6.6 9.5 M 1.5 5.8 L 1.1 9.5 M 2.8 5.9 L 3.0 9.5 M 5.4 5.9 L 5.0 9.5" fill="none" stroke="#f4c163" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round"/>' +
+                    '<ellipse cx="3.7" cy="5.4" rx="2.85" ry="1.3" fill="rgba(253,172,59,0.36)" stroke="#f4c163" stroke-width="0.58"/>' +
+                    '<ellipse cx="7.7" cy="2.8" rx="1.2" ry="0.75" fill="#f4c163"/>' +
+                    '<circle cx="8.95" cy="2.85" r="0.58" fill="#fff3c4"/>' +
+                    '<path d="M 7.1 2.2 L 6.3 0.1 M 6.6 1.0 L 5.5 0.7 M 7.5 2.1 L 7.9 0.2 M 7.7 1.1 L 8.5 0.8" fill="none" stroke="#ffeab8" stroke-width="0.52" stroke-linecap="round"/>' +
+                '</g>' +
+            '</g>';
+
+        var sleigh =
+            '<path d="M 14.5 53.3 L 27.5 53.3 Q 30.2 53.3 30.8 50.9" fill="none" stroke="#d99d3b" stroke-width="0.72" stroke-linecap="round"/>' +
+            '<line x1="18.2" y1="51.4" x2="18.2" y2="53.2" stroke="#d99d3b" stroke-width="0.6"/>' +
+            '<line x1="25.2" y1="51.4" x2="25.2" y2="53.2" stroke="#d99d3b" stroke-width="0.6"/>' +
+            bagGlow +
+            '<path d="M 15.8 48.2 Q 16.5 51.4 20.0 51.4 L 26.5 51.4 Q 28.4 51.4 29.2 49.0 L 24.8 49.4 Q 20.5 49.8 18.2 47.5 Z" fill="rgba(253,172,59,0.24)" stroke="#f0b857" stroke-width="0.65" stroke-linejoin="round"/>' +
+            '<path d="M 28.8 49.6 Q 35 49.8 49 48.8" fill="none" stroke="rgba(255,230,168,0.42)" stroke-width="0.45" stroke-dasharray="1.2 1.1"/>';
+
+        return '<g' + groupCls + '>' + skyTrail + sleigh + deer1 + deer2 + '</g>';
+    }
+
+    function buildNyFireworkUnit(cx, cy, cls, rMain) {
+        var rays = '';
+        for (var a = 0; a < 8; a++) {
+            var rad = (a * Math.PI) / 4;
+            var r1 = rMain * 0.32;
+            var r2 = (a % 2 === 0) ? rMain : rMain * 0.76;
+            var x1 = (cx + Math.cos(rad) * r1).toFixed(1);
+            var y1 = (cy + Math.sin(rad) * r1).toFixed(1);
+            var x2 = (cx + Math.cos(rad) * r2).toFixed(1);
+            var y2 = (cy + Math.sin(rad) * r2).toFixed(1);
+            var col = (a % 2 === 0) ? '#fff0c2' : '#fdac3b';
+            rays += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="0.76" stroke-linecap="round"/>';
+            if (a % 2 === 0) {
+                var xd = (cx + Math.cos(rad) * (rMain * 1.18)).toFixed(1);
+                var yd = (cy + Math.sin(rad) * (rMain * 1.18)).toFixed(1);
+                rays += '<circle cx="' + xd + '" cy="' + yd + '" r="0.68" fill="#fffaf0"/>';
+            }
+        }
+        return '<g class="ny-fw-burst ' + cls + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + (rMain * 0.62).toFixed(1) + '" fill="rgba(253,172,59,0.18)"/>' + rays + '</g>';
+    }
+
+    function renderNyCapsuleStory(customDate) {
+        var anchor = document.getElementById('bottomCapsuleAnchor');
+        if (!anchor) return;
+        var existing = document.getElementById('nyCapsuleStory');
+
+        var allowed = hasFeatureScope('nyCapsuleStory');
+        var heroMode = getNyStoryHeroMode();
+        var d = getNyStoryEffectiveDate(customDate);
+        var chapter = getNyStoryChapter(d);
+
+        if (!allowed || heroMode === 'off' || chapter === 0) {
+            if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+            return;
+        }
+
+        if (!existing) {
+            existing = document.createElement('div');
+            existing.id = 'nyCapsuleStory';
+            existing.className = 'ny-capsule-story';
+            existing.setAttribute('aria-hidden', 'true');
+            anchor.appendChild(existing);
+        }
+
+        var isJoyful = (chapter === 4) || nyStoryFinaleActive;
+        existing.classList.toggle('is-celebrating', isJoyful);
+
+        var parts = [];
+        // Мягкая снежная кромка между фонариком и ёлочкой
+        parts.push('<path d="M 70 53.7 Q 90 52.8 110 53.7" fill="none" stroke="rgba(225,240,255,0.42)" stroke-width="0.75" stroke-linecap="round"/>');
+
+        // Маленький золотой подарок у ёлочки (с 27 дек по 7 янв)
+        if (chapter >= 1 && chapter <= 6) {
+            parts.push(
+                '<g transform="translate(103.5, 49.4)">' +
+                    '<rect x="0" y="0.8" width="4.4" height="3.5" rx="0.55" fill="rgba(253,172,59,0.28)" stroke="#f0b857" stroke-width="0.55"/>' +
+                    '<line x1="2.2" y1="0.8" x2="2.2" y2="4.3" stroke="#fff2c9" stroke-width="0.5"/>' +
+                    '<path d="M 1.1 0.8 Q 2.2 -0.3 3.3 0.8" fill="none" stroke="#fff2c9" stroke-width="0.5"/>' +
+                '</g>'
+            );
+        }
+
+        // Олени с санями: со 2-й главы (29 дек), а в 7-й главе (8–14 янв) взлетают в звёздное небо
+        if (chapter >= 2) {
+            parts.push(buildNyReindeerSleighSvg(chapter === 3 || isJoyful, chapter === 7));
+        }
+
+        // Канун чуда (31 дек): тонкая золотая звёздная дуга ожидания
+        if (chapter === 3 && !isJoyful) {
+            parts.push(
+                '<path d="M 52 29 Q 90 17 124 27" fill="none" stroke="rgba(255,231,168,0.32)" stroke-width="0.5" stroke-dasharray="1.1 2.2" stroke-linecap="round"/>' +
+                '<circle cx="72" cy="22" r="0.75" fill="#fff6d6" opacity="0.85"/>' +
+                '<circle cx="90" cy="19.5" r="0.95" fill="#ffe49e" opacity="0.95"/>' +
+                '<circle cx="107" cy="22.5" r="0.7" fill="#fff6d6" opacity="0.8"/>'
+            );
+        }
+
+        // Тёплый очаг тишины (3–5 янв, глава 5)
+        if (chapter === 5) {
+            parts.push(
+                '<g transform="translate(77.5, 49.8)">' +
+                    '<circle cx="2.5" cy="2.0" r="3.6" fill="rgba(253,172,59,0.2)"/>' +
+                    '<line x1="0.4" y1="3.7" x2="4.6" y2="2.7" stroke="#b57c2c" stroke-width="0.65" stroke-linecap="round"/>' +
+                    '<line x1="0.6" y1="2.7" x2="4.4" y2="3.7" stroke="#99651f" stroke-width="0.65" stroke-linecap="round"/>' +
+                    '<path d="M 2.5 0.1 C 1.3 1.4 1.4 2.8 2.5 3.1 C 3.6 2.8 3.7 1.4 2.5 0.1 Z" fill="#ffd984"/>' +
+                    '<circle class="ny-story-fire-ember" cx="2.3" cy="-0.4" r="0.48" fill="#fff6d6"/>' +
+                    '<circle class="ny-story-fire-ember e2" cx="3.2" cy="-0.8" r="0.42" fill="#fdac3b"/>' +
+                    '<circle class="ny-story-fire-ember e3" cx="1.7" cy="-1.0" r="0.38" fill="#ffe9b3"/>' +
+                '</g>'
+            );
+        }
+
+        // Рождественская Вифлеемская звезда (6–7 янв, глава 6)
+        if (chapter === 6) {
+            parts.push(
+                '<g class="ny-story-star-pulse">' +
+                    '<circle cx="90" cy="11" r="7.5" fill="rgba(255,236,184,0.16)"/>' +
+                    '<circle cx="90" cy="11" r="3.6" fill="rgba(253,172,59,0.28)"/>' +
+                    '<path d="M 90 3.2 L 91.1 9.5 L 97.2 11 L 91.1 12.5 L 90 18.8 L 88.9 12.5 L 82.8 11 L 88.9 9.5 Z" fill="#fff6dc"/>' +
+                    '<line x1="86.5" y1="7.5" x2="93.5" y2="14.5" stroke="#ffe2a3" stroke-width="0.55" stroke-linecap="round"/>' +
+                    '<line x1="93.5" y1="7.5" x2="86.5" y2="14.5" stroke="#ffe2a3" stroke-width="0.55" stroke-linecap="round"/>' +
+                '</g>'
+            );
+        }
+
+        // Герой (в главах 1–6 стоит на полянке между фонарём и ёлкой; в главе 7 при обычном дне уже улетел в санях, но на финале практики радуется!)
+        if (chapter <= 6 || isJoyful) {
+            parts.push(buildNyHeroSvg(heroMode, isJoyful));
+        }
+
+        // Новогодний дзен-салют позади капсулы (1–2 января ИЛИ 12 секунд после завершения любой практики!)
+        if (isJoyful) {
+            parts.push(buildNyFireworkUnit(54, 18, 'ny-fw-b1', 8.2));
+            parts.push(buildNyFireworkUnit(90, 10, 'ny-fw-b2', 9.6));
+            parts.push(buildNyFireworkUnit(126, 17, 'ny-fw-b3', 8.0));
+        }
+
+        existing.innerHTML = '<svg viewBox="0 0 184 58">' + parts.join('') + '</svg>';
+    }
+
+    function stopNyStoryPracticeFinale(skipRender) {
+        if (nyStoryFinaleTimer) {
+            clearTimeout(nyStoryFinaleTimer);
+            nyStoryFinaleTimer = null;
+        }
+        if (nyStoryFinaleActive) {
+            nyStoryFinaleActive = false;
+            if (!skipRender) renderNyCapsuleStory();
+        }
+    }
+
+    function triggerNyStoryPracticeFinale() {
+        if (!hasFeatureScope('nyCapsuleStory')) return;
+        if (getNyStoryHeroMode() === 'off') return;
+        var effDate = getNyStoryEffectiveDate();
+        if (getNyStoryChapter(effDate) === 0) return;
+
+        if (nyStoryFinaleTimer) clearTimeout(nyStoryFinaleTimer);
+        nyStoryFinaleActive = true;
+        renderNyCapsuleStory(effDate);
+        renderNyStoryDial();
+        nyStoryFinaleTimer = setTimeout(function() {
+            nyStoryFinaleActive = false;
+            nyStoryFinaleTimer = null;
+            renderNyCapsuleStory();
+            renderNyStoryDial();
+        }, 12000);
+    }
+
+    function setNyStoryPreviewStep(idx) {
+        if (!hasFeatureScope('nyCapsuleStory')) return;
+        stopNyStoryPracticeFinale(true);
+        if (idx < 0 || idx >= NY_STORY_TIMELINE.length) {
+            nyStoryPreviewIdx = -1;
+            playNewYearIntro();
+            return;
+        }
+        nyStoryPreviewIdx = idx;
+        var st = NY_STORY_TIMELINE[idx];
+        playNewYearIntro(new Date(st.y, st.m, st.d, 12, 0, 0));
+    }
+
+    function shiftNyStoryPreviewStep(delta) {
+        var cur = (nyStoryPreviewIdx >= 0) ? nyStoryPreviewIdx : findClosestTimelineIndex(new Date());
+        var next = Math.max(0, Math.min(NY_STORY_TIMELINE.length - 1, cur + delta));
+        setNyStoryPreviewStep(next);
+    }
+
+    function cycleNyStoryHeroMode() {
+        var cur = getNyStoryHeroMode();
+        var next = (cur === 'santa') ? 'master' : ((cur === 'master') ? 'off' : 'santa');
+        try { localStorage.setItem(NY_STORY_HERO_KEY, next); } catch(e) {}
+        renderNyCapsuleStory();
+        renderNyStoryDial();
+    }
+
+    function toggleNyStoryDialCollapsed(collapsed) {
+        try {
+            localStorage.setItem(NY_STORY_DIAL_COLLAPSED_KEY, collapsed ? '1' : '0');
+        } catch(e) {}
+        renderNyStoryDial();
+    }
+
+    function renderNyStoryDial() {
+        var existing = document.getElementById('nyStoryDial');
+        if (!hasFeatureScope('nyCapsuleStory')) {
+            if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+            return;
+        }
+
+        var isCollapsed = false;
+        try { isCollapsed = localStorage.getItem(NY_STORY_DIAL_COLLAPSED_KEY) === '1'; } catch(e) {}
+
+        if (!existing) {
+            existing = document.createElement('div');
+            existing.id = 'nyStoryDial';
+            document.body.appendChild(existing);
+        }
+
+        existing.className = 'ny-story-dial-wrap' + (isCollapsed ? ' is-collapsed' : '');
+
+        if (isCollapsed) {
+            var badgeTag = (nyStoryPreviewIdx >= 0) ? NY_STORY_TIMELINE[nyStoryPreviewIdx].tag : 'Авто';
+            existing.innerHTML =
+                '<button type="button" class="ny-dial-mini-pill" onclick="toggleNyStoryDialCollapsed(false)" title="Открыть крутилку новогодней истории (MP-001)">' +
+                    '<span>✨ ' + badgeTag + '</span>' +
+                '</button>';
+            return;
+        }
+
+        var activeIdx = (nyStoryPreviewIdx >= 0) ? nyStoryPreviewIdx : findClosestTimelineIndex(new Date());
+        var item = NY_STORY_TIMELINE[activeIdx];
+        var labelPrefix = (nyStoryPreviewIdx === -1) ? 'Авто · ' : '';
+        var heroMode = getNyStoryHeroMode();
+        var heroLabel = (heroMode === 'santa') ? '🎅 Санта' : ((heroMode === 'master') ? '🧘 Мастер' : '🚫 Скрыто');
+
+        existing.innerHTML =
+            '<div class="ny-dial-top">' +
+                '<button type="button" class="ny-dial-step-btn" onclick="shiftNyStoryPreviewStep(-1)" aria-label="Предыдущая дата">◀</button>' +
+                '<div class="ny-dial-label">' + labelPrefix + item.title + '</div>' +
+                '<button type="button" class="ny-dial-step-btn" onclick="shiftNyStoryPreviewStep(1)" aria-label="Следующая дата">▶</button>' +
+            '</div>' +
+            '<input type="range" class="ny-dial-slider" min="0" max="' + (NY_STORY_TIMELINE.length - 1) + '" step="1" value="' + activeIdx + '" oninput="setNyStoryPreviewStep(parseInt(this.value,10))" aria-label="Крутилка дат зимней истории">' +
+            '<div class="ny-dial-actions">' +
+                '<button type="button" class="ny-dial-chip is-active" onclick="cycleNyStoryHeroMode()">' + heroLabel + '</button>' +
+                '<button type="button" class="ny-dial-chip' + (nyStoryFinaleActive ? ' is-active' : '') + '" onclick="triggerNyStoryPracticeFinale()">🎆 Финал</button>' +
+                '<button type="button" class="ny-dial-chip' + (nyStoryPreviewIdx === -1 ? ' is-active' : '') + '" onclick="setNyStoryPreviewStep(-1)">Авто-дата</button>' +
+                '<button type="button" class="ny-dial-chip" onclick="toggleNyStoryDialCollapsed(true)" title="Свернуть пульт в мини-кнопку">▾</button>' +
+            '</div>';
+    }
+    /* === NY-CAPSULE-STORY:END === */
+
+    function playNewYearIntro(customDate) {
+        var effDate = (typeof getNyStoryEffectiveDate === 'function') ? getNyStoryEffectiveDate(customDate) : (customDate || new Date());
+        renderPranaGarland(effDate);
+        renderMiniFirTree(effDate);
+        renderWinterLanterns(effDate);
+        if (typeof renderNyCapsuleStory === 'function') renderNyCapsuleStory(effDate);
+        if (typeof renderNyStoryDial === 'function') renderNyStoryDial();
     }
 
     function selectVariant(v) {
@@ -3256,8 +3895,8 @@
     }
 
     /* =====================================================
-       PIPELINE DEFINITION (STRICT MAKS SCORE 16-11-2026)
-       Уджайи убран. Замки фикс 25 сек. После всех замков сигнал колокола.
+       PIPELINE DEFINITION (STRICT MAKS SCORE 18-12-2026)
+       Уджайи убран. Замки фикс 30 сек. После всех замков сигнал колокола.
        Вариант 1: Анулом -> Отдых -> Бхастрика -> Отдых -> Капалабхати -> Замки (финал).
        Вариант 2: Бхастрика -> Отдых -> Капалабхати -> Замки (сигнал) -> Анулом (финал).
        ===================================================== */
@@ -3341,14 +3980,14 @@
                 }
             }
 
-            // 4. ЗАМКИ (ФИКС 25 СЕК / ЦИКЛ, БЕЗ СИГНАЛА В КОНЦЕ — по запросу Сергея)
+            // 4. ЗАМКИ (ФИКС 30 СЕК / ЦИКЛ, БЕЗ СИГНАЛА В КОНЦЕ — по запросу Макса и Сергея)
             list.push({
                 id: 'zamki', mainIndex: 3,
                 title: 'ЗАМКИ',
-                sub: 'ПОДХОД 1 ИЗ ' + zReps + ' • 25 С',
-                duration: zReps * 25,
+                sub: 'ПОДХОД 1 ИЗ ' + zReps + ' • 30 С',
+                duration: zReps * 30,
                 reps: zReps,
-                cycleSec: 25,
+                cycleSec: 30,
                 hasTick: true,
                 bellAtEnd: false,
                 isRest: false,
@@ -3407,14 +4046,14 @@
                 }
             }
 
-            // 3. ЗАМКИ (ФИКС 25 СЕК / ЦИКЛ, БЕЗ СИГНАЛА В КОНЦЕ — по запросу Сергея)
+            // 3. ЗАМКИ (ФИКС 30 СЕК / ЦИКЛ, БЕЗ СИГНАЛА В КОНЦЕ — по запросу Макса и Сергея)
             list.push({
                 id: 'zamki', mainIndex: 2,
                 title: 'ЗАМКИ',
-                sub: 'ПОДХОД 1 ИЗ ' + zReps + ' • 25 С',
-                duration: zReps * 25,
+                sub: 'ПОДХОД 1 ИЗ ' + zReps + ' • 30 С',
+                duration: zReps * 30,
                 reps: zReps,
-                cycleSec: 25,
+                cycleSec: 30,
                 hasTick: true,
                 bellAtEnd: false,
                 isRest: false,
@@ -4122,6 +4761,7 @@
         if (isRunning) return;
         isRunning = true;
         resetAudioWatchdog();
+        if (typeof stopNyStoryPracticeFinale === 'function') stopNyStoryPracticeFinale(false);
         document.body.classList.add('is-running');
         document.body.classList.remove('is-paused', 'is-completed');
         stageEndTime = Date.now() + (stageSecRemaining * 1000);
@@ -4229,6 +4869,7 @@
         els.startBtn.textContent = 'ЗАНОВО';
         els.startBtn.classList.remove('paused');
         currentStageIdx = 0;
+        if (typeof triggerNyStoryPracticeFinale === 'function') triggerNyStoryPracticeFinale();
 
         if (finishGongTimer) clearTimeout(finishGongTimer);
         if (delayedGong) {
@@ -4249,6 +4890,7 @@
             finishGongTimer = null;
         }
         pauseTimer();
+        if (typeof stopNyStoryPracticeFinale === 'function') stopNyStoryPracticeFinale(false);
         resetActiveSessionSeconds();
         cancelStillnessTimer();
         document.body.classList.remove('is-running', 'is-paused', 'is-completed');
@@ -4343,8 +4985,8 @@
         setValText('val_zamkiReps', s.zamkiReps);
         setValText('val_anulomTime', formatMMSS(s.anulomTime));
 
-        var zSec = s.zamkiReps * 25;
-        setValText('note_zamkiTotal', 'Общее время: ' + formatMMSS(zSec) + ' (' + s.zamkiReps + ' × 25 с)');
+        var zSec = s.zamkiReps * 30;
+        setValText('note_zamkiTotal', 'Общее время: ' + formatMMSS(zSec) + ' (' + s.zamkiReps + ' × 30 с)');
     }
 
     function formatMMSS(s) {
@@ -4488,9 +5130,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.33)
-    var CURRENT_APP_VERSION = '2.0.33';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.33';
+    // PWA Version Tracking & Safe Cache Management (v2.0.34)
+    var CURRENT_APP_VERSION = '2.0.34';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.34';
 
     function checkPwaVersionMigration() {
         try {
@@ -4500,9 +5142,10 @@
             localStorage.removeItem('prana_ny_showcase_mp001_v4');
             var lastVer = localStorage.getItem('mb_prana_app_version');
             if (lastVer !== CURRENT_APP_VERSION) {
+                if (!lastVer || lastVer < '2.0.33') {
+                    localStorage.removeItem('prana_cloud_total_synced');
+                }
                 localStorage.setItem('mb_prana_app_version', CURRENT_APP_VERSION);
-                // Однократно освежаем имя профиля из таблицы и автоматически выводим со старых сменённых ПИН-кодов
-                localStorage.removeItem('prana_cloud_total_synced');
                 if ('caches' in window) {
                     caches.keys().then(function(keys) {
                         keys.forEach(function(k) {
@@ -4522,7 +5165,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.33...');
+        showToast('Обновление PWA v2.0.34...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -4548,7 +5191,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.33)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.34)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -4559,14 +5202,14 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.33').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.34').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
 
     // Prevent iOS document rubber-banding and status bar hairline separator
     document.addEventListener('touchmove', function(e) {
-        if (!e.target.closest('.modal-scroll')) {
+        if (!e.target.closest('.modal-scroll, .ny-story-dial-wrap')) {
             e.preventDefault();
         }
     }, { passive: false });
