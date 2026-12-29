@@ -350,7 +350,7 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
-            padding-bottom: max(20px, calc(env(safe-area-inset-bottom, 12px) + 10px));
+            padding-bottom: max(25px, calc(env(safe-area-inset-bottom, 12px) + 12px));
             flex-shrink: 0;
         }
 
@@ -1914,6 +1914,63 @@
         @media (prefers-reduced-motion: reduce) {
             .ny-capsule-story, .ny-capsule-story * { animation: none !important; }
         }
+
+        /* Мелкая подпись и микро-кнопка «скрыть» строго под капсулой (только для MP-001..MP-005) */
+        .ny-mood-footnote {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            z-index: 4;
+            opacity: 0.82;
+            transition: opacity 0.45s ease;
+        }
+        .ny-mood-footnote-text {
+            font-size: 0.46rem;
+            font-weight: 500;
+            letter-spacing: 0.025em;
+            color: rgba(178, 190, 224, 0.46);
+            pointer-events: none;
+        }
+        .ny-mood-hide-btn {
+            position: relative;
+            background: rgba(253, 172, 59, 0.04);
+            border: 1px solid rgba(253, 172, 59, 0.18);
+            border-radius: 5px;
+            padding: 1px 4.5px;
+            font-family: inherit;
+            font-size: 0.44rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: rgba(253, 172, 59, 0.56);
+            cursor: pointer;
+            line-height: 1.25;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .ny-mood-hide-btn::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            bottom: -10px;
+            left: -4px;
+            right: -10px;
+        }
+        .ny-mood-hide-btn:active {
+            color: var(--gold);
+            border-color: rgba(253, 172, 59, 0.48);
+            background: rgba(253, 172, 59, 0.12);
+        }
+        body.is-running .ny-mood-footnote,
+        body.is-paused .ny-mood-footnote,
+        body.zen-aura-on.is-stillness .ny-mood-footnote {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
         /* === NY-CAPSULE-STORY:END === */
 
         .app-splash {
@@ -2142,7 +2199,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.36 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.37 ↻</div>
                 </div>
             </div>
         </div>
@@ -2440,24 +2497,41 @@
     }
 
     // ЕДИНЫЙ ЧИСТЫЙ ПУЛЬТ ВИДИМОСТИ ФИЧ (БЕЗ РАЗРОЗНЕННЫХ ФЛАГОВ):
-    // 'architect' -> только MP-001 | 'masters' -> MP-001 и MP-002 | 'all' -> все ученики | 'none' -> выкл
+    // 'architect' -> только MP-001 | 'masters' -> MP-001..MP-002 | 'inner5' -> только MP-001..MP-005 | 'all' -> все | 'none' -> выкл
+    var NY_ALLOWED_IDS = { 'MP-001': true, 'MP-002': true, 'MP-003': true, 'MP-004': true, 'MP-005': true };
+    var NY_MOOD_HIDDEN_PREFIX = 'prana_ny_mood_hidden_';
+
     var FEATURE_SCOPES = {
-        nyBaseDecor: 'all',        // Гирлянда под PRANA и растущая ёлочка на счётчике (1 дек – 14 янв; с 15 янв выкл)
-        nyCapsuleStory: 'all',     // Новогодняя дзен-история с Сантой и оленями + финал практики (27 дек – 14 янв; с 15 янв выкл)
-        winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (18 / 21 / 22 дек – 16 янв; с 17 янв всё выкл)
+        nyBaseDecor: 'inner5',     // Гирлянда под PRANA и ёлочка на счётчике (строго MP-001..MP-005; 1 дек – 14 янв)
+        nyCapsuleStory: 'inner5',  // Новогодняя дзен-история с Сантой и оленями + финал практики (строго MP-001..MP-005; 27 дек – 14 янв)
+        winterLanterns: 'inner5',  // 3 тёплых зимних фонарика по датам (строго MP-001..MP-005; 18 / 21 / 22 дек – 16 янв)
         studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
-        nyStoryDial: 'none'        // Тестовая крутилка дат (выкл в боевом релизе — чистый экран у всех)
+        nyStoryDial: 'none'        // Тестовая крутилка дат (выкл в боевом релизе)
     };
+
+    function isNyMoodPermanentlyHidden(candidateId) {
+        try {
+            var id = String(candidateId || '').toUpperCase().trim();
+            if (!id) id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim();
+            if (!id) return false;
+            return localStorage.getItem(NY_MOOD_HIDDEN_PREFIX + id) === '1';
+        } catch(e) {
+            return false;
+        }
+    }
 
     function hasFeatureScope(featureKey, candidateId) {
         var scope = FEATURE_SCOPES[featureKey] || 'none';
-        if (scope === 'all') return true;
+        var isHolidayFeature = (featureKey === 'nyBaseDecor' || featureKey === 'nyCapsuleStory' || featureKey === 'winterLanterns' || featureKey === 'nyStoryDial');
         var id = String(candidateId || '').toUpperCase().trim();
         if (!id) {
             try { id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim(); } catch(e) {}
         }
+        if (isHolidayFeature && isNyMoodPermanentlyHidden(id)) return false;
+        if (scope === 'all') return true;
         if (scope === 'architect') return id === 'MP-001';
         if (scope === 'masters') return id === 'MP-001' || id === 'MP-002';
+        if (scope === 'inner5') return Boolean(NY_ALLOWED_IDS[id]);
         return false;
     }
 
@@ -4025,6 +4099,44 @@
                 '<button type="button" class="ny-dial-chip" onclick="toggleNyStoryDialCollapsed(true)" title="Свернуть пульт в мини-кнопку">▾</button>' +
             '</div>';
     }
+    function isAnyNyDecorCurrentlyVisible(d) {
+        var dt = d || new Date();
+        return (hasFeatureScope('nyBaseDecor') && isNySeason(dt)) ||
+               (hasFeatureScope('nyCapsuleStory') && getNyStoryChapter(dt) > 0) ||
+               (hasFeatureScope('winterLanterns') && isWinterLanternDate(18, dt));
+    }
+
+    function dismissNyMoodForever(e) {
+        if (e) {
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopPropagation) e.stopPropagation();
+        }
+        try {
+            var id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim();
+            if (id) localStorage.setItem(NY_MOOD_HIDDEN_PREFIX + id, '1');
+        } catch(err) {}
+        if (typeof stopNyStoryPracticeFinale === 'function') stopNyStoryPracticeFinale(true);
+        playNewYearIntro();
+    }
+
+    function renderNyMoodFootnote(customDate) {
+        var anchor = document.getElementById('bottomCapsuleAnchor');
+        if (!anchor) return;
+        var existing = document.getElementById('nyMoodFootnote');
+        var effDate = customDate || new Date();
+        if (!isAnyNyDecorCurrentlyVisible(effDate)) {
+            if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+            return;
+        }
+        if (existing) return;
+        var wrap = document.createElement('div');
+        wrap.id = 'nyMoodFootnote';
+        wrap.className = 'ny-mood-footnote';
+        wrap.innerHTML =
+            '<span class="ny-mood-footnote-text">Новогоднее настроение видно только троим</span>' +
+            '<button type="button" class="ny-mood-hide-btn" onclick="dismissNyMoodForever(event)">скрыть</button>';
+        anchor.appendChild(wrap);
+    }
     /* === NY-CAPSULE-STORY:END === */
 
     function playNewYearIntro(customDate) {
@@ -4034,6 +4146,7 @@
         renderWinterLanterns(effDate);
         if (typeof renderNyCapsuleStory === 'function') renderNyCapsuleStory(effDate);
         if (typeof renderNyStoryDial === 'function') renderNyStoryDial();
+        if (typeof renderNyMoodFootnote === 'function') renderNyMoodFootnote(effDate);
     }
 
     function selectVariant(v) {
@@ -5355,9 +5468,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.36)
-    var CURRENT_APP_VERSION = '2.0.36';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.36';
+    // PWA Version Tracking & Safe Cache Management (v2.0.37)
+    var CURRENT_APP_VERSION = '2.0.37';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.37';
 
     function checkPwaVersionMigration() {
         try {
@@ -5392,7 +5505,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.36...');
+        showToast('Обновление PWA v2.0.37...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -5418,7 +5531,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.36)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.37)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -5429,7 +5542,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.36').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.37').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
