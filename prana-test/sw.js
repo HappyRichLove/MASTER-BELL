@@ -1,5 +1,5 @@
-/* Service Worker — MASTER PRANA v2.0.39 */
-var CACHE_NAME = 'master-prana-v2.0.39';
+/* Service Worker — MASTER PRANA v2.0.40 */
+var CACHE_NAME = 'master-prana-v2.0.40';
 var ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,9 @@ var ASSETS = [
   './icon-512.png',
   './fonts/montserrat-cyrillic.woff2',
   './fonts/montserrat-latin.woff2',
+  './audio/tick.wav',
+  './audio/bell.mp3',
+  './audio/gong.mp3',
   './img/ios-step1.jpeg',
   './img/ios-step2.jpeg',
   './img/ios-step3.jpeg',

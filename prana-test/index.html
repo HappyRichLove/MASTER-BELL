@@ -1222,6 +1222,76 @@
             text-shadow: 0 0 10px var(--gold-glow);
         }
 
+        /* === STUDIO-AUDIO-V1:BEGIN === */
+        .studio-volume-card {
+            margin-top: 8px;
+            padding: 10px 14px 11px;
+            gap: 9px;
+            background: linear-gradient(145deg, rgba(20, 24, 56, 0.96) 0%, rgba(16, 20, 46, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 240, 195, 0.10);
+        }
+        .studio-volume-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+        }
+        .studio-vol-val {
+            min-width: 54px;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+        .studio-vol-val.is-boosted {
+            color: #ffe7a8;
+            text-shadow: 0 0 10px rgba(253, 172, 59, 0.42);
+        }
+        .studio-step-btn-disabled {
+            opacity: 0.36;
+            pointer-events: none;
+        }
+        .studio-volume-test-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 3px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .studio-test-pill {
+            flex: 1;
+            height: 32px;
+            padding: 0 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.26);
+            color: rgba(255, 242, 208, 0.90);
+            font-family: "Montserrat", -apple-system, sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .studio-test-pill svg {
+            width: 12px;
+            height: 12px;
+            stroke: var(--gold);
+            flex-shrink: 0;
+        }
+        .studio-test-pill:active {
+            transform: scale(0.96);
+            background: rgba(212, 175, 55, 0.20);
+            border-color: var(--gold);
+            color: #ffffff;
+        }
+        /* === STUDIO-AUDIO-V1:END === */
+
         /* VARIANT SETTINGS MODAL CARD */
         .variant-modal-card {
             border-color: rgba(212, 175, 55, 0.35);
@@ -2290,6 +2360,28 @@
                     <div class="settings-total-value" id="settingsTotalVal">~27 МИНУТ</div>
                 </div>
 
+                <!-- === STUDIO-AUDIO-V1:BEGIN === -->
+                <!-- НАСТРОЙКА ГРОМКОСТИ (VLC PREAMP 100%..150% — СТРОГО ТЕСТ MP-001 И MP-002) -->
+                <div class="setting-card studio-volume-card" id="cardStudioVolume" style="display:none;">
+                    <div class="studio-volume-header">
+                        <div class="setting-card-title">ГРОМКОСТЬ ЗВУКА</div>
+                        <span class="max-exclusive-badge">✦ ТЕСТ МАСТЕРОВ</span>
+                    </div>
+                    <div class="stepper-row">
+                        <span class="stepper-label">Усиление (стандарт 100%):</span>
+                        <div class="stepper-ctrls">
+                            <button type="button" class="step-btn" id="btnStudioVolDown" onclick="changeStudioVolume(-10)" aria-label="Уменьшить громкость">−</button>
+                            <span class="step-value studio-vol-val" id="val_studioVolume">100%</span>
+                            <button type="button" class="step-btn" id="btnStudioVolUp" onclick="changeStudioVolume(10)" aria-label="Увеличить громкость">+</button>
+                        </div>
+                    </div>
+                    <div class="studio-volume-test-row">
+                        <button type="button" class="studio-test-pill" onclick="previewStudioSound('tick')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>Тест тика</span></button>
+                        <button type="button" class="studio-test-pill" onclick="previewStudioSound('bell')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Тест колокола</span></button>
+                    </div>
+                </div>
+                <!-- === STUDIO-AUDIO-V1:END === -->
+
                 <!-- STUDENT IDENTITY & QUIET LOGOUT ROW (ACTIVE FOR ALL STUDENTS) -->
                 <div class="settings-identity-row" id="settingsIdentityRow" style="display:none;">
                     <div class="settings-identity-pill">
@@ -2306,7 +2398,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.39 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.40 ↻</div>
                 </div>
             </div>
         </div>
@@ -2614,6 +2706,7 @@
         winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (включено всем; 18 / 21 / 22 дек – 16 янв)
         studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
         bhastrikaCycles: 'max_only',// Премиальный золотой блок кругов и отдыха Бхастрики (строго только у Макса MP-002)
+        studioAudioBoost: 'masters',// Студийные аудиофайлы + VLC-усилитель 100%..150% (строго тест Сергея MP-001 и Макса MP-002)
         nyStoryDial: 'none'        // Тестовая крутилка дат (выкл в боевом релизе)
     };
 
@@ -2637,7 +2730,16 @@
         if (isHolidayFeature && isNyMoodPermanentlyHidden(id)) return false;
         if (scope === 'all') return true;
         if (scope === 'architect') return id === 'MP-001';
-        if (scope === 'masters') return id === 'MP-001' || id === 'MP-002';
+        if (scope === 'masters') {
+            if (id === 'MP-001' || id === 'MP-002') return true;
+            if (featureKey === 'studioAudioBoost') {
+                try {
+                    var hnM = window.location && window.location.hostname;
+                    if ((hnM === 'localhost' || hnM === '127.0.0.1') && window.location.search.indexOf('preview_masters_audio=1') !== -1) return true;
+                } catch(e) {}
+            }
+            return false;
+        }
         if (scope === 'max_only') {
             if (id === 'MP-002') return true;
             try {
@@ -3193,6 +3295,8 @@
         localStorage.setItem('mb_user_name', data.name || (assignedId === 'MP-001' ? 'Сергей П (Архитектор)' : (assignedId === 'MP-002' ? 'Максим Б (Мастер)' : 'Ученик')));
         syncSettingsIdentityUI();
         if (typeof syncMaxBhastrikaUI === 'function') syncMaxBhastrikaUI();
+        if (typeof syncStudioVolumeUI === 'function') syncStudioVolumeUI();
+        if (typeof syncStudioAudioGraphMode === 'function') syncStudioAudioGraphMode();
         if (!isRunning && appInitialized) {
             pipeline = buildPipeline();
             updateBottomTotalLabel();
@@ -3209,6 +3313,8 @@
         } catch(e) {}
         syncSettingsIdentityUI();
         if (typeof syncMaxBhastrikaUI === 'function') syncMaxBhastrikaUI();
+        if (typeof syncStudioVolumeUI === 'function') syncStudioVolumeUI();
+        if (typeof syncStudioAudioGraphMode === 'function') syncStudioAudioGraphMode();
         if (!isRunning && appInitialized) {
             pipeline = buildPipeline();
             updateBottomTotalLabel();
@@ -4619,6 +4725,307 @@
     var lastTickWallTime = 0;
     var frozenAudioTickCount = 0;
 
+    /* === STUDIO-AUDIO-V1:BEGIN === */
+    var STUDIO_VOLUME_KEY = 'prana_studio_volume_pct';
+    var STUDIO_AUDIO_URLS = {
+        tick: './audio/tick.wav',
+        bell: './audio/bell.mp3',
+        gong: './audio/gong.mp3'
+    };
+    var studioHpFilter = null;
+    var studioBodyEq = null;
+    var studioShaperPreGain = null;
+    var studioSoftClipper = null;
+    var studioSoftClipCurveCache = null;
+    var studioRawBuffers = { tick: null, bell: null, gong: null };
+    var studioFetchPromises = { tick: null, bell: null, gong: null };
+    var studioDecoded = { ctx: null, tick: null, bell: null, gong: null };
+    var studioDecodePromises = { ctx: null, tick: null, bell: null, gong: null };
+
+    function isStudioAudioEnabled() {
+        return hasFeatureScope('studioAudioBoost');
+    }
+
+    function getStudioVolumePct() {
+        if (!isStudioAudioEnabled()) return 100;
+        try {
+            var raw = parseInt(localStorage.getItem(STUDIO_VOLUME_KEY), 10);
+            if (!isFinite(raw)) return 100;
+            var snapped = Math.round(raw / 10) * 10;
+            return Math.max(100, Math.min(150, snapped));
+        } catch(e) {
+            return 100;
+        }
+    }
+
+    function getStudioSoftClipCurve() {
+        if (studioSoftClipCurveCache) return studioSoftClipCurveCache;
+        var n = 65537;
+        var curve = new Float32Array(n);
+        var kneeStart = 0.78;
+        var headroom = 0.18; // Ceiling = 0.78 + 0.18 = 0.96 (-0.35 dBFS, zero digital clipping)
+        for (var i = 0; i < n; i++) {
+            var u = (i * 2) / (n - 1) - 1; // [-1..+1] WaveShaper index
+            var x = u * 4.0;               // Compensates 0.25 pre-scaler => true [-4..+4] (+12 dB) range
+            var ax = Math.abs(x);
+            if (ax <= kneeStart) {
+                curve[i] = x;              // 100% bit-exact unity below 0.78
+            } else {
+                var sat = kneeStart + headroom * Math.tanh((ax - kneeStart) / headroom);
+                curve[i] = (x < 0) ? -sat : sat;
+            }
+        }
+        studioSoftClipCurveCache = curve;
+        return curve;
+    }
+
+    function computeStudioDspParams(pct) {
+        var clamped = Math.max(100, Math.min(150, pct || 100));
+        var t = (clamped - 100) / 50; // 0.0 at 100% -> 1.0 at 150% (Шкала А)
+        // Uniform perceptual +1.33 dB per +10% step (+6.65 dB / 2.15x preamp at 150%, VLC curve)
+        var preampGain = Math.pow(10, (6.65 * t) / 20);
+        var hpFreq = 20 + 80 * t;     // 20 Hz at 100% -> 100 Hz at 150% (stops micro-speaker rattle)
+        var bodyDb = 2.4 * t;         // 0.0 dB at 100% -> +2.4 dB @ 920 Hz warm acoustic body
+        var compThresh = -2.0 - 3.5 * t; // -2.0 dB at 100% -> -5.5 dB smooth RMS density at 150%
+        return {
+            pct: clamped,
+            preampGain: preampGain,
+            hpFreq: hpFreq,
+            bodyDb: bodyDb,
+            compThresh: compThresh
+        };
+    }
+
+    function applyStudioVolumeDsp(immediate) {
+        if (!audio || !audio._isStudioGraph || !masterGain) return;
+        var p = computeStudioDspParams(getStudioVolumePct());
+        var now = audio.currentTime;
+        try {
+            if (immediate) {
+                masterGain.gain.setValueAtTime(p.preampGain, now);
+                if (studioHpFilter) studioHpFilter.frequency.setValueAtTime(p.hpFreq, now);
+                if (studioBodyEq) studioBodyEq.gain.setValueAtTime(p.bodyDb, now);
+            } else {
+                masterGain.gain.setTargetAtTime(p.preampGain, now, 0.015);
+                if (studioHpFilter) studioHpFilter.frequency.setTargetAtTime(p.hpFreq, now, 0.015);
+                if (studioBodyEq) studioBodyEq.gain.setTargetAtTime(p.bodyDb, now, 0.015);
+            }
+        } catch(e) {
+            masterGain.gain.value = p.preampGain;
+        }
+    }
+
+    function activatePlaybackAudioSession() {
+        if (!isStudioAudioEnabled()) return;
+        try {
+            if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+                navigator.audioSession.type = 'playback';
+            }
+        } catch(e) {}
+    }
+
+    function fetchStudioRawBuffer(kind) {
+        if (studioRawBuffers[kind]) return Promise.resolve(studioRawBuffers[kind]);
+        if (studioFetchPromises[kind]) return studioFetchPromises[kind];
+        var url = STUDIO_AUDIO_URLS[kind];
+        if (!url || typeof fetch !== 'function') return Promise.resolve(null);
+        var p = fetch(url).then(function(resp) {
+            if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 0));
+            return resp.arrayBuffer();
+        }).then(function(ab) {
+            studioFetchPromises[kind] = null;
+            if (ab && ab.byteLength > 0) {
+                studioRawBuffers[kind] = ab;
+                return ab;
+            }
+            return null;
+        }).catch(function() {
+            studioFetchPromises[kind] = null;
+            return null;
+        });
+        studioFetchPromises[kind] = p;
+        return p;
+    }
+
+    function safeDecodeAudioBuffer(ctx, rawAb) {
+        return new Promise(function(resolve) {
+            if (!ctx || ctx.state === 'closed' || !rawAb) {
+                resolve(null);
+                return;
+            }
+            var settled = false;
+            function done(buf) {
+                if (!settled) {
+                    settled = true;
+                    resolve(buf || null);
+                }
+            }
+            try {
+                var copy = rawAb.slice(0);
+                var ret = ctx.decodeAudioData(copy, function(decoded) {
+                    done(decoded);
+                }, function() {
+                    done(null);
+                });
+                if (ret && typeof ret.then === 'function') {
+                    ret.then(done).catch(function() { done(null); });
+                }
+            } catch(e) {
+                done(null);
+            }
+        });
+    }
+
+    function ensureStudioBufferKind(ctx, kind) {
+        if (!ctx || ctx.state === 'closed' || !isStudioAudioEnabled()) return Promise.resolve(null);
+        if (studioDecoded.ctx !== ctx) {
+            studioDecoded = { ctx: ctx, tick: null, bell: null, gong: null };
+            studioDecodePromises = { ctx: ctx, tick: null, bell: null, gong: null };
+        }
+        if (studioDecoded[kind]) return Promise.resolve(studioDecoded[kind]);
+        if (studioDecodePromises[kind]) return studioDecodePromises[kind];
+        var p = fetchStudioRawBuffer(kind).then(function(rawAb) {
+            if (!rawAb || ctx.state === 'closed') return null;
+            return safeDecodeAudioBuffer(ctx, rawAb);
+        }).then(function(audioBuf) {
+            if (studioDecodePromises.ctx === ctx) studioDecodePromises[kind] = null;
+            if (audioBuf && studioDecoded.ctx === ctx) {
+                studioDecoded[kind] = audioBuf;
+            }
+            return audioBuf;
+        }).catch(function() {
+            if (studioDecodePromises.ctx === ctx) studioDecodePromises[kind] = null;
+            return null;
+        });
+        studioDecodePromises[kind] = p;
+        return p;
+    }
+
+    function preloadStudioAudioAssets(ctx) {
+        if (!isStudioAudioEnabled()) return;
+        ['tick', 'bell', 'gong'].forEach(function(k) {
+            if (ctx && ctx.state !== 'closed') {
+                ensureStudioBufferKind(ctx, k);
+            } else {
+                fetchStudioRawBuffer(k);
+            }
+        });
+    }
+
+    function syncStudioAudioGraphMode() {
+        var wantStudio = isStudioAudioEnabled();
+        if (wantStudio) preloadStudioAudioAssets(audio);
+        if (audio && audio.state !== 'closed' && Boolean(audio._isStudioGraph) !== wantStudio) {
+            if (!isRunning) {
+                rebuildAudioContext();
+            }
+        }
+    }
+
+    function playStudioBuffer(kind, volScale) {
+        if (!isStudioAudioEnabled() || !audio || !masterGain || audio.state === 'closed') return false;
+        if (!audio._isStudioGraph) return false;
+        if (studioDecoded.ctx !== audio || !studioDecoded[kind]) {
+            ensureStudioBufferKind(audio, kind);
+            return false;
+        }
+        try {
+            var buf = studioDecoded[kind];
+            var startAt = audio.currentTime + (kind === 'tick' ? 0.014 : 0.010);
+            var src = audio.createBufferSource();
+            src.buffer = buf;
+
+            if (kind === 'tick') {
+                var scale = (typeof volScale === 'number' && isFinite(volScale) && volScale > 0) ? volScale : 1.0;
+                if (Math.abs(scale - 1.0) > 0.001) {
+                    var tg = audio.createGain();
+                    tg.gain.setValueAtTime(scale, startAt);
+                    src.connect(tg);
+                    tg.connect(masterGain);
+                    src.onended = function() {
+                        try { src.disconnect(); tg.disconnect(); } catch(e) {}
+                    };
+                } else {
+                    src.connect(masterGain);
+                    src.onended = function() {
+                        try { src.disconnect(); } catch(e) {}
+                    };
+                }
+                src.start(startAt);
+                return true;
+            }
+
+            // Bell or Gong: smooth fade of any active bell before starting fresh studio sample
+            stopActiveBells(false);
+            var bellGain = audio.createGain();
+            bellGain.gain.setValueAtTime(1.0, startAt);
+            src.connect(bellGain);
+            bellGain.connect(masterGain);
+            activeBellGains.push(bellGain);
+
+            src.onended = function() {
+                var idx = activeBellGains.indexOf(bellGain);
+                if (idx !== -1) activeBellGains.splice(idx, 1);
+                try { src.disconnect(); bellGain.disconnect(); } catch(e) {}
+            };
+            src.start(startAt);
+            return true;
+        } catch(e) {
+            return false;
+        }
+    }
+
+    function syncStudioVolumeUI() {
+        var card = document.getElementById('cardStudioVolume');
+        if (!card) return;
+        if (!isStudioAudioEnabled()) {
+            card.style.display = 'none';
+            return;
+        }
+        card.style.display = 'flex';
+        var pct = getStudioVolumePct();
+        var valEl = document.getElementById('val_studioVolume');
+        var btnDown = document.getElementById('btnStudioVolDown');
+        var btnUp = document.getElementById('btnStudioVolUp');
+        if (valEl) {
+            valEl.textContent = pct + '%';
+            valEl.classList.toggle('is-boosted', pct > 100);
+        }
+        if (btnDown) btnDown.classList.toggle('studio-step-btn-disabled', pct <= 100);
+        if (btnUp) btnUp.classList.toggle('studio-step-btn-disabled', pct >= 150);
+    }
+
+    function changeStudioVolume(delta) {
+        if (!isStudioAudioEnabled()) return;
+        var cur = getStudioVolumePct();
+        var next = Math.max(100, Math.min(150, cur + delta));
+        try {
+            localStorage.setItem(STUDIO_VOLUME_KEY, String(next));
+        } catch(e) {}
+        syncStudioVolumeUI();
+        syncStudioAudioGraphMode();
+        applyStudioVolumeDsp(false);
+        if (!isRunning) {
+            previewStudioSound('tick');
+        }
+    }
+
+    function previewStudioSound(kind) {
+        if (!isStudioAudioEnabled()) return;
+        var targetKind = (kind === 'bell') ? 'bell' : 'tick';
+        syncStudioAudioGraphMode();
+        resumeAudioContext(true).then(function(ok) {
+            if (!ok || !audio || !masterGain) return;
+            applyStudioVolumeDsp(true);
+            ensureStudioBufferKind(audio, targetKind).then(function(buf) {
+                if (!audio || audio.state !== 'running') return;
+                if (buf && playStudioBuffer(targetKind, 1.0)) return;
+                if (targetKind === 'bell') playBell(); else scheduleTickNodes(1.0);
+            });
+        });
+    }
+    /* === STUDIO-AUDIO-V1:END === */
+
     function resetAudioWatchdog() {
         lastTickAudioTime = -1;
         lastTickWallTime = 0;
@@ -4629,19 +5036,65 @@
         var AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return null;
 
+        activatePlaybackAudioSession();
         var ctx = new AudioContextClass();
+        var useStudio = isStudioAudioEnabled();
+        ctx._isStudioGraph = useStudio;
+
         var gain = ctx.createGain();
-        gain.gain.value = 0.85;
+        var comp = null;
 
-        var comp = ctx.createDynamicsCompressor();
-        comp.threshold.setValueAtTime(-2, ctx.currentTime);
-        comp.knee.setValueAtTime(6, ctx.currentTime);
-        comp.ratio.setValueAtTime(10, ctx.currentTime);
-        comp.attack.setValueAtTime(0.003, ctx.currentTime);
-        comp.release.setValueAtTime(0.15, ctx.currentTime);
+        if (useStudio) {
+            /* === STUDIO-AUDIO-V1:BEGIN === */
+            var p = computeStudioDspParams(getStudioVolumePct());
+            gain.gain.setValueAtTime(p.preampGain, ctx.currentTime);
 
-        gain.connect(comp);
-        comp.connect(ctx.destination);
+            var hp = ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(p.hpFreq, ctx.currentTime);
+            hp.Q.setValueAtTime(0.7071, ctx.currentTime);
+
+            var bodyEq = ctx.createBiquadFilter();
+            bodyEq.type = 'peaking';
+            bodyEq.frequency.setValueAtTime(920, ctx.currentTime);
+            bodyEq.Q.setValueAtTime(0.65, ctx.currentTime);
+            bodyEq.gain.setValueAtTime(p.bodyDb, ctx.currentTime);
+
+            var shaperPre = ctx.createGain();
+            shaperPre.gain.setValueAtTime(0.25, ctx.currentTime); // Maps [-4..+4] into WaveShaper [-1..+1]
+
+            var clipper = ctx.createWaveShaper();
+            clipper.curve = getStudioSoftClipCurve();
+            clipper.oversample = '4x';
+
+            gain.connect(hp);
+            hp.connect(bodyEq);
+            bodyEq.connect(shaperPre);
+            shaperPre.connect(clipper);
+            clipper.connect(ctx.destination);
+
+            studioHpFilter = hp;
+            studioBodyEq = bodyEq;
+            studioShaperPreGain = shaperPre;
+            studioSoftClipper = clipper;
+            /* === STUDIO-AUDIO-V1:END === */
+        } else {
+            comp = ctx.createDynamicsCompressor();
+            gain.gain.value = 0.85;
+            comp.threshold.setValueAtTime(-2, ctx.currentTime);
+            comp.knee.setValueAtTime(6, ctx.currentTime);
+            comp.ratio.setValueAtTime(10, ctx.currentTime);
+            comp.attack.setValueAtTime(0.003, ctx.currentTime);
+            comp.release.setValueAtTime(0.15, ctx.currentTime);
+
+            gain.connect(comp);
+            comp.connect(ctx.destination);
+
+            studioHpFilter = null;
+            studioBodyEq = null;
+            studioShaperPreGain = null;
+            studioSoftClipper = null;
+        }
 
         audio = ctx;
         masterGain = gain;
@@ -4652,6 +5105,7 @@
         audioResumePromise = null;
         wasAudioInterrupted = false;
         resetAudioWatchdog();
+        if (useStudio) preloadStudioAudioAssets(ctx);
 
         ctx.onstatechange = function() {
             if (ctx !== audio) return;
@@ -4673,6 +5127,10 @@
         audio = null;
         masterGain = null;
         masterCompressor = null;
+        studioHpFilter = null;
+        studioBodyEq = null;
+        studioShaperPreGain = null;
+        studioSoftClipper = null;
         if (oldCtx) {
             try { oldCtx.onstatechange = null; } catch(e) {}
             try {
@@ -4699,8 +5157,10 @@
     }
 
     function resumeAudioContext(fromUserGesture) {
+        activatePlaybackAudioSession();
+        var wantStudio = isStudioAudioEnabled();
         if (fromUserGesture) {
-            if (!audio || audio.state === 'closed' || audio.state === 'interrupted' || wasAudioInterrupted) {
+            if (!audio || audio.state === 'closed' || audio.state === 'interrupted' || wasAudioInterrupted || (!isRunning && Boolean(audio._isStudioGraph) !== wantStudio)) {
                 rebuildAudioContext();
             }
         } else if (!audio || audio.state === 'closed') {
@@ -4915,6 +5375,11 @@
         try {
             initAudio();
             if (!audio) return;
+            /* === STUDIO-AUDIO-V1:BEGIN === */
+            if (isStudioAudioEnabled() && playStudioBuffer('bell', 1.0)) {
+                return;
+            }
+            /* === STUDIO-AUDIO-V1:END === */
             stopActiveBells();
 
             var now = audio.currentTime;
@@ -4978,6 +5443,11 @@
     function playMegaGong() {
         try {
             initAudio();
+            /* === STUDIO-AUDIO-V1:BEGIN === */
+            if (isStudioAudioEnabled() && playStudioBuffer('gong', 1.0)) {
+                return;
+            }
+            /* === STUDIO-AUDIO-V1:END === */
             stopActiveBells();
             playBowl(196.00, 2, 0.55, 0.45, 0.04, 0.24);
         } catch(e) {}
@@ -5007,6 +5477,11 @@
             }
 
             var scale = (typeof volScale === 'number' && isFinite(volScale) && volScale > 0) ? volScale : 1.0;
+            /* === STUDIO-AUDIO-V1:BEGIN === */
+            if (isStudioAudioEnabled() && playStudioBuffer('tick', scale)) {
+                return;
+            }
+            /* === STUDIO-AUDIO-V1:END === */
             var t0 = curAudioTime + 0.005;
 
             var osc = audio.createOscillator();
@@ -5526,6 +6001,7 @@
 
     function syncStepperDisplays() {
         syncMaxBhastrikaUI();
+        if (typeof syncStudioVolumeUI === 'function') syncStudioVolumeUI();
         var s = getActiveSettings();
         setValText('val_bhastrikaTime', formatMMSS(s.bhastrikaTime));
         var bCyc = Math.max(1, parseInt(s.bhastrikaCycles, 10) || 1);
@@ -5690,9 +6166,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.39)
-    var CURRENT_APP_VERSION = '2.0.39';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.39';
+    // PWA Version Tracking & Safe Cache Management (v2.0.40)
+    var CURRENT_APP_VERSION = '2.0.40';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.40';
 
     function checkPwaVersionMigration() {
         try {
@@ -5731,7 +6207,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.39...');
+        showToast('Обновление PWA v2.0.40...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -5757,7 +6233,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.39)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.40)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -5768,10 +6244,11 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.39').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.40').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
+    if (typeof preloadStudioAudioAssets === 'function') preloadStudioAudioAssets(null);
 
     // Prevent iOS document rubber-banding and status bar hairline separator
     document.addEventListener('touchmove', function(e) {
