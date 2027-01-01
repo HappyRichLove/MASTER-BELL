@@ -1915,7 +1915,7 @@
             .ny-capsule-story, .ny-capsule-story * { animation: none !important; }
         }
 
-        /* Мелкая подпись и микро-кнопка «скрыть» строго под капсулой (только для MP-001..MP-005) */
+        /* Миниатюрная кнопка «скрыть» строго по центру под капсулой (для всех пользователей) */
         .ny-mood-footnote {
             position: absolute;
             top: calc(100% + 4px);
@@ -1923,30 +1923,23 @@
             transform: translateX(-50%);
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
             white-space: nowrap;
             z-index: 4;
-            opacity: 0.82;
+            opacity: 0.78;
             transition: opacity 0.45s ease;
-        }
-        .ny-mood-footnote-text {
-            font-size: 0.46rem;
-            font-weight: 500;
-            letter-spacing: 0.025em;
-            color: rgba(178, 190, 224, 0.46);
-            pointer-events: none;
         }
         .ny-mood-hide-btn {
             position: relative;
             background: rgba(253, 172, 59, 0.04);
-            border: 1px solid rgba(253, 172, 59, 0.18);
+            border: 1px solid rgba(253, 172, 59, 0.17);
             border-radius: 5px;
-            padding: 1px 4.5px;
+            padding: 1px 6px;
             font-family: inherit;
             font-size: 0.44rem;
             font-weight: 600;
-            letter-spacing: 0.03em;
-            color: rgba(253, 172, 59, 0.56);
+            letter-spacing: 0.04em;
+            color: rgba(253, 172, 59, 0.52);
             cursor: pointer;
             line-height: 1.25;
             -webkit-tap-highlight-color: transparent;
@@ -1957,7 +1950,7 @@
             position: absolute;
             top: -2px;
             bottom: -10px;
-            left: -4px;
+            left: -10px;
             right: -10px;
         }
         .ny-mood-hide-btn:active {
@@ -1970,6 +1963,23 @@
         body.zen-aura-on.is-stillness .ny-mood-footnote {
             opacity: 0 !important;
             pointer-events: none !important;
+        }
+        .ny-restore-settings-btn {
+            background: rgba(253, 172, 59, 0.06);
+            border: 1px solid rgba(253, 172, 59, 0.22);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-family: inherit;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: rgba(253, 172, 59, 0.82);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ny-restore-settings-btn:active {
+            background: rgba(253, 172, 59, 0.16);
+            color: #ffe7a8;
         }
         /* === NY-CAPSULE-STORY:END === */
 
@@ -2197,9 +2207,14 @@
                     <button type="button" class="settings-relogin-btn" id="btnSettingsRelogin" onclick="startReloginFromSettings()">Выйти</button>
                 </div>
 
+                <!-- ТИХАЯ КНОПКА ВОЗВРАТА НОВОГОДНЕГО ОФОРМЛЕНИЯ В НАСТРОЙКАХ (ПОКАЗЫВАЕТСЯ ТОЛЬКО ЕСЛИ ЧЕЛОВЕК НАЖАЛ «СКРЫТЬ») -->
+                <div id="nyRestoreSettingsRow" style="display:none; padding: 4px 0 2px; justify-content: center;">
+                    <button type="button" class="ny-restore-settings-btn" onclick="restoreNyMoodFromSettings()">✨ Вернуть новогоднее оформление</button>
+                </div>
+
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.37 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.38 ↻</div>
                 </div>
             </div>
         </div>
@@ -2499,12 +2514,12 @@
     // ЕДИНЫЙ ЧИСТЫЙ ПУЛЬТ ВИДИМОСТИ ФИЧ (БЕЗ РАЗРОЗНЕННЫХ ФЛАГОВ):
     // 'architect' -> только MP-001 | 'masters' -> MP-001..MP-002 | 'inner5' -> только MP-001..MP-005 | 'all' -> все | 'none' -> выкл
     var NY_ALLOWED_IDS = { 'MP-001': true, 'MP-002': true, 'MP-003': true, 'MP-004': true, 'MP-005': true };
-    var NY_MOOD_HIDDEN_PREFIX = 'prana_ny_mood_hidden_';
+    var NY_MOOD_HIDDEN_PREFIX = 'prana_ny_all_hidden_';
 
     var FEATURE_SCOPES = {
-        nyBaseDecor: 'inner5',     // Гирлянда под PRANA и ёлочка на счётчике (строго MP-001..MP-005; 1 дек – 14 янв)
-        nyCapsuleStory: 'inner5',  // Новогодняя дзен-история с Сантой и оленями + финал практики (строго MP-001..MP-005; 27 дек – 14 янв)
-        winterLanterns: 'inner5',  // 3 тёплых зимних фонарика по датам (строго MP-001..MP-005; 18 / 21 / 22 дек – 16 янв)
+        nyBaseDecor: 'all',        // Гирлянда под PRANA и ёлочка на счётчике (включено всем; 1 дек – 14 янв)
+        nyCapsuleStory: 'all',     // Новогодняя дзен-история с Сантой и оленями + финал практики (включено всем; 27 дек – 14 янв)
+        winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (включено всем; 18 / 21 / 22 дек – 16 янв)
         studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
         nyStoryDial: 'none'        // Тестовая крутилка дат (выкл в боевом релизе)
     };
@@ -2513,8 +2528,7 @@
         try {
             var id = String(candidateId || '').toUpperCase().trim();
             if (!id) id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim();
-            if (!id) return false;
-            return localStorage.getItem(NY_MOOD_HIDDEN_PREFIX + id) === '1';
+            return localStorage.getItem(NY_MOOD_HIDDEN_PREFIX + (id || 'DEVICE')) === '1';
         } catch(e) {
             return false;
         }
@@ -4106,6 +4120,31 @@
                (hasFeatureScope('winterLanterns') && isWinterLanternDate(18, dt));
     }
 
+    function isAnyNySeasonDate(d) {
+        var dt = d || new Date();
+        return isNySeason(dt) || getNyStoryChapter(dt) > 0 || isWinterLanternDate(18, dt);
+    }
+
+    function syncNyRestoreSettingsUI() {
+        var row = document.getElementById('nyRestoreSettingsRow');
+        if (!row) return;
+        var shouldShow = isNyMoodPermanentlyHidden() && isAnyNySeasonDate(new Date());
+        row.style.display = shouldShow ? 'flex' : 'none';
+    }
+
+    function restoreNyMoodFromSettings() {
+        try {
+            var id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim();
+            localStorage.removeItem(NY_MOOD_HIDDEN_PREFIX + (id || 'DEVICE'));
+            localStorage.removeItem(NY_MOOD_HIDDEN_PREFIX + 'DEVICE');
+            if (id) localStorage.removeItem('prana_ny_mood_hidden_' + id);
+        } catch(err) {}
+        syncNyRestoreSettingsUI();
+        playNewYearIntro();
+        closeSettingsModal();
+        showToast('✨ Новогоднее оформление включено');
+    }
+
     function dismissNyMoodForever(e) {
         if (e) {
             if (e.preventDefault) e.preventDefault();
@@ -4113,9 +4152,10 @@
         }
         try {
             var id = (localStorage.getItem('mb_user_id') || '').toUpperCase().trim();
-            if (id) localStorage.setItem(NY_MOOD_HIDDEN_PREFIX + id, '1');
+            localStorage.setItem(NY_MOOD_HIDDEN_PREFIX + (id || 'DEVICE'), '1');
         } catch(err) {}
         if (typeof stopNyStoryPracticeFinale === 'function') stopNyStoryPracticeFinale(true);
+        syncNyRestoreSettingsUI();
         playNewYearIntro();
     }
 
@@ -4132,9 +4172,7 @@
         var wrap = document.createElement('div');
         wrap.id = 'nyMoodFootnote';
         wrap.className = 'ny-mood-footnote';
-        wrap.innerHTML =
-            '<span class="ny-mood-footnote-text">Новогоднее настроение видно только троим</span>' +
-            '<button type="button" class="ny-mood-hide-btn" onclick="dismissNyMoodForever(event)">скрыть</button>';
+        wrap.innerHTML = '<button type="button" class="ny-mood-hide-btn" onclick="dismissNyMoodForever(event)">скрыть</button>';
         anchor.appendChild(wrap);
     }
     /* === NY-CAPSULE-STORY:END === */
@@ -5251,6 +5289,7 @@
         syncStepperDisplays();
         checkStandaloneUI();
         syncSettingsIdentityUI();
+        if (typeof syncNyRestoreSettingsUI === 'function') syncNyRestoreSettingsUI();
         var modal = document.getElementById('settingsModal');
         if (modal) {
             modal._isClosing = false;
@@ -5468,9 +5507,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.37)
-    var CURRENT_APP_VERSION = '2.0.37';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.37';
+    // PWA Version Tracking & Safe Cache Management (v2.0.38)
+    var CURRENT_APP_VERSION = '2.0.38';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.38';
 
     function checkPwaVersionMigration() {
         try {
@@ -5480,6 +5519,10 @@
             localStorage.removeItem('prana_ny_showcase_mp001_v4');
             localStorage.removeItem('prana_ny_story_hero_mp001');
             localStorage.removeItem('prana_ny_story_dial_collapsed_mp001');
+            // Сброс старого флага скрытия из v2.0.37 (чтобы у Макса MP-002 и всех участников вернулось новогоднее оформление)
+            ['MP-001', 'MP-002', 'MP-003', 'MP-004', 'MP-005', 'DEVICE'].forEach(function(s) {
+                localStorage.removeItem('prana_ny_mood_hidden_' + s);
+            });
             var lastVer = localStorage.getItem('mb_prana_app_version');
             if (lastVer !== CURRENT_APP_VERSION) {
                 if (!lastVer || lastVer < '2.0.33') {
@@ -5505,7 +5548,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.37...');
+        showToast('Обновление PWA v2.0.38...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -5531,7 +5574,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.37)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.38)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -5542,7 +5585,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.37').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.38').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }
