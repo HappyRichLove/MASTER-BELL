@@ -1981,6 +1981,74 @@
             background: rgba(253, 172, 59, 0.16);
             color: #ffe7a8;
         }
+        /* ПРЕМИАЛЬНЫЙ ЗОЛОТОЙ РЕЖИМ БХАСТРИКИ СТРОГО ДЛЯ МАКСА (MP-002) */
+        .bhastrika-title-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        #cardBhastrika.is-max-premium {
+            background: linear-gradient(155deg, #1b2045 0%, #141838 65%, #191c3a 100%);
+            border: 1px solid rgba(253, 172, 59, 0.44);
+            box-shadow: 0 6px 22px rgba(253, 172, 59, 0.10), inset 0 1px 0 rgba(255, 236, 184, 0.14);
+            padding: 10px 14px 11px;
+            gap: 8px;
+        }
+        #cardBhastrika.is-max-premium .bhastrika-title-bar {
+            width: 100%;
+        }
+        #cardBhastrika.is-max-premium .bhastrika-time-row {
+            width: 100%;
+        }
+        .max-exclusive-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2.5px 8.5px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(253, 172, 59, 0.24) 0%, rgba(212, 160, 48, 0.10) 100%);
+            border: 1px solid rgba(255, 224, 150, 0.62);
+            box-shadow: 0 0 12px rgba(253, 172, 59, 0.22), inset 0 1px 0 rgba(255, 250, 230, 0.32);
+            font-size: 0.54rem;
+            font-weight: 800;
+            letter-spacing: 0.10em;
+            color: #ffe8ad;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .max-bhastrika-gold-box {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin: 2px -10px 0 -10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(253, 172, 59, 0.14) 0%, rgba(212, 175, 55, 0.04) 100%);
+            border: 1px solid rgba(253, 172, 59, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 240, 195, 0.18), 0 3px 14px rgba(0, 0, 0, 0.22);
+        }
+        .max-gold-label {
+            color: #ffe4a0 !important;
+            opacity: 0.96 !important;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+        }
+        .max-gold-step-btn {
+            border-color: rgba(255, 218, 132, 0.58) !important;
+            background: linear-gradient(145deg, rgba(253, 172, 59, 0.24), rgba(212, 155, 45, 0.10)) !important;
+            color: #ffe9b3 !important;
+            box-shadow: 0 0 8px rgba(253, 172, 59, 0.18);
+        }
+        .max-gold-step-val {
+            color: #ffe7a8 !important;
+            text-shadow: 0 0 8px rgba(253, 172, 59, 0.35);
+        }
+        .max-rest-row-muted {
+            opacity: 0.52;
+            transition: opacity 0.22s ease;
+        }
         /* === NY-CAPSULE-STORY:END === */
 
         .app-splash {
@@ -2130,11 +2198,35 @@
 
                     <!-- ГРУДЬ (БХАСТРИКА) -->
                     <div class="setting-card setting-card-compact" id="cardBhastrika">
-                        <div class="setting-card-title" id="title_bhastrika">2. ГРУДЬ</div>
-                        <div class="stepper-ctrls">
-                            <button class="step-btn" onclick="stepChange('bhastrikaTime', -30)">−</button>
-                            <span class="step-value" id="val_bhastrikaTime">03:00</span>
-                            <button class="step-btn" onclick="stepChange('bhastrikaTime', 30)">+</button>
+                        <div class="bhastrika-title-bar">
+                            <div class="setting-card-title" id="title_bhastrika">2. ГРУДЬ</div>
+                            <span class="max-exclusive-badge" id="bhastrikaMaxBadge" style="display:none;">✦ ТОЛЬКО У МАКСА</span>
+                        </div>
+                        <div class="stepper-row bhastrika-time-row">
+                            <span class="stepper-label" id="lbl_bhastrikaTime" style="display:none;">Время одного круга:</span>
+                            <div class="stepper-ctrls">
+                                <button class="step-btn" onclick="stepChange('bhastrikaTime', -30)">−</button>
+                                <span class="step-value" id="val_bhastrikaTime">03:00</span>
+                                <button class="step-btn" onclick="stepChange('bhastrikaTime', 30)">+</button>
+                            </div>
+                        </div>
+                        <div class="max-bhastrika-gold-box" id="bhastrikaMaxBox" style="display:none;">
+                            <div class="stepper-row">
+                                <span class="stepper-label max-gold-label">✦ Количество кругов:</span>
+                                <div class="stepper-ctrls">
+                                    <button class="step-btn max-gold-step-btn" onclick="stepChange('bhastrikaCycles', -1)">−</button>
+                                    <span class="step-value max-gold-step-val" id="val_bhastrikaCycles">1</span>
+                                    <button class="step-btn max-gold-step-btn" onclick="stepChange('bhastrikaCycles', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="stepper-row" id="row_bhastrikaRestInner">
+                                <span class="stepper-label max-gold-label">✦ Отдых между циклами:</span>
+                                <div class="stepper-ctrls">
+                                    <button class="step-btn max-gold-step-btn" onclick="stepChange('bhastrikaRestSec', -15)">−</button>
+                                    <span class="step-value max-gold-step-val" id="val_bhastrikaRestSec">01:00</span>
+                                    <button class="step-btn max-gold-step-btn" onclick="stepChange('bhastrikaRestSec', 15)">+</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -2214,7 +2306,7 @@
 
                 <!-- PWA UPDATE ACTION IN SETTINGS ONLY (DISCRETE QUIET TAG) -->
                 <div style="padding: 10px 0 6px; display: flex; justify-content: center;">
-                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.38 ↻</div>
+                    <div class="version-tag modal-version-btn" onclick="forcePwaUpdate()" title="Нажмите для обновления PWA">MASTER v2.0.39 ↻</div>
                 </div>
             </div>
         </div>
@@ -2521,6 +2613,7 @@
         nyCapsuleStory: 'all',     // Новогодняя дзен-история с Сантой и оленями + финал практики (включено всем; 27 дек – 14 янв)
         winterLanterns: 'all',     // 3 тёплых зимних фонарика по датам (включено всем; 18 / 21 / 22 дек – 16 янв)
         studentIdentity: 'all',    // Имя ученика, кнопка «Выйти» и подтверждение входа
+        bhastrikaCycles: 'max_only',// Премиальный золотой блок кругов и отдыха Бхастрики (строго только у Макса MP-002)
         nyStoryDial: 'none'        // Тестовая крутилка дат (выкл в боевом релизе)
     };
 
@@ -2545,6 +2638,14 @@
         if (scope === 'all') return true;
         if (scope === 'architect') return id === 'MP-001';
         if (scope === 'masters') return id === 'MP-001' || id === 'MP-002';
+        if (scope === 'max_only') {
+            if (id === 'MP-002') return true;
+            try {
+                var hn = window.location && window.location.hostname;
+                if ((hn === 'localhost' || hn === '127.0.0.1') && window.location.search.indexOf('preview_max=1') !== -1) return true;
+            } catch(e) {}
+            return false;
+        }
         if (scope === 'inner5') return Boolean(NY_ALLOWED_IDS[id]);
         return false;
     }
@@ -3091,6 +3192,12 @@
         localStorage.setItem('mb_user_role', assignedRole);
         localStorage.setItem('mb_user_name', data.name || (assignedId === 'MP-001' ? 'Сергей П (Архитектор)' : (assignedId === 'MP-002' ? 'Максим Б (Мастер)' : 'Ученик')));
         syncSettingsIdentityUI();
+        if (typeof syncMaxBhastrikaUI === 'function') syncMaxBhastrikaUI();
+        if (!isRunning && appInitialized) {
+            pipeline = buildPipeline();
+            updateBottomTotalLabel();
+            if (els.startBtn && els.startBtn.textContent === 'СТАРТ') loadStage(0, false);
+        }
         if (typeof playNewYearIntro === 'function') playNewYearIntro();
     }
 
@@ -3101,6 +3208,12 @@
             });
         } catch(e) {}
         syncSettingsIdentityUI();
+        if (typeof syncMaxBhastrikaUI === 'function') syncMaxBhastrikaUI();
+        if (!isRunning && appInitialized) {
+            pipeline = buildPipeline();
+            updateBottomTotalLabel();
+            if (els.startBtn && els.startBtn.textContent === 'СТАРТ') loadStage(0, false);
+        }
         if (typeof playNewYearIntro === 'function') playNewYearIntro();
         if (!openModal) return;
         resetPinConfirmState('Введите пароль доступа');
@@ -3242,6 +3355,8 @@
         anulomTime: 600,         // 10:00
         restAnulom: 60,          // 60s
         bhastrikaTime: 180,      // 3:00
+        bhastrikaCycles: 1,      // 1 круг по умолчанию (активно только у MP-002 Макса)
+        bhastrikaRestSec: 60,    // 60s отдых между кругами Бхастрики (только у MP-002 Макса)
         rest1: 60,               // 60s (отдых после Бхастрики)
         kapalaCycles: 3,         // 3 cycles
         kapalaCycleTime: 120,    // 2:00
@@ -3252,6 +3367,8 @@
 
     var defaultSettingsV2 = {
         bhastrikaTime: 180,      // 3:00
+        bhastrikaCycles: 1,      // 1 круг по умолчанию (активно только у MP-002 Макса)
+        bhastrikaRestSec: 60,    // 60s отдых между кругами Бхастрики (только у MP-002 Макса)
         rest1: 60,               // 60s (отдых после Бхастрики)
         kapalaCycles: 3,         // 3 cycles
         kapalaCycleTime: 120,    // 2:00
@@ -4281,6 +4398,9 @@
         var s = getActiveSettings();
         var zReps = Math.max(1, s.zamkiReps);
         var kCycles = Math.max(1, s.kapalaCycles);
+        var isMaxBhastrika = hasFeatureScope('bhastrikaCycles');
+        var bCycles = isMaxBhastrika ? Math.max(1, parseInt(s.bhastrikaCycles, 10) || 1) : 1;
+        var bRestSec = isMaxBhastrika ? Math.max(0, (typeof s.bhastrikaRestSec === 'number' ? s.bhastrikaRestSec : 60)) : 0;
 
         if (currentVariant === 'v1') {
             // ВАРИАНТ 1: НАЧИНАЕМ С АНУЛОМ
@@ -4308,15 +4428,31 @@
                 });
             }
 
-            // 2. ГРУДЬ (БХАСТРИКА)
-            list.push({
-                id: 'bhastrika', mainIndex: 1,
-                title: 'ГРУДЬ', sub: '',
-                duration: s.bhastrikaTime,
-                hasTick: false,
-                bellAtEnd: true,
-                isRest: false
-            });
+            // 2. ГРУДЬ (БХАСТРИКА — у Макса MP-002 поддерживает несколько кругов и отдых между ними)
+            for (var b1 = 1; b1 <= bCycles; b1++) {
+                var isLastB1 = (b1 === bCycles);
+                list.push({
+                    id: (bCycles > 1) ? ('bhastrika_' + b1) : 'bhastrika',
+                    mainIndex: 1,
+                    title: 'ГРУДЬ', sub: '',
+                    duration: s.bhastrikaTime,
+                    hasTick: false,
+                    bellAtEnd: true,
+                    isRest: false
+                });
+
+                if (!isLastB1 && bRestSec > 0) {
+                    list.push({
+                        id: 'bhastrika_rest_' + b1,
+                        mainIndex: 1,
+                        title: 'ОТДЫХ', sub: '',
+                        duration: bRestSec,
+                        hasTick: false,
+                        bellAtEnd: true,
+                        isRest: true
+                    });
+                }
+            }
 
             // ОТДЫХ (ПОСЛЕ ГРУДИ)
             if (s.rest1 > 0) {
@@ -4374,15 +4510,31 @@
         } else {
             // ВАРИАНТ 2: НАЧИНАЕМ С ГРУДИ
 
-            // 1. ГРУДЬ (БХАСТРИКА)
-            list.push({
-                id: 'bhastrika', mainIndex: 0,
-                title: 'ГРУДЬ', sub: '',
-                duration: s.bhastrikaTime,
-                hasTick: false,
-                bellAtEnd: true,
-                isRest: false
-            });
+            // 1. ГРУДЬ (БХАСТРИКА — у Макса MP-002 поддерживает несколько кругов и отдых между ними)
+            for (var b2 = 1; b2 <= bCycles; b2++) {
+                var isLastB2 = (b2 === bCycles);
+                list.push({
+                    id: (bCycles > 1) ? ('bhastrika_' + b2) : 'bhastrika',
+                    mainIndex: 0,
+                    title: 'ГРУДЬ', sub: '',
+                    duration: s.bhastrikaTime,
+                    hasTick: false,
+                    bellAtEnd: true,
+                    isRest: false
+                });
+
+                if (!isLastB2 && bRestSec > 0) {
+                    list.push({
+                        id: 'bhastrika_rest_' + b2,
+                        mainIndex: 0,
+                        title: 'ОТДЫХ', sub: '',
+                        duration: bRestSec,
+                        hasTick: false,
+                        bellAtEnd: true,
+                        isRest: true
+                    });
+                }
+            }
 
             // ОТДЫХ (ПОСЛЕ ГРУДИ)
             if (s.rest1 > 0) {
@@ -5335,11 +5487,11 @@
 
         if (key === 'anulomTime') {
             val = Math.max(30, Math.min(3600, val));
-        } else if (key === 'kapalaCycles') {
+        } else if (key === 'kapalaCycles' || key === 'bhastrikaCycles') {
             val = Math.max(1, Math.min(10, val));
         } else if (key === 'zamkiReps') {
             val = Math.max(1, Math.min(20, val));
-        } else if (key === 'rest1' || key === 'restAnulom' || key === 'kapalaRestSec') {
+        } else if (key === 'rest1' || key === 'restAnulom' || key === 'kapalaRestSec' || key === 'bhastrikaRestSec') {
             val = Math.max(0, Math.min(300, val));
         } else {
             val = Math.max(30, Math.min(3600, val));
@@ -5350,9 +5502,40 @@
         syncStepperDisplays();
     }
 
+    function syncMaxBhastrikaUI() {
+        var isMax = hasFeatureScope('bhastrikaCycles');
+        var card = document.getElementById('cardBhastrika');
+        var badge = document.getElementById('bhastrikaMaxBadge');
+        var lbl = document.getElementById('lbl_bhastrikaTime');
+        var box = document.getElementById('bhastrikaMaxBox');
+        if (!card) return;
+        if (isMax) {
+            card.classList.remove('setting-card-compact');
+            card.classList.add('is-max-premium');
+            if (badge) badge.style.display = 'inline-flex';
+            if (lbl) lbl.style.display = 'inline';
+            if (box) box.style.display = 'flex';
+        } else {
+            card.classList.add('setting-card-compact');
+            card.classList.remove('is-max-premium');
+            if (badge) badge.style.display = 'none';
+            if (lbl) lbl.style.display = 'none';
+            if (box) box.style.display = 'none';
+        }
+    }
+
     function syncStepperDisplays() {
+        syncMaxBhastrikaUI();
         var s = getActiveSettings();
         setValText('val_bhastrikaTime', formatMMSS(s.bhastrikaTime));
+        var bCyc = Math.max(1, parseInt(s.bhastrikaCycles, 10) || 1);
+        var bRest = (typeof s.bhastrikaRestSec === 'number') ? s.bhastrikaRestSec : 60;
+        setValText('val_bhastrikaCycles', bCyc);
+        setValText('val_bhastrikaRestSec', formatMMSS(bRest));
+        var restInnerRow = document.getElementById('row_bhastrikaRestInner');
+        if (restInnerRow) {
+            restInnerRow.classList.toggle('max-rest-row-muted', bCyc <= 1);
+        }
         setValText('val_rest1', formatMMSS(s.rest1));
         var rAnulom = (typeof s.restAnulom !== 'undefined') ? s.restAnulom : s.rest1;
         setValText('val_restAnulom', formatMMSS(rAnulom));
@@ -5507,9 +5690,9 @@
         }
     }
 
-    // PWA Version Tracking & Safe Cache Management (v2.0.38)
-    var CURRENT_APP_VERSION = '2.0.38';
-    var CURRENT_CACHE_NAME = 'master-prana-v2.0.38';
+    // PWA Version Tracking & Safe Cache Management (v2.0.39)
+    var CURRENT_APP_VERSION = '2.0.39';
+    var CURRENT_CACHE_NAME = 'master-prana-v2.0.39';
 
     function checkPwaVersionMigration() {
         try {
@@ -5548,7 +5731,7 @@
             showToast('Нет сети. Обновление недоступно в офлайне');
             return;
         }
-        showToast('Обновление PWA v2.0.38...');
+        showToast('Обновление PWA v2.0.39...');
         if ('caches' in window) {
             caches.keys().then(function(keys) {
                 return Promise.all(keys.map(function(k) { return caches.delete(k); }));
@@ -5574,7 +5757,7 @@
         }
     }
 
-    // Service Worker registration & safe auto-update when idle (STABLE v2.0.38)
+    // Service Worker registration & safe auto-update when idle (STABLE v2.0.39)
     if ('serviceWorker' in navigator) {
         var hadSwController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', function() {
@@ -5585,7 +5768,7 @@
                 window.location.reload();
             } catch(e) {}
         });
-        navigator.serviceWorker.register('./sw.js?v=2.0.38').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=2.0.39').then(function(reg) {
             reg.update();
         }).catch(function(){});
     }

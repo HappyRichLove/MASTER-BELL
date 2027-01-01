@@ -1,5 +1,5 @@
-/* Service Worker — MASTER PRANA v2.0.38 */
-var CACHE_NAME = 'master-prana-v2.0.38';
+/* Service Worker — MASTER PRANA v2.0.39 */
+var CACHE_NAME = 'master-prana-v2.0.39';
 var ASSETS = [
   './',
   './index.html',
